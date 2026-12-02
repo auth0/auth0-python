@@ -46,13 +46,11 @@ def get_client(test_id: str) -> Auth0:
         return Auth0(
             base_url=base_url,
             headers=test_headers,
-            token="test_token",
         )
 
     return Auth0(
         base_url=base_url,
         httpx_client=httpx.Client(headers=test_headers),
-        token="test_token",
     )
 
 
