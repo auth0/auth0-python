@@ -1,7 +1,8 @@
+import base64
 import json
 import time
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import jwt
 
@@ -12,6 +13,7 @@ from auth0.authentication.token_verifier import (
     SymmetricSignatureVerifier,
     TokenVerifier,
 )
+from auth0.authentication.async_token_verifier import AsyncJwksFetcher
 from auth0.authentication.exceptions import TokenValidationError
 
 RSA_PUB_KEY_1_PEM = b"""-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuGbXWiK3dQTyCbX5xdE4\nyCuYp0AF2d15Qq1JSXT/lx8CEcXb9RbDddl8jGDv+spi5qPa8qEHiK7FwV2KpRE9\n83wGPnYsAm9BxLFb4YrLYcDFOIGULuk2FtrPS512Qea1bXASuvYXEpQNpGbnTGVs\nWXI9C+yjHztqyL2h8P6mlThPY9E9ue2fCqdgixfTFIF9Dm4SLHbphUS2iw7w1JgT\n69s7of9+I9l5lsJ9cozf1rxrXX4V1u/SotUuNB3Fp8oB4C1fLBEhSlMcUJirz1E8\nAziMCxS+VrRPDM+zfvpIJg3JljAh3PJHDiLu902v9w+Iplu1WyoB2aPfitxEhRN0\nYwIDAQAB\n-----END PUBLIC KEY-----\n"""
@@ -29,6 +31,26 @@ RSA_PUB_KEY_2_JWK = {
     "n": "jtMFQKfx7WGP982lvl2ox_wmPolrqo2mrJ44ZgTM",
     "e": "AQAB",
     "kid": "test-key-2",
+}
+# Keys a JWKS may contain next to RSA keys, e.g. a post-quantum ML-DSA key (RFC 9964, kty "AKP")
+AKP_PUB_KEY_JWK = {
+    "kty": "AKP",
+    "alg": "ML-DSA-65",
+    "use": "sig",
+    "pub": base64.urlsafe_b64encode(bytes(1952)).rstrip(b"=").decode(),
+    "kid": "test-key-akp",
+}
+EC_PUB_KEY_JWK = {
+    "kty": "EC",
+    "crv": "P-256",
+    "use": "sig",
+    "x": "UqYdTwmKlGfilKSH44lnBjr1C2LVK94fj6WLcFk-mD0",
+    "y": "0o2Lbv6OdAVYZuK6gVrlSy16aKp9VwVOXGvaQHirayo",
+    "kid": "test-key-ec",
+}
+UNKNOWN_KTY_JWK = {"kty": "XYZ", "use": "sig", "kid": "test-key-unknown"}
+JWKS_RESPONSE_MIXED_KEYS = {
+    "keys": [AKP_PUB_KEY_JWK, EC_PUB_KEY_JWK, UNKNOWN_KTY_JWK, RSA_PUB_KEY_1_JWK]
 }
 JWKS_RESPONSE_SINGLE_KEY = {"keys": [RSA_PUB_KEY_1_JWK]}
 JWKS_RESPONSE_MULTIPLE_KEYS = {"keys": [RSA_PUB_KEY_1_JWK, RSA_PUB_KEY_2_JWK]}
@@ -134,6 +156,35 @@ class TestJwksFetcher(unittest.TestCase):
         return rsa_public_key.public_bytes(
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
         )
+
+    @patch("requests.get")
+    def test_get_key_ignores_keys_that_are_not_rsa(self, mock_get):
+        JWKS_URL = "https://app.myhosting.com/.well-known/jwks.json"
+        fetcher = JwksFetcher(JWKS_URL)
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = JWKS_RESPONSE_MIXED_KEYS
+
+        key_1 = fetcher.get_key("test-key-1")
+
+        self.assertEqual(self._get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM)
+
+    @patch("requests.get")
+    def test_get_key_fails_with_not_found_for_a_key_that_is_not_rsa(self, mock_get):
+        JWKS_URL = "https://app.myhosting.com/.well-known/jwks.json"
+        fetcher = JwksFetcher(JWKS_URL)
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = JWKS_RESPONSE_MIXED_KEYS
+
+        for key_id in ("test-key-akp", "test-key-ec", "test-key-unknown"):
+            with self.assertRaises(TokenValidationError) as err:
+                fetcher.get_key(key_id)
+            self.assertEqual(
+                str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
+            )
 
     @patch("requests.get")
     def test_get_jwks_json_twice_on_cache_expired(self, mock_get):
@@ -306,6 +357,44 @@ class TestTokenVerifier(unittest.TestCase):
         self.assert_fails_with_error(token, "token could not be decoded.")
         token = "a.b.c.d"
         self.assert_fails_with_error(token, "token could not be decoded.")
+
+    @patch("requests.get")
+    def test_RS256_token_signature_passes_with_non_rsa_keys_in_jwks(self, mock_get):
+        from cryptography.hazmat.primitives.asymmetric import rsa
+
+        private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        rsa_jwk = json.loads(
+            jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key())
+        )
+        rsa_jwk.update({"use": "sig", "kid": "signing-key"})
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = {
+            "keys": [AKP_PUB_KEY_JWK, UNKNOWN_KTY_JWK, rsa_jwk]
+        }
+
+        now = int(time.time())
+        token = jwt.encode(
+            {
+                "iss": expectations["issuer"],
+                "sub": "auth0|123456789",
+                "aud": expectations["audience"],
+                "iat": now,
+                "exp": now + 600,
+            },
+            private_key,
+            algorithm="RS256",
+            headers={"kid": "signing-key"},
+        )
+
+        sv = AsymmetricSignatureVerifier("https://app.myhosting.com/.well-known/jwks.json")
+        tv = TokenVerifier(
+            signature_verifier=sv,
+            issuer=expectations["issuer"],
+            audience=expectations["audience"],
+        )
+        tv.verify(token)
 
     def test_HS256_token_signature_passes(self):
         token = "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3Rva2Vucy10ZXN0LmF1dGgwLmNvbS8iLCJzdWIiOiJhdXRoMHwxMjM0NTY3ODkiLCJhdWQiOlsidG9rZW5zLXRlc3QtMTIzIiwiZXh0ZXJuYWwtdGVzdC05OTkiXSwiZXhwIjoxNTg3NzY1MzYxLCJpYXQiOjE1ODc1OTI1NjEsIm5vbmNlIjoiYTFiMmMzZDRlNSIsImF6cCI6InRva2Vucy10ZXN0LTEyMyIsImF1dGhfdGltZSI6MTU4NzY3ODk2MX0.Hn38QVtN_mWN0c-jOa-Fqq69kXpbBp0THsvE-CQ47Ps"
@@ -592,3 +681,25 @@ class TestTokenVerifier(unittest.TestCase):
         self.assertIn("exp", response)
         self.assertIn("iat", response)
         self.assertEqual("org_123", response["org_id"])
+
+
+class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
+    async def test_get_key_ignores_keys_that_are_not_rsa(self):
+        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
+        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_MIXED_KEYS)
+
+        key_1 = await fetcher.get_key("test-key-1")
+
+        self.assertEqual(
+            TestJwksFetcher._get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM
+        )
+
+    async def test_get_key_fails_with_not_found_for_a_key_that_is_not_rsa(self):
+        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
+        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_MIXED_KEYS)
+
+        with self.assertRaises(TokenValidationError) as err:
+            await fetcher.get_key("test-key-akp")
+        self.assertEqual(
+            str(err.exception), 'RSA Public Key with ID "test-key-akp" was not found.'
+        )
