@@ -197,7 +197,7 @@ class JwksFetcher:
         """
         Converts the RSA keys of a JWK set into public keys, indexed by key id.
         Keys of any other type (for example EC or post-quantum keys) are ignored,
-        as they cannot be used to verify RS256 signatures and must not prevent the RSA keys from being used.
+        as they cannot be used to verify RSA signatures and must not prevent the RSA keys from being used.
         """
         keys: dict[str, RSAPublicKey] = {}
 

@@ -5,7 +5,9 @@ import unittest
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import jwt
+from cryptography.hazmat.primitives.asymmetric import rsa
 
+from auth0.authentication.async_token_verifier import AsyncJwksFetcher
 from auth0.authentication.token_verifier import (
     AsymmetricSignatureVerifier,
     JwksFetcher,
@@ -13,7 +15,6 @@ from auth0.authentication.token_verifier import (
     SymmetricSignatureVerifier,
     TokenVerifier,
 )
-from auth0.authentication.async_token_verifier import AsyncJwksFetcher
 from auth0.authentication.exceptions import TokenValidationError
 
 RSA_PUB_KEY_1_PEM = b"""-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuGbXWiK3dQTyCbX5xdE4\nyCuYp0AF2d15Qq1JSXT/lx8CEcXb9RbDddl8jGDv+spi5qPa8qEHiK7FwV2KpRE9\n83wGPnYsAm9BxLFb4YrLYcDFOIGULuk2FtrPS512Qea1bXASuvYXEpQNpGbnTGVs\nWXI9C+yjHztqyL2h8P6mlThPY9E9ue2fCqdgixfTFIF9Dm4SLHbphUS2iw7w1JgT\n69s7of9+I9l5lsJ9cozf1rxrXX4V1u/SotUuNB3Fp8oB4C1fLBEhSlMcUJirz1E8\nAziMCxS+VrRPDM+zfvpIJg3JljAh3PJHDiLu902v9w+Iplu1WyoB2aPfitxEhRN0\nYwIDAQAB\n-----END PUBLIC KEY-----\n"""
@@ -49,9 +50,27 @@ EC_PUB_KEY_JWK = {
     "kid": "test-key-ec",
 }
 UNKNOWN_KTY_JWK = {"kty": "XYZ", "use": "sig", "kid": "test-key-unknown"}
+MISSING_KTY_JWK = {"use": "sig", "kid": "test-key-no-kty"}
+# "kty" values are case-sensitive (RFC 7517 section 4.1), so this is not an RSA key
+LOWERCASE_KTY_JWK = {**RSA_PUB_KEY_2_JWK, "kty": "rsa", "kid": "test-key-lowercase-kty"}
 JWKS_RESPONSE_MIXED_KEYS = {
-    "keys": [AKP_PUB_KEY_JWK, EC_PUB_KEY_JWK, UNKNOWN_KTY_JWK, RSA_PUB_KEY_1_JWK]
+    "keys": [
+        AKP_PUB_KEY_JWK,
+        EC_PUB_KEY_JWK,
+        UNKNOWN_KTY_JWK,
+        MISSING_KTY_JWK,
+        LOWERCASE_KTY_JWK,
+        RSA_PUB_KEY_1_JWK,
+    ]
 }
+JWKS_RESPONSE_NO_RSA_KEY = {"keys": [AKP_PUB_KEY_JWK, EC_PUB_KEY_JWK]}
+SKIPPED_KEY_IDS = (
+    "test-key-akp",
+    "test-key-ec",
+    "test-key-unknown",
+    "test-key-no-kty",
+    "test-key-lowercase-kty",
+)
 JWKS_RESPONSE_SINGLE_KEY = {"keys": [RSA_PUB_KEY_1_JWK]}
 JWKS_RESPONSE_MULTIPLE_KEYS = {"keys": [RSA_PUB_KEY_1_JWK, RSA_PUB_KEY_2_JWK]}
 HMAC_SHARED_SECRET = "secret"
@@ -179,12 +198,29 @@ class TestJwksFetcher(unittest.TestCase):
         mock_get.return_value.status_code = 200
         mock_get.return_value.json.return_value = JWKS_RESPONSE_MIXED_KEYS
 
-        for key_id in ("test-key-akp", "test-key-ec", "test-key-unknown"):
+        for key_id in SKIPPED_KEY_IDS:
             with self.assertRaises(TokenValidationError) as err:
                 fetcher.get_key(key_id)
             self.assertEqual(
                 str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
             )
+
+    @patch("requests.get")
+    def test_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(self, mock_get):
+        JWKS_URL = "https://app.myhosting.com/.well-known/jwks.json"
+        fetcher = JwksFetcher(JWKS_URL)
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = JWKS_RESPONSE_NO_RSA_KEY
+
+        with self.assertRaises(TokenValidationError) as err:
+            fetcher.get_key("test-key-akp")
+        self.assertEqual(
+            str(err.exception), 'RSA Public Key with ID "test-key-akp" was not found.'
+        )
+        # The JWKS was just fetched, so it is not fetched again when the key is not found
+        self.assertEqual(mock_get.call_count, 1)
 
     @patch("requests.get")
     def test_get_jwks_json_twice_on_cache_expired(self, mock_get):
@@ -360,8 +396,6 @@ class TestTokenVerifier(unittest.TestCase):
 
     @patch("requests.get")
     def test_RS256_token_signature_passes_with_non_rsa_keys_in_jwks(self, mock_get):
-        from cryptography.hazmat.primitives.asymmetric import rsa
-
         private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         rsa_jwk = json.loads(
             jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key())
@@ -698,8 +732,21 @@ class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
         fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
         fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_MIXED_KEYS)
 
+        for key_id in SKIPPED_KEY_IDS:
+            with self.assertRaises(TokenValidationError) as err:
+                await fetcher.get_key(key_id)
+            self.assertEqual(
+                str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
+            )
+
+    async def test_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(self):
+        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
+        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_NO_RSA_KEY)
+
         with self.assertRaises(TokenValidationError) as err:
             await fetcher.get_key("test-key-akp")
         self.assertEqual(
             str(err.exception), 'RSA Public Key with ID "test-key-akp" was not found.'
         )
+        # The JWKS was just fetched, so it is not fetched again when the key is not found
+        self.assertEqual(fetcher._async_client.get.call_count, 1)
