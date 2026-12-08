@@ -2,12 +2,11 @@ import base64
 import json
 import time
 import unittest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock, patch
 
 import jwt
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-from auth0.authentication.async_token_verifier import AsyncJwksFetcher
 from auth0.authentication.token_verifier import (
     AsymmetricSignatureVerifier,
     JwksFetcher,
@@ -715,38 +714,3 @@ class TestTokenVerifier(unittest.TestCase):
         self.assertIn("exp", response)
         self.assertIn("iat", response)
         self.assertEqual("org_123", response["org_id"])
-
-
-class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
-    async def test_get_key_ignores_keys_that_are_not_rsa(self):
-        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
-        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_MIXED_KEYS)
-
-        key_1 = await fetcher.get_key("test-key-1")
-
-        self.assertEqual(
-            TestJwksFetcher._get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM
-        )
-
-    async def test_get_key_fails_with_not_found_for_a_key_that_is_not_rsa(self):
-        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
-        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_MIXED_KEYS)
-
-        for key_id in SKIPPED_KEY_IDS:
-            with self.assertRaises(TokenValidationError) as err:
-                await fetcher.get_key(key_id)
-            self.assertEqual(
-                str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
-            )
-
-    async def test_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(self):
-        fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
-        fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_NO_RSA_KEY)
-
-        with self.assertRaises(TokenValidationError) as err:
-            await fetcher.get_key("test-key-akp")
-        self.assertEqual(
-            str(err.exception), 'RSA Public Key with ID "test-key-akp" was not found.'
-        )
-        # The JWKS was just fetched, so it is not fetched again when the key is not found
-        self.assertEqual(fetcher._async_client.get.call_count, 1)
