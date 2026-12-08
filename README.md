@@ -23,7 +23,7 @@ You can install the auth0 Python SDK using the following command.
 pip install auth0-python
 ```
 
-> Requires Python 3.7 or higher.
+> Requires Python 3.10 or higher.
 
 ### Usage
 
@@ -138,11 +138,10 @@ Our support lifecycle policy mirrors the [Python support schedule](https://devgu
 
 | SDK Version | Python Version | Support Ends |
 |-------------|----------------|--------------|
-| 4.x         | 3.12           | Oct 2028     |
+| 4.x         | 3.13           | Oct 2029     |
+|             | 3.12           | Oct 2028     |
 |             | 3.11           | Oct 2027     |
 |             | 3.10           | Oct 2026     |
-|             | 3.9            | Oct 2025     |
-|             | 3.8            | Oct 2024     |
 
 > As `pip` [reliably avoids](https://packaging.python.org/en/latest/tutorials/packaging-projects/#configuring-metadata) installing package updates that target incompatible Python versions, we may opt to remove support for [end-of-life](https://en.wikipedia.org/wiki/CPython#Version_history) Python versions during minor SDK updates. These are not considered breaking changes by this SDK.
 
@@ -150,6 +149,7 @@ The following is a list of unsupported Python versions, and the last SDK version
 
 | Python Version | Last SDK Version Supporting |
 |----------------|-----------------------------|
+| >= 3.8, <= 3.9 | 4.13.0                      |
 | >= 3.7         | 4.6.1                       |
 | >= 2.0, <= 3.6 | 3.x                         |
 
