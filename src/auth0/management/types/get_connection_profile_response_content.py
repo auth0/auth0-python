@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .connection_name_prefix_template import ConnectionNamePrefixTemplate
 from .connection_profile_config import ConnectionProfileConfig
 from .connection_profile_cross_app_access_resource_app import ConnectionProfileCrossAppAccessResourceApp
+from .connection_profile_domain_aliases_config import ConnectionProfileDomainAliasesConfig
 from .connection_profile_enabled_features import ConnectionProfileEnabledFeatures
 from .connection_profile_id import ConnectionProfileId
 from .connection_profile_name import ConnectionProfileName
@@ -24,6 +25,7 @@ class GetConnectionProfileResponseContent(UniversalBaseModel):
     connection_config: typing.Optional[ConnectionProfileConfig] = None
     strategy_overrides: typing.Optional[ConnectionProfileStrategyOverrides] = None
     provisioning: typing.Optional[ConnectionProfileProvisioning] = None
+    domain_aliases_config: typing.Optional[ConnectionProfileDomainAliasesConfig] = None
     cross_app_access_resource_app: typing.Optional[ConnectionProfileCrossAppAccessResourceApp] = None
 
     if IS_PYDANTIC_V2:

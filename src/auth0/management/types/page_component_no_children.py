@@ -18,6 +18,9 @@ from .page_component_auth_0_my_organization_domain_table_config import PageCompo
 from .page_component_auth_0_my_organization_member_management_config import (
     PageComponentAuth0MyOrganizationMemberManagementConfig,
 )
+from .page_component_auth_0_my_organization_sso_provider_management_config import (
+    PageComponentAuth0MyOrganizationSsoProviderManagementConfig,
+)
 from .page_component_auth_0_structure_separator_config import PageComponentAuth0StructureSeparatorConfig
 from .page_component_auth_0_typography_heading_config import PageComponentAuth0TypographyHeadingConfig
 from .page_component_auth_0_typography_rich_text_config import PageComponentAuth0TypographyRichTextConfig
@@ -141,6 +144,22 @@ class PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit(Univer
             extra = pydantic.Extra.allow
 
 
+class PageComponentNoChildren_PageComponentAuth0MyOrganizationSsoProviderManagement(UniversalBaseModel):
+    type: typing.Literal["page:component:auth0:my_organization:sso_provider_management"] = (
+        "page:component:auth0:my_organization:sso_provider_management"
+    )
+    config: typing.Optional[PageComponentAuth0MyOrganizationSsoProviderManagementConfig] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class PageComponentNoChildren_PageComponentAuth0MyAccountPasskeyManagement(UniversalBaseModel):
     type: typing.Literal["page:component:auth0:my_account:passkey_management"] = (
         "page:component:auth0:my_account:passkey_management"
@@ -183,6 +202,7 @@ PageComponentNoChildren = typing_extensions.Annotated[
         PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable,
         PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement,
         PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit,
+        PageComponentNoChildren_PageComponentAuth0MyOrganizationSsoProviderManagement,
         PageComponentNoChildren_PageComponentAuth0MyAccountPasskeyManagement,
         PageComponentNoChildren_PageComponentAuth0MyAccountMfaManagement,
     ],

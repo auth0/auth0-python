@@ -16,6 +16,7 @@ def test_clients_list_() -> None:
         app_type="app_type",
         external_client_id="external_client_id",
         agent_id="agent_id",
+        workload_identity_issuer_id="workload_identity_issuer_id",
         q="q",
     )
     verify_request_count(
@@ -33,6 +34,7 @@ def test_clients_list_() -> None:
             "app_type": "app_type",
             "external_client_id": "external_client_id",
             "agent_id": "agent_id",
+            "workload_identity_issuer_id": "workload_identity_issuer_id",
             "q": "q",
         },
         1,

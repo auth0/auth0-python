@@ -55,7 +55,6 @@ def test_branding_phone_templates_reset() -> None:
     client = get_client(test_id)
     client.branding.phone.templates.reset(
         id="id",
-        request={"key": "value"},
     )
     verify_request_count(test_id, "PATCH", "/branding/phone/templates/id/reset", None, 1)
 

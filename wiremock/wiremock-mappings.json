@@ -983,6 +983,9 @@
           "agent_id": {
             "equalTo": "agent_id"
           },
+          "workload_identity_issuer_id": {
+            "equalTo": "workload_identity_issuer_id"
+          },
           "q": {
             "equalTo": "q"
           }
@@ -1022,7 +1025,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
+        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"workload_federation\": {\n      \"issuer_id\": \"issuer_id\",\n      \"rules\": [\n        {\n          \"claim\": \"claim\",\n          \"pattern\": \"pattern\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1183,7 +1186,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
+        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"workload_federation\": {\n      \"issuer_id\": \"issuer_id\",\n      \"rules\": [\n        {\n          \"claim\": \"claim\",\n          \"pattern\": \"pattern\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1255,7 +1258,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
+        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"workload_federation\": {\n      \"issuer_id\": \"issuer_id\",\n      \"rules\": [\n        {\n          \"claim\": \"claim\",\n          \"pattern\": \"pattern\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1291,7 +1294,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
+        "body": "{\n  \"client_id\": \"client_id\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"tenant\": \"tenant\",\n  \"name\": \"name\",\n  \"description\": \"description\",\n  \"global\": true,\n  \"client_secret\": \"client_secret\",\n  \"app_type\": \"native\",\n  \"logo_uri\": \"logo_uri\",\n  \"is_first_party\": true,\n  \"oidc_conformant\": true,\n  \"callbacks\": [\n    \"callbacks\"\n  ],\n  \"allowed_origins\": [\n    \"allowed_origins\"\n  ],\n  \"web_origins\": [\n    \"web_origins\"\n  ],\n  \"client_aliases\": [\n    \"client_aliases\"\n  ],\n  \"allowed_clients\": [\n    \"allowed_clients\"\n  ],\n  \"allowed_logout_urls\": [\n    \"allowed_logout_urls\"\n  ],\n  \"session_transfer\": {\n    \"can_create_session_transfer_token\": true,\n    \"enforce_cascade_revocation\": true,\n    \"allowed_authentication_methods\": [\n      \"cookie\"\n    ],\n    \"enforce_device_binding\": \"ip\",\n    \"allow_refresh_token\": true,\n    \"enforce_online_refresh_tokens\": true,\n    \"delegation\": {\n      \"allow_delegated_access\": true,\n      \"enforce_device_binding\": \"ip\"\n    }\n  },\n  \"oidc_logout\": {\n    \"backchannel_logout_urls\": [\n      \"backchannel_logout_urls\"\n    ],\n    \"backchannel_logout_initiators\": {\n      \"mode\": \"custom\",\n      \"selected_initiators\": [\n        \"rp-logout\"\n      ]\n    },\n    \"backchannel_logout_session_metadata\": {\n      \"include\": true\n    }\n  },\n  \"grant_types\": [\n    \"grant_types\"\n  ],\n  \"jwt_configuration\": {\n    \"lifetime_in_seconds\": 1,\n    \"secret_encoded\": true,\n    \"scopes\": {\n      \"key\": \"value\"\n    },\n    \"alg\": \"HS256\"\n  },\n  \"signing_keys\": [\n    {\n      \"pkcs7\": \"pkcs7\",\n      \"cert\": \"cert\",\n      \"subject\": \"subject\"\n    }\n  ],\n  \"encryption_key\": {\n    \"pub\": \"pub\",\n    \"cert\": \"cert\",\n    \"subject\": \"subject\"\n  },\n  \"sso\": true,\n  \"sso_disabled\": true,\n  \"cross_origin_authentication\": true,\n  \"cross_origin_loc\": \"cross_origin_loc\",\n  \"custom_login_page_on\": true,\n  \"custom_login_page\": \"custom_login_page\",\n  \"custom_login_page_preview\": \"custom_login_page_preview\",\n  \"form_template\": \"form_template\",\n  \"addons\": {\n    \"aws\": {\n      \"principal\": \"principal\",\n      \"role\": \"role\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"azure_blob\": {\n      \"accountName\": \"accountName\",\n      \"storageAccessKey\": \"storageAccessKey\",\n      \"containerName\": \"containerName\",\n      \"blobName\": \"blobName\",\n      \"expiration\": 1,\n      \"signedIdentifier\": \"signedIdentifier\",\n      \"blob_read\": true,\n      \"blob_write\": true,\n      \"blob_delete\": true,\n      \"container_read\": true,\n      \"container_write\": true,\n      \"container_delete\": true,\n      \"container_list\": true\n    },\n    \"azure_sb\": {\n      \"namespace\": \"namespace\",\n      \"sasKeyName\": \"sasKeyName\",\n      \"sasKey\": \"sasKey\",\n      \"entityPath\": \"entityPath\",\n      \"expiration\": 1\n    },\n    \"rms\": {\n      \"url\": \"url\"\n    },\n    \"mscrm\": {\n      \"url\": \"url\"\n    },\n    \"slack\": {\n      \"team\": \"team\"\n    },\n    \"sentry\": {\n      \"org_slug\": \"org_slug\",\n      \"base_url\": \"base_url\"\n    },\n    \"box\": {\n      \"key\": \"value\"\n    },\n    \"cloudbees\": {\n      \"key\": \"value\"\n    },\n    \"concur\": {\n      \"key\": \"value\"\n    },\n    \"dropbox\": {\n      \"key\": \"value\"\n    },\n    \"echosign\": {\n      \"domain\": \"domain\"\n    },\n    \"egnyte\": {\n      \"domain\": \"domain\"\n    },\n    \"firebase\": {\n      \"secret\": \"secret\",\n      \"private_key_id\": \"private_key_id\",\n      \"private_key\": \"private_key\",\n      \"client_email\": \"client_email\",\n      \"lifetime_in_seconds\": 1\n    },\n    \"newrelic\": {\n      \"account\": \"account\"\n    },\n    \"office365\": {\n      \"domain\": \"domain\",\n      \"connection\": \"connection\"\n    },\n    \"salesforce\": {\n      \"entity_id\": \"entity_id\"\n    },\n    \"salesforce_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"salesforce_sandbox_api\": {\n      \"clientid\": \"clientid\",\n      \"principal\": \"principal\",\n      \"communityName\": \"communityName\",\n      \"community_url_section\": \"community_url_section\"\n    },\n    \"samlp\": {\n      \"mappings\": {\n        \"key\": \"value\"\n      },\n      \"audience\": \"audience\",\n      \"recipient\": \"recipient\",\n      \"createUpnClaim\": true,\n      \"mapUnknownClaimsAsIs\": true,\n      \"passthroughClaimsWithNoMapping\": true,\n      \"mapIdentities\": true,\n      \"signatureAlgorithm\": \"signatureAlgorithm\",\n      \"digestAlgorithm\": \"digestAlgorithm\",\n      \"issuer\": \"issuer\",\n      \"destination\": \"destination\",\n      \"lifetimeInSeconds\": 1,\n      \"signResponse\": true,\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\",\n      \"nameIdentifierProbes\": [\n        \"nameIdentifierProbes\"\n      ],\n      \"authnContextClassRef\": \"authnContextClassRef\"\n    },\n    \"layer\": {\n      \"providerId\": \"providerId\",\n      \"keyId\": \"keyId\",\n      \"privateKey\": \"privateKey\",\n      \"principal\": \"principal\",\n      \"expiration\": 1\n    },\n    \"sap_api\": {\n      \"clientid\": \"clientid\",\n      \"usernameAttribute\": \"usernameAttribute\",\n      \"tokenEndpointUrl\": \"tokenEndpointUrl\",\n      \"scope\": \"scope\",\n      \"servicePassword\": \"servicePassword\",\n      \"nameIdentifierFormat\": \"nameIdentifierFormat\"\n    },\n    \"sharepoint\": {\n      \"url\": \"url\",\n      \"external_url\": [\n        \"external_url\"\n      ]\n    },\n    \"springcm\": {\n      \"acsurl\": \"acsurl\"\n    },\n    \"wams\": {\n      \"masterkey\": \"masterkey\"\n    },\n    \"wsfed\": {\n      \"key\": \"value\"\n    },\n    \"zendesk\": {\n      \"accountName\": \"accountName\"\n    },\n    \"zoom\": {\n      \"account\": \"account\"\n    },\n    \"sso_integration\": {\n      \"name\": \"name\",\n      \"version\": \"version\"\n    }\n  },\n  \"token_endpoint_auth_method\": \"none\",\n  \"is_token_endpoint_ip_header_trusted\": true,\n  \"client_metadata\": {\n    \"key\": \"value\"\n  },\n  \"mobile\": {\n    \"android\": {\n      \"app_package_name\": \"app_package_name\",\n      \"sha256_cert_fingerprints\": [\n        \"sha256_cert_fingerprints\"\n      ]\n    },\n    \"ios\": {\n      \"team_id\": \"team_id\",\n      \"app_bundle_identifier\": \"app_bundle_identifier\"\n    }\n  },\n  \"initiate_login_uri\": \"initiate_login_uri\",\n  \"native_social_login\": {\n    \"apple\": {\n      \"enabled\": true\n    },\n    \"facebook\": {\n      \"enabled\": true\n    },\n    \"google\": {\n      \"enabled\": true\n    }\n  },\n  \"fedcm_login\": {\n    \"google\": {\n      \"is_enabled\": true\n    }\n  },\n  \"refresh_token\": {\n    \"rotation_type\": \"rotating\",\n    \"expiration_type\": \"expiring\",\n    \"leeway\": 1,\n    \"token_lifetime\": 1,\n    \"infinite_token_lifetime\": true,\n    \"idle_token_lifetime\": 1,\n    \"infinite_idle_token_lifetime\": true,\n    \"policies\": [\n      {\n        \"audience\": \"audience\",\n        \"scope\": [\n          \"scope\"\n        ]\n      }\n    ]\n  },\n  \"default_organization\": {\n    \"organization_id\": \"organization_id\",\n    \"flows\": [\n      \"client_credentials\"\n    ]\n  },\n  \"organization_usage\": \"deny\",\n  \"organization_require_behavior\": \"no_prompt\",\n  \"organization_discovery_methods\": [\n    \"email\"\n  ],\n  \"client_authentication_methods\": {\n    \"private_key_jwt\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"self_signed_tls_client_auth\": {\n      \"credentials\": [\n        {\n          \"id\": \"id\"\n        }\n      ]\n    },\n    \"workload_federation\": {\n      \"issuer_id\": \"issuer_id\",\n      \"rules\": [\n        {\n          \"claim\": \"claim\",\n          \"pattern\": \"pattern\"\n        }\n      ]\n    }\n  },\n  \"require_pushed_authorization_requests\": true,\n  \"require_proof_of_possession\": true,\n  \"signed_request_object\": {\n    \"required\": true,\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ]\n  },\n  \"token_vault_privileged_access\": {\n    \"credentials\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"ip_allowlist\": [\n      \"ip_allowlist\"\n    ],\n    \"grants\": [\n      {\n        \"connection\": \"connection\",\n        \"scopes\": [\n          \"scopes\"\n        ]\n      }\n    ]\n  },\n  \"compliance_level\": \"none\",\n  \"skip_non_verifiable_callback_uri_confirmation_prompt\": true,\n  \"token_exchange\": {\n    \"allow_any_profile_of_type\": [\n      \"custom_authentication\"\n    ]\n  },\n  \"par_request_expiry\": 1,\n  \"token_quota\": {\n    \"client_credentials\": {\n      \"enforce\": true,\n      \"per_day\": 1,\n      \"per_hour\": 1\n    }\n  },\n  \"express_configuration\": {\n    \"initiate_login_uri_template\": \"initiate_login_uri_template\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"enable_client\": true,\n    \"enable_organization\": true,\n    \"linked_clients\": [\n      {\n        \"client_id\": \"client_id\"\n      }\n    ],\n    \"okta_oin_client_id\": \"okta_oin_client_id\",\n    \"admin_login_domain\": \"admin_login_domain\",\n    \"oin_submission_id\": \"oin_submission_id\",\n    \"okta_oin_listing_url\": \"okta_oin_listing_url\"\n  },\n  \"b2b_integration_configuration\": {\n    \"sso_profiles\": [\n      \"sso_profiles\"\n    ],\n    \"integration_type\": \"custom_auth_server\"\n  },\n  \"my_organization_configuration\": {\n    \"connection_profile_id\": \"connection_profile_id\",\n    \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n    \"allowed_strategies\": [\n      \"pingfederate\"\n    ],\n    \"third_party_client_access\": {\n      \"default_value\": \"block\",\n      \"allowed_values\": [\n        \"allow\"\n      ]\n    },\n    \"connection_deletion_behavior\": \"allow\",\n    \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n    \"enforce_permission_ceiling\": true,\n    \"enforce_self_assignment_restriction\": true\n  },\n  \"google_account_linking\": {\n    \"allow_streamlined_linking\": true\n  },\n  \"identity_assertion_authorization_grant\": {\n    \"active\": true\n  },\n  \"anonymous_sessions\": {\n    \"active\": true\n  },\n  \"enforce_anon_session_transfer_network_binding\": \"ip\",\n  \"third_party_security_mode\": \"strict\",\n  \"oidc_support\": {\n    \"is_allowed\": true,\n    \"allow_all_scopes\": true,\n    \"allowed_scopes\": [\n      \"profile\"\n    ]\n  },\n  \"redirection_policy\": \"allow_always\",\n  \"resource_server_identifier\": \"resource_server_identifier\",\n  \"async_approval_notification_channels\": [\n    \"guardian-push\"\n  ],\n  \"external_metadata_type\": \"cimd\",\n  \"external_metadata_created_by\": \"admin\",\n  \"external_metadata_status\": \"available\",\n  \"agent_id\": \"agent_id\",\n  \"external_client_id\": \"external_client_id\",\n  \"jwks_uri\": \"jwks_uri\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1330,7 +1333,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"next\": \"next\",\n  \"connection_profiles\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n      \"enabled_features\": [\n        \"scim\"\n      ],\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    }\n  ]\n}",
+        "body": "{\n  \"next\": \"next\",\n  \"connection_profiles\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n      \"enabled_features\": [\n        \"scim\"\n      ],\n      \"domain_aliases_config\": {\n        \"domain_verification\": \"none\"\n      },\n      \"cross_app_access_resource_app\": {\n        \"status\": {\n          \"default_value\": \"enabled\"\n        }\n      }\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1362,7 +1365,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"domain_aliases_config\": {\n    \"domain_verification\": \"none\"\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1466,7 +1469,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"domain_aliases_config\": {\n    \"domain_verification\": \"none\"\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1538,7 +1541,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"organization\": {\n    \"show_as_button\": \"none\",\n    \"assign_membership_on_login\": \"none\"\n  },\n  \"connection_name_prefix_template\": \"connection_name_prefix_template\",\n  \"enabled_features\": [\n    \"scim\"\n  ],\n  \"strategy_overrides\": {\n    \"pingfederate\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"ad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"adfs\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"waad\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"google-apps\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"okta\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"oidc\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    },\n    \"samlp\": {\n      \"enabled_features\": [\n        \"scim\"\n      ]\n    }\n  },\n  \"provisioning\": {\n    \"scim\": {\n      \"tokens\": {\n        \"scopes\": [\n          \"get:users\"\n        ]\n      }\n    },\n    \"google_workspace\": {\n      \"sync_users\": true\n    }\n  },\n  \"domain_aliases_config\": {\n    \"domain_verification\": \"none\"\n  },\n  \"cross_app_access_resource_app\": {\n    \"status\": {\n      \"default_value\": \"enabled\",\n      \"allowed_values\": [\n        \"enabled\"\n      ]\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3857,6 +3860,185 @@
       }
     },
     {
+      "id": "fc5425b1-773e-4e72-b77f-bf8e313878da",
+      "name": "Get metric streams - default",
+      "request": {
+        "urlPathTemplate": "/metric-streams",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "from": {
+            "equalTo": "from"
+          },
+          "take": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"metric_streams\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"subscriptions\": [\n        {\n          \"metric_type\": \"auth0.api_request.count\"\n        }\n      ],\n      \"status\": \"enabled\",\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\",\n      \"destination\": {\n        \"type\": \"datadog\",\n        \"configuration\": {\n          \"site\": \"site\"\n        }\n      }\n    }\n  ],\n  \"next\": \"next\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fc5425b1-773e-4e72-b77f-bf8e313878da",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "03be737c-55e5-42cf-bf5e-836a74c8d039",
+      "name": "Create a metric stream - default",
+      "request": {
+        "urlPathTemplate": "/metric-streams",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"subscriptions\": [\n    {\n      \"metric_type\": \"auth0.api_request.count\"\n    }\n  ],\n  \"status\": \"enabled\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"destination\": {\n    \"type\": \"datadog\",\n    \"configuration\": {\n      \"site\": \"site\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "03be737c-55e5-42cf-bf5e-836a74c8d039",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "6ffcd62e-9b4e-4006-b28d-34243530fbff",
+      "name": "Get a metric stream by ID - default",
+      "request": {
+        "urlPathTemplate": "/metric-streams/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"subscriptions\": [\n    {\n      \"metric_type\": \"auth0.api_request.count\"\n    }\n  ],\n  \"status\": \"enabled\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"destination\": {\n    \"type\": \"datadog\",\n    \"configuration\": {\n      \"site\": \"site\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6ffcd62e-9b4e-4006-b28d-34243530fbff",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a8455b30-bd94-4a73-803f-ebe6115cc4f0",
+      "name": "Delete a metric stream - default",
+      "request": {
+        "urlPathTemplate": "/metric-streams/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a8455b30-bd94-4a73-803f-ebe6115cc4f0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a8745cc1-b7cf-4f01-8124-5fa84923bcfa",
+      "name": "Update a metric stream - default",
+      "request": {
+        "urlPathTemplate": "/metric-streams/{id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"subscriptions\": [\n    {\n      \"metric_type\": \"auth0.api_request.count\"\n    }\n  ],\n  \"status\": \"enabled\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\",\n  \"destination\": {\n    \"type\": \"datadog\",\n    \"configuration\": {\n      \"site\": \"site\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a8745cc1-b7cf-4f01-8124-5fa84923bcfa",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "858e0070-39b1-460a-a2d5-53d0a5c3524a",
       "name": "Get all access control list entries for a tenant - default",
       "request": {
@@ -4063,6 +4245,193 @@
         }
       },
       "uuid": "80648d37-b6ab-4ab4-ba80-17f00933453d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8032ba05-4233-422f-87a0-dbe77dca80ed",
+      "name": "Get organization templates - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "from": {
+            "equalTo": "from"
+          },
+          "take": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"next\": \"next\",\n  \"organization_templates\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"is_default\": true,\n      \"organization_deletion_behavior\": \"allow\",\n      \"connection_deletion_behavior\": \"allow\",\n      \"enforce_permission_ceiling\": true,\n      \"enforce_self_assignment_restriction\": true,\n      \"connection_profile_id\": \"connection_profile_id\",\n      \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n      \"allowed_strategies\": [\n        \"adfs\"\n      ],\n      \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n      \"admin_roles_assignment\": [\n        \"admin_roles_assignment\"\n      ],\n      \"use_for_organization_discovery\": {\n        \"default_value\": true\n      },\n      \"third_party_client_access\": {\n        \"default_value\": \"block\",\n        \"allowed_values\": [\n          \"allow\"\n        ]\n      },\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8032ba05-4233-422f-87a0-dbe77dca80ed",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "d0ef713b-3207-460d-8c96-60d152baf538",
+      "name": "Create an organization template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"is_default\": true,\n  \"organization_deletion_behavior\": \"allow\",\n  \"connection_deletion_behavior\": \"allow\",\n  \"enforce_permission_ceiling\": true,\n  \"enforce_self_assignment_restriction\": true,\n  \"connection_profile_id\": \"connection_profile_id\",\n  \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n  \"allowed_strategies\": [\n    \"adfs\"\n  ],\n  \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n  \"admin_roles_assignment\": [\n    \"admin_roles_assignment\"\n  ],\n  \"use_for_organization_discovery\": {\n    \"default_value\": true,\n    \"allowed_values\": [\n      true\n    ]\n  },\n  \"third_party_client_access\": {\n    \"default_value\": \"block\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  },\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d0ef713b-3207-460d-8c96-60d152baf538",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "96d95b7a-7269-4bdc-98df-28fb7c1d2c5a",
+      "name": "Get organization template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"is_default\": true,\n  \"organization_deletion_behavior\": \"allow\",\n  \"connection_deletion_behavior\": \"allow\",\n  \"enforce_permission_ceiling\": true,\n  \"enforce_self_assignment_restriction\": true,\n  \"connection_profile_id\": \"connection_profile_id\",\n  \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n  \"allowed_strategies\": [\n    \"adfs\"\n  ],\n  \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n  \"admin_roles_assignment\": [\n    \"admin_roles_assignment\"\n  ],\n  \"use_for_organization_discovery\": {\n    \"default_value\": true,\n    \"allowed_values\": [\n      true\n    ]\n  },\n  \"third_party_client_access\": {\n    \"default_value\": \"block\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  },\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "96d95b7a-7269-4bdc-98df-28fb7c1d2c5a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ef471896-6d56-4f21-99e3-8d4dcb359dde",
+      "name": "Modify an organization template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates/{id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"is_default\": true,\n  \"organization_deletion_behavior\": \"allow\",\n  \"connection_deletion_behavior\": \"allow\",\n  \"enforce_permission_ceiling\": true,\n  \"enforce_self_assignment_restriction\": true,\n  \"connection_profile_id\": \"connection_profile_id\",\n  \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n  \"allowed_strategies\": [\n    \"adfs\"\n  ],\n  \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n  \"admin_roles_assignment\": [\n    \"admin_roles_assignment\"\n  ],\n  \"use_for_organization_discovery\": {\n    \"default_value\": true,\n    \"allowed_values\": [\n      true\n    ]\n  },\n  \"third_party_client_access\": {\n    \"default_value\": \"block\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  },\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ef471896-6d56-4f21-99e3-8d4dcb359dde",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8efcf58a-7877-473d-89dd-b497be80ab92",
+      "name": "Get organizations assigned to a template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates/{id}/organizations",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        },
+        "queryParameters": {
+          "from": {
+            "equalTo": "from"
+          },
+          "take": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"next\": \"next\",\n  \"organizations\": [\n    {\n      \"id\": \"id\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8efcf58a-7877-473d-89dd-b497be80ab92",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -5246,7 +5615,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"start\": 1.1,\n  \"limit\": 1.1,\n  \"total\": 1.1,\n  \"roles\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"description\": \"description\",\n      \"type\": \"tenant\",\n      \"owner_id\": \"owner_id\"\n    }\n  ]\n}",
+        "body": "{\n  \"start\": 1.1,\n  \"limit\": 1.1,\n  \"total\": 1.1,\n  \"total_is_capped\": true,\n  \"roles\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"description\": \"description\",\n      \"type\": \"tenant\",\n      \"owner_id\": \"owner_id\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -7249,6 +7618,185 @@
       }
     },
     {
+      "id": "11960a9b-29c3-40a8-b3f6-6bc7c74f996d",
+      "name": "List workload identity issuers - default",
+      "request": {
+        "urlPathTemplate": "/workload-identity-issuers",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "queryParameters": {
+          "from": {
+            "equalTo": "from"
+          },
+          "take": {
+            "equalTo": "1"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"next\": \"next\",\n  \"workload_identity_issuers\": [\n    {\n      \"id\": \"id\",\n      \"display_name\": \"display_name\",\n      \"issuer\": \"issuer\",\n      \"jwks_uri\": \"jwks_uri\",\n      \"mappings\": [\n        {\n          \"source_claim\": \"source_claim\",\n          \"target_claim\": \"target_claim\"\n        }\n      ],\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "11960a9b-29c3-40a8-b3f6-6bc7c74f996d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "47095bc3-76ea-41fb-bd37-71f8705d16f7",
+      "name": "Create a workload identity issuer - default",
+      "request": {
+        "urlPathTemplate": "/workload-identity-issuers",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"id\": \"id\",\n  \"display_name\": \"display_name\",\n  \"issuer\": \"issuer\",\n  \"jwks_uri\": \"jwks_uri\",\n  \"mappings\": [\n    {\n      \"source_claim\": \"source_claim\",\n      \"target_claim\": \"target_claim\"\n    }\n  ],\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "47095bc3-76ea-41fb-bd37-71f8705d16f7",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0e7304db-a6f3-45d3-a405-6f17eb143a97",
+      "name": "Get a workload identity issuer - default",
+      "request": {
+        "urlPathTemplate": "/workload-identity-issuers/{issuer_id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "issuer_id": {
+            "equalTo": "issuer_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"display_name\": \"display_name\",\n  \"issuer\": \"issuer\",\n  \"jwks_uri\": \"jwks_uri\",\n  \"mappings\": [\n    {\n      \"source_claim\": \"source_claim\",\n      \"target_claim\": \"target_claim\"\n    }\n  ],\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0e7304db-a6f3-45d3-a405-6f17eb143a97",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "9dba0de3-eca2-4a4a-b184-d35749c904f5",
+      "name": "Delete a workload identity issuer - default",
+      "request": {
+        "urlPathTemplate": "/workload-identity-issuers/{issuer_id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "issuer_id": {
+            "equalTo": "issuer_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9dba0de3-eca2-4a4a-b184-d35749c904f5",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4e8a724a-e30e-472b-bce8-cafc0827f413",
+      "name": "Update a workload identity issuer - default",
+      "request": {
+        "urlPathTemplate": "/workload-identity-issuers/{issuer_id}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "issuer_id": {
+            "equalTo": "issuer_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"display_name\": \"display_name\",\n  \"issuer\": \"issuer\",\n  \"jwks_uri\": \"jwks_uri\",\n  \"mappings\": [\n    {\n      \"source_claim\": \"source_claim\",\n      \"target_claim\": \"target_claim\"\n    }\n  ],\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4e8a724a-e30e-472b-bce8-cafc0827f413",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ccdc2dc5-d900-4938-9ae0-3a9466191ed1",
       "name": "Get an action's versions - default",
       "request": {
@@ -8842,7 +9390,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"templates\": [\n    {\n      \"id\": \"id\",\n      \"channel\": \"channel\",\n      \"customizable\": true,\n      \"tenant\": \"tenant\",\n      \"content\": {},\n      \"type\": \"otp_verify\",\n      \"disabled\": true\n    }\n  ]\n}",
+        "body": "{\n  \"templates\": [\n    {\n      \"id\": \"id\",\n      \"channel\": \"channel\",\n      \"customizable\": true,\n      \"tenant\": \"tenant\",\n      \"content\": {},\n      \"type\": \"otp_verify\",\n      \"disabled\": true,\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8874,7 +9422,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true,\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8910,7 +9458,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true,\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -8982,7 +9530,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true,\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -9018,7 +9566,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"id\": \"x\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"x\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"x\",\n    \"body\": {\n      \"text\": \"x\",\n      \"voice\": \"x\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true\n}",
+        "body": "{\n  \"id\": \"id\",\n  \"channel\": \"channel\",\n  \"customizable\": true,\n  \"tenant\": \"tenant\",\n  \"content\": {\n    \"syntax\": \"syntax\",\n    \"from\": \"from\",\n    \"body\": {\n      \"text\": \"text\",\n      \"voice\": \"voice\"\n    }\n  },\n  \"type\": \"otp_verify\",\n  \"disabled\": true,\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -14138,7 +14686,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"start\": 1.1,\n  \"limit\": 1.1,\n  \"total\": 1.1,\n  \"client_grants\": [\n    {\n      \"id\": \"id\",\n      \"client_id\": \"client_id\",\n      \"audience\": \"audience\",\n      \"scope\": [\n        \"scope\"\n      ],\n      \"organization_usage\": \"deny\",\n      \"allow_any_organization\": true\n    }\n  ]\n}",
+        "body": "{\n  \"start\": 1.1,\n  \"limit\": 1.1,\n  \"total\": 1.1,\n  \"client_grants\": [\n    {\n      \"id\": \"id\",\n      \"client_id\": \"client_id\",\n      \"audience\": \"audience\",\n      \"scope\": [\n        \"scope\"\n      ],\n      \"organization_usage\": \"deny\",\n      \"allow_any_organization\": true,\n      \"subject_type\": \"client\",\n      \"allow_all_scopes\": true\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -14174,7 +14722,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"id\": \"id\",\n  \"client_id\": \"client_id\",\n  \"audience\": \"audience\",\n  \"scope\": [\n    \"scope\"\n  ],\n  \"organization_usage\": \"deny\",\n  \"allow_any_organization\": true\n}",
+        "body": "{\n  \"grant_id\": \"grant_id\",\n  \"client_id\": \"client_id\",\n  \"audience\": \"audience\",\n  \"scope\": [\n    \"scope\"\n  ],\n  \"organization_usage\": \"deny\",\n  \"allow_any_organization\": true,\n  \"subject_type\": \"client\",\n  \"allow_all_scopes\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15355,6 +15903,120 @@
         }
       },
       "uuid": "71dcfc22-87b0-4591-921b-7d7088bd16ae",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c2f5ec1c-5df7-4f2c-9343-e5e3f3f637ef",
+      "name": "Get organization template for organization - default",
+      "request": {
+        "urlPathTemplate": "/organizations/{id}/organization-templates",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"is_default\": true,\n  \"organization_deletion_behavior\": \"allow\",\n  \"connection_deletion_behavior\": \"allow\",\n  \"enforce_permission_ceiling\": true,\n  \"enforce_self_assignment_restriction\": true,\n  \"connection_profile_id\": \"connection_profile_id\",\n  \"user_attribute_profile_id\": \"user_attribute_profile_id\",\n  \"allowed_strategies\": [\n    \"adfs\"\n  ],\n  \"invitation_landing_client_id\": \"invitation_landing_client_id\",\n  \"admin_roles_assignment\": [\n    \"admin_roles_assignment\"\n  ],\n  \"use_for_organization_discovery\": {\n    \"default_value\": true,\n    \"allowed_values\": [\n      true\n    ]\n  },\n  \"third_party_client_access\": {\n    \"default_value\": \"block\",\n    \"allowed_values\": [\n      \"allow\"\n    ]\n  },\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c2f5ec1c-5df7-4f2c-9343-e5e3f3f637ef",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "50ff1eeb-7359-44c1-94f5-552cd5844704",
+      "name": "Assign an organization template to an organization - default",
+      "request": {
+        "urlPathTemplate": "/organizations/{id}/organization-templates/{template_id}",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          },
+          "template_id": {
+            "equalTo": "template_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "50ff1eeb-7359-44c1-94f5-552cd5844704",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f4cc26a9-f247-4729-96f3-d61861a61351",
+      "name": "Unassign an organization template from an organization - default",
+      "request": {
+        "urlPathTemplate": "/organizations/{id}/organization-templates/{template_id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          },
+          "template_id": {
+            "equalTo": "template_id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f4cc26a9-f247-4729-96f3-d61861a61351",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -18351,6 +19013,6 @@
     }
   ],
   "meta": {
-    "total": 490
+    "total": 508
   }
 }

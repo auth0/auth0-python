@@ -18,6 +18,9 @@ from .page_component_auth_0_my_organization_domain_table_config import PageCompo
 from .page_component_auth_0_my_organization_member_management_config import (
     PageComponentAuth0MyOrganizationMemberManagementConfig,
 )
+from .page_component_auth_0_my_organization_sso_provider_management_config import (
+    PageComponentAuth0MyOrganizationSsoProviderManagementConfig,
+)
 from .page_component_auth_0_structure_section_config import PageComponentAuth0StructureSectionConfig
 from .page_component_auth_0_structure_separator_config import PageComponentAuth0StructureSeparatorConfig
 from .page_component_auth_0_typography_heading_config import PageComponentAuth0TypographyHeadingConfig
@@ -156,6 +159,22 @@ class PageComponent_PageComponentAuth0MyOrganizationDetailsEdit(UniversalBaseMod
             extra = pydantic.Extra.allow
 
 
+class PageComponent_PageComponentAuth0MyOrganizationSsoProviderManagement(UniversalBaseModel):
+    type: typing.Literal["page:component:auth0:my_organization:sso_provider_management"] = (
+        "page:component:auth0:my_organization:sso_provider_management"
+    )
+    config: typing.Optional[PageComponentAuth0MyOrganizationSsoProviderManagementConfig] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class PageComponent_PageComponentAuth0MyAccountPasskeyManagement(UniversalBaseModel):
     type: typing.Literal["page:component:auth0:my_account:passkey_management"] = (
         "page:component:auth0:my_account:passkey_management"
@@ -199,6 +218,7 @@ PageComponent = typing_extensions.Annotated[
         PageComponent_PageComponentAuth0MyOrganizationDomainTable,
         PageComponent_PageComponentAuth0MyOrganizationMemberManagement,
         PageComponent_PageComponentAuth0MyOrganizationDetailsEdit,
+        PageComponent_PageComponentAuth0MyOrganizationSsoProviderManagement,
         PageComponent_PageComponentAuth0MyAccountPasskeyManagement,
         PageComponent_PageComponentAuth0MyAccountMfaManagement,
     ],
