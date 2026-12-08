@@ -15,7 +15,9 @@ from ..authentication.async_token_verifier import (
     AsyncTokenVerifier,
 )
 from ..test.authentication.test_token_verifier import (
+    JWKS_RESPONSE_MIXED_KEYS,
     JWKS_RESPONSE_MULTIPLE_KEYS,
+    JWKS_RESPONSE_NO_RSA_KEY,
     JWKS_RESPONSE_SINGLE_KEY,
     RSA_PUB_KEY_1_JWK,
     RSA_PUB_KEY_1_PEM,
@@ -112,6 +114,36 @@ class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
             timeout=ANY,
         )
         self.assertEqual(mock.call_count, 2)
+
+    @pytest.mark.asyncio
+    @aioresponses()
+    async def test_async_get_key_ignores_keys_that_are_not_rsa(self, mocked):
+        fetcher = AsyncJwksFetcher(JWKS_URI, cache_ttl=100)
+
+        callback, mock = get_callback(200, JWKS_RESPONSE_MIXED_KEYS)
+        mocked.get(JWKS_URI, callback=callback)
+
+        key_1 = await fetcher.get_key("test-key-1")
+        self.assertEqual(get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM)
+        self.assertEqual(mock.call_count, 1)
+
+    @pytest.mark.asyncio
+    @aioresponses()
+    async def test_async_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(
+        self, mocked
+    ):
+        fetcher = AsyncJwksFetcher(JWKS_URI, cache_ttl=100)
+
+        callback, _ = get_callback(200, JWKS_RESPONSE_NO_RSA_KEY)
+        mocked.get(JWKS_URI, callback=callback)
+        mocked.get(JWKS_URI, callback=callback)
+
+        with self.assertRaises(TokenValidationError) as err:
+            await fetcher.get_key("test-key-1")
+
+        self.assertEqual(
+            str(err.exception), 'RSA Public Key with ID "test-key-1" was not found.'
+        )
 
     @pytest.mark.asyncio
     @aioresponses()
