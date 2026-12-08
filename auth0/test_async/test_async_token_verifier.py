@@ -22,6 +22,7 @@ from ..test.authentication.test_token_verifier import (
     RSA_PUB_KEY_1_JWK,
     RSA_PUB_KEY_1_PEM,
     RSA_PUB_KEY_2_PEM,
+    SKIPPED_KEY_IDS,
 )
 from .test_asyncify import get_callback
 
@@ -134,7 +135,7 @@ class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
     ):
         fetcher = AsyncJwksFetcher(JWKS_URI, cache_ttl=100)
 
-        callback, _ = get_callback(200, JWKS_RESPONSE_NO_RSA_KEY)
+        callback, mock = get_callback(200, JWKS_RESPONSE_NO_RSA_KEY)
         mocked.get(JWKS_URI, callback=callback)
         mocked.get(JWKS_URI, callback=callback)
 
@@ -144,6 +145,30 @@ class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(
             str(err.exception), 'RSA Public Key with ID "test-key-1" was not found.'
         )
+        # The JWKS was just fetched, so it is not fetched again when the key is not found
+        self.assertEqual(mock.call_count, 1)
+
+    @pytest.mark.asyncio
+    @aioresponses()
+    async def test_async_get_key_fails_with_not_found_for_a_key_that_is_not_rsa(
+        self, mocked
+    ):
+        fetcher = AsyncJwksFetcher(JWKS_URI, cache_ttl=100)
+
+        callback, _ = get_callback(200, JWKS_RESPONSE_MIXED_KEYS)
+        # A key that is not found makes the fetcher fetch the JWKS again
+        mocked.get(JWKS_URI, callback=callback, repeat=True)
+
+        for key_id in SKIPPED_KEY_IDS:
+            with self.assertRaises(TokenValidationError) as err:
+                await fetcher.get_key(key_id)
+            self.assertEqual(
+                str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
+            )
+
+        # The RSA key of the same set is still found
+        key_1 = await fetcher.get_key("test-key-1")
+        self.assertEqual(get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM)
 
     @pytest.mark.asyncio
     @aioresponses()

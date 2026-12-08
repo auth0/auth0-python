@@ -37,6 +37,17 @@ NON_RSA_JWKS_KEYS = [
     {"kty": "AKP", "alg": "ML-DSA-65", "kid": "pq-key", "use": "sig", "pub": "AAAA"},
     {"kty": "XYZ", "kid": "unknown-key", "use": "sig"},
     {"kty": "EC", "crv": "P-256", "kid": "ec-key", "use": "sig", "x": "AAAA", "y": "AAAA"},
+    # a key without kty
+    {"kid": "missing-kty-key", "use": "sig", "n": "AAAA", "e": "AQAB"},
+    # kty is case-sensitive (RFC 7517 section 4.1), so this is not an RSA key
+    {"kty": "rsa", "kid": "lowercase-kty-key", "use": "sig", "n": "AAAA", "e": "AQAB"},
+]
+SKIPPED_KEY_IDS = [
+    "pq-key",
+    "unknown-key",
+    "ec-key",
+    "missing-kty-key",
+    "lowercase-kty-key",
 ]
 JWKS_RESPONSE_MIXED_KEYS = {"keys": [*NON_RSA_JWKS_KEYS, RSA_PUB_KEY_1_JWK]}
 JWKS_RESPONSE_NO_RSA_KEY = {"keys": NON_RSA_JWKS_KEYS}
@@ -191,12 +202,16 @@ class TestJwksFetcher(unittest.TestCase):
         mock_get.return_value.status_code = 200
         mock_get.return_value.json.return_value = JWKS_RESPONSE_MIXED_KEYS
 
-        with self.assertRaises(TokenValidationError) as err:
-            fetcher.get_key("pq-key")
+        for key_id in SKIPPED_KEY_IDS:
+            with self.assertRaises(TokenValidationError) as err:
+                fetcher.get_key(key_id)
+            self.assertEqual(
+                str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
+            )
 
-        self.assertEqual(
-            str(err.exception), 'RSA Public Key with ID "pq-key" was not found.'
-        )
+        # The RSA key of the same set is still found
+        key_1 = fetcher.get_key("test-key-1")
+        self.assertEqual(self._get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM)
 
     @patch("requests.get")
     def test_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(self, mock_get):
@@ -385,6 +400,48 @@ class TestTokenVerifier(unittest.TestCase):
         )
         tv._clock = MOCKED_CLOCK
         tv.verify(token)
+
+    @patch("requests.get")
+    def test_RS256_token_signature_passes_with_non_rsa_keys_in_jwks(self, mock_get):
+        from cryptography.hazmat.primitives.asymmetric import rsa
+
+        private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        rsa_jwk = json.loads(
+            jwt.algorithms.RSAAlgorithm.to_jwk(private_key.public_key())
+        )
+        rsa_jwk.update({"use": "sig", "kid": "signing-key"})
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = {
+            "keys": [*NON_RSA_JWKS_KEYS, rsa_jwk]
+        }
+
+        now = int(time.time())
+        token = jwt.encode(
+            {
+                "iss": expectations["issuer"],
+                "sub": "auth0|123456789",
+                "aud": expectations["audience"],
+                "iat": now,
+                "exp": now + 600,
+            },
+            private_key,
+            algorithm="RS256",
+            headers={"kid": "signing-key"},
+        )
+
+        sv = AsymmetricSignatureVerifier(
+            "https://app.myhosting.com/.well-known/jwks.json"
+        )
+        tv = TokenVerifier(
+            signature_verifier=sv,
+            issuer=expectations["issuer"],
+            audience=expectations["audience"],
+        )
+        payload = tv.verify(token)
+
+        self.assertEqual(payload["sub"], "auth0|123456789")
 
     def test_HS256_token_signature_fails(self):
         token = "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL3Rva2Vucy10ZXN0LmF1dGgwLmNvbS8iLCJzdWIiOiJhdXRoMHwxMjM0NTY3ODkiLCJhdWQiOlsidG9rZW5zLXRlc3QtMTIzIiwiZXh0ZXJuYWwtdGVzdC05OTkiXSwiZXhwIjoxNTg3NzY1MzYxLCJpYXQiOjE1ODc1OTI1NjEsIm5vbmNlIjoiYTFiMmMzZDRlNSIsImF6cCI6InRva2Vucy10ZXN0LTEyMyIsImF1dGhfdGltZSI6MTU4NzY3ODk2MX0.invalidsignature"
