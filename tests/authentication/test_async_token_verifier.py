@@ -35,6 +35,12 @@ class TestAsyncJwksFetcher(unittest.IsolatedAsyncioTestCase):
                 str(err.exception), f'RSA Public Key with ID "{key_id}" was not found.'
             )
 
+        # The RSA key of the same set is still found
+        key_1 = await fetcher.get_key("test-key-1")
+        self.assertEqual(
+            sync_tests.TestJwksFetcher._get_pem_bytes(key_1), RSA_PUB_KEY_1_PEM
+        )
+
     async def test_get_key_fails_with_not_found_when_the_jwks_has_no_rsa_key(self):
         fetcher = AsyncJwksFetcher("https://app.myhosting.com/.well-known/jwks.json")
         fetcher._async_client.get = AsyncMock(return_value=JWKS_RESPONSE_NO_RSA_KEY)
