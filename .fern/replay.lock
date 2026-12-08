@@ -30,14 +30,20 @@ generations:
     cli_version: unknown
     generator_versions:
       fernapi/fern-python-sdk: 5.26.0
-current_generation: 89e85b537368a6c746f34041680bd4f7fa3cfb5a
+  - commit_sha: 620fac8401e3357e82cb7a7fca72ef1000d999e3
+    tree_hash: 4b04d9fd7d08e2551608497f4e6c8b7a200870ce
+    timestamp: 2026-12-08T15:26:01.951Z
+    cli_version: unknown
+    generator_versions:
+      fernapi/fern-python-sdk: 5.26.0
+current_generation: 620fac8401e3357e82cb7a7fca72ef1000d999e3
 patches:
   - id: patch-3bac717a
     content_hash: sha256:f4ad3ba43b0430fa3dfb54bfcf588cb697efe8185eb30350f9955849f831083f
     original_commit: 3bac717acae703868197afb75fc26d296957a4fd
     original_message: Restore Auth0 telemetry headers and keep UPGRADING.md (#900)
     original_author: Kunal Dawar <35455566+developerkunal@users.noreply.github.com>
-    base_generation: 89e85b537368a6c746f34041680bd4f7fa3cfb5a
+    base_generation: 620fac8401e3357e82cb7a7fca72ef1000d999e3
     files:
       - src/auth0/management/core/client_wrapper.py
     patch_content: |
