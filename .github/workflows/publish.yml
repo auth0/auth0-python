@@ -28,9 +28,9 @@ jobs:
       - name: Build artifact
         run: |
           pip install --user --upgrade pip
-          pip install --user pipx
+          pip install --user "pipx==1.17.12"
           pipx ensurepath
-          pipx install poetry
+          pipx install "poetry==2.5.2"
           poetry config virtualenvs.in-project true
           poetry install --with dev
           poetry build
@@ -107,9 +107,9 @@ jobs:
       - name: Configure dependencies
         run: |
           pip install --user --upgrade pip
-          pip install --user pipx
+          pip install --user "pipx==1.17.12"
           pipx ensurepath
-          pipx install poetry
+          pipx install "poetry==2.5.2"
           poetry config virtualenvs.in-project true
           poetry install --with dev
           poetry self add "poetry-dynamic-versioning[plugin]"
