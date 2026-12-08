@@ -32,7 +32,7 @@ jobs:
       - name: Configure dependencies
         run: |
           pip install --user --upgrade pip
-          pip install --user pipx
+          pip install --user "pipx<1.19.3"
           pipx ensurepath
           pipx install sphinx==5.3.0
           pipx inject sphinx pyjwt cryptography sphinx-mdinclude sphinx-rtd-theme sphinx-autodoc-typehints
