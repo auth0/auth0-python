@@ -20,7 +20,8 @@ concurrency:
 jobs:
   run:
     name: Run
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now Ubuntu 26.04, which has no Python 3.9 for actions/setup-python
+    runs-on: ubuntu-24.04
 
     env:
       BUBBLEWRAP_ARGUMENTS: |
