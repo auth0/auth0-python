@@ -7,7 +7,7 @@
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/auth0/auth0-python)
 ![Downloads](https://img.shields.io/pypi/dw/auth0-python)
 [![License](https://img.shields.io/:license-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)
-[![CircleCI](https://img.shields.io/circleci/build/github/auth0/auth0-python)](https://circleci.com/gh/auth0/auth0-python)
+[![Build and Test](https://img.shields.io/github/actions/workflow/status/auth0/auth0-python/test.yml?branch=master&label=build)](https://github.com/auth0/auth0-python/actions/workflows/test.yml)
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fauth0%2Fauth0-python)
 
 The Auth0 Python library provides convenient access to the Auth0 APIs from Python.
