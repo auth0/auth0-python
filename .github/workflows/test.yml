@@ -54,6 +54,10 @@ jobs:
 
       - name: Configure dependencies
         run: |
+          # use a clean pipx home: the runner image ships pipx state under /opt/pipx that is not
+          # compatible with every Python in the matrix (e.g. Python 3.9)
+          export PIPX_HOME="$RUNNER_TEMP/pipx"
+          export PIPX_BIN_DIR="$HOME/.local/bin"
           sudo apt install bubblewrap
           pip install --user --upgrade pip
           pip install --user "pipx<1.19.3"
