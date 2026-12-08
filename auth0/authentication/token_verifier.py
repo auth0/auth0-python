@@ -195,11 +195,16 @@ class JwksFetcher:
     @staticmethod
     def _parse_jwks(jwks: dict[str, Any]) -> dict[str, RSAPublicKey]:
         """
-        Converts a JWK string representation into a binary certificate in PEM format.
+        Converts the RSA keys of a JWK set into public keys, indexed by key id.
+        Keys of any other type (for example EC or post-quantum keys) are ignored,
+        as they cannot be used to verify RSA signatures and must not prevent the RSA keys from being used.
         """
         keys: dict[str, RSAPublicKey] = {}
 
         for key in jwks["keys"]:
+            if key.get("kty") != "RSA":
+                continue
+
             # noinspection PyUnresolvedReferences
             # requirement already includes cryptography -> pyjwt[crypto]
             rsa_key: RSAPublicKey = jwt.algorithms.RSAAlgorithm.from_jwk(
