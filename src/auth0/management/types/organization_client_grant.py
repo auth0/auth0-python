@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .client_grant_subject_type_enum import ClientGrantSubjectTypeEnum
 from .organization_usage_enum import OrganizationUsageEnum
 
 
@@ -32,6 +33,12 @@ class OrganizationClientGrant(UniversalBaseModel):
     allow_any_organization: typing.Optional[bool] = pydantic.Field(default=None)
     """
     If enabled, any organization can be used with this grant. If disabled (default), the grant must be explicitly assigned to the desired organizations.
+    """
+
+    subject_type: ClientGrantSubjectTypeEnum
+    allow_all_scopes: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    If enabled, all scopes configured on the resource server are allowed for this grant.
     """
 
     if IS_PYDANTIC_V2:

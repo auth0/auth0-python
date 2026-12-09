@@ -113,6 +113,7 @@ class RawClientsClient:
         app_type: typing.Optional[str] = None,
         external_client_id: typing.Optional[str] = None,
         agent_id: typing.Optional[str] = None,
+        workload_identity_issuer_id: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
@@ -175,6 +176,9 @@ class RawClientsClient:
         agent_id : typing.Optional[str]
             Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
 
+        workload_identity_issuer_id : typing.Optional[str]
+            Optional filter by the workload identity issuer associated with the client.
+
         q : typing.Optional[str]
             Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
 
@@ -202,6 +206,7 @@ class RawClientsClient:
                 "app_type": app_type,
                 "external_client_id": external_client_id,
                 "agent_id": agent_id,
+                "workload_identity_issuer_id": workload_identity_issuer_id,
                 "q": q,
             },
             request_options=request_options,
@@ -228,6 +233,7 @@ class RawClientsClient:
                     app_type=app_type,
                     external_client_id=external_client_id,
                     agent_id=agent_id,
+                    workload_identity_issuer_id=workload_identity_issuer_id,
                     q=q,
                     request_options=request_options,
                 )
@@ -1975,6 +1981,7 @@ class AsyncRawClientsClient:
         app_type: typing.Optional[str] = None,
         external_client_id: typing.Optional[str] = None,
         agent_id: typing.Optional[str] = None,
+        workload_identity_issuer_id: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
@@ -2037,6 +2044,9 @@ class AsyncRawClientsClient:
         agent_id : typing.Optional[str]
             Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
 
+        workload_identity_issuer_id : typing.Optional[str]
+            Optional filter by the workload identity issuer associated with the client.
+
         q : typing.Optional[str]
             Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
 
@@ -2064,6 +2074,7 @@ class AsyncRawClientsClient:
                 "app_type": app_type,
                 "external_client_id": external_client_id,
                 "agent_id": agent_id,
+                "workload_identity_issuer_id": workload_identity_issuer_id,
                 "q": q,
             },
             request_options=request_options,
@@ -2092,6 +2103,7 @@ class AsyncRawClientsClient:
                         app_type=app_type,
                         external_client_id=external_client_id,
                         agent_id=agent_id,
+                        workload_identity_issuer_id=workload_identity_issuer_id,
                         q=q,
                         request_options=request_options,
                     )

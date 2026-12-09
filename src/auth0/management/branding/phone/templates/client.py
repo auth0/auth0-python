@@ -14,7 +14,6 @@ from ....types.partial_phone_template_content import PartialPhoneTemplateContent
 from ....types.phone_provider_delivery_method_enum import PhoneProviderDeliveryMethodEnum
 from ....types.phone_template_content import PhoneTemplateContent
 from ....types.phone_template_notification_type_enum import PhoneTemplateNotificationTypeEnum
-from ....types.reset_phone_template_request_content import ResetPhoneTemplateRequestContent
 from ....types.reset_phone_template_response_content import ResetPhoneTemplateResponseContent
 from ....types.update_phone_template_response_content import UpdatePhoneTemplateResponseContent
 from .raw_client import AsyncRawTemplatesClient, RawTemplatesClient
@@ -207,18 +206,12 @@ class TemplatesClient:
         return _response.data
 
     def reset(
-        self,
-        id: str,
-        *,
-        request: ResetPhoneTemplateRequestContent,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ResetPhoneTemplateResponseContent:
         """
         Parameters
         ----------
         id : str
-
-        request : ResetPhoneTemplateRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -237,10 +230,9 @@ class TemplatesClient:
         )
         client.branding.phone.templates.reset(
             id="id",
-            request={"key": "value"},
         )
         """
-        _response = self._raw_client.reset(id, request=request, request_options=request_options)
+        _response = self._raw_client.reset(id, request_options=request_options)
         return _response.data
 
     def test(
@@ -512,18 +504,12 @@ class AsyncTemplatesClient:
         return _response.data
 
     async def reset(
-        self,
-        id: str,
-        *,
-        request: ResetPhoneTemplateRequestContent,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ResetPhoneTemplateResponseContent:
         """
         Parameters
         ----------
         id : str
-
-        request : ResetPhoneTemplateRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -547,13 +533,12 @@ class AsyncTemplatesClient:
         async def main() -> None:
             await client.branding.phone.templates.reset(
                 id="id",
-                request={"key": "value"},
             )
 
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.reset(id, request=request, request_options=request_options)
+        _response = await self._raw_client.reset(id, request_options=request_options)
         return _response.data
 
     async def test(

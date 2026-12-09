@@ -31,6 +31,9 @@ from ..types.event_stream_cloud_event_group_role_assigned import EventStreamClou
 from ..types.event_stream_cloud_event_group_role_deleted import EventStreamCloudEventGroupRoleDeleted
 from ..types.event_stream_cloud_event_group_updated import EventStreamCloudEventGroupUpdated
 from ..types.event_stream_cloud_event_offset_only_message import EventStreamCloudEventOffsetOnlyMessage
+from ..types.event_stream_cloud_event_org_client_added import EventStreamCloudEventOrgClientAdded
+from ..types.event_stream_cloud_event_org_client_removed import EventStreamCloudEventOrgClientRemoved
+from ..types.event_stream_cloud_event_org_client_updated import EventStreamCloudEventOrgClientUpdated
 from ..types.event_stream_cloud_event_org_connection_added import EventStreamCloudEventOrgConnectionAdded
 from ..types.event_stream_cloud_event_org_connection_removed import EventStreamCloudEventOrgConnectionRemoved
 from ..types.event_stream_cloud_event_org_connection_updated import EventStreamCloudEventOrgConnectionUpdated
@@ -43,8 +46,13 @@ from ..types.event_stream_cloud_event_org_member_deleted import EventStreamCloud
 from ..types.event_stream_cloud_event_org_member_role_assigned import EventStreamCloudEventOrgMemberRoleAssigned
 from ..types.event_stream_cloud_event_org_member_role_deleted import EventStreamCloudEventOrgMemberRoleDeleted
 from ..types.event_stream_cloud_event_org_updated import EventStreamCloudEventOrgUpdated
+from ..types.event_stream_cloud_event_role_created import EventStreamCloudEventRoleCreated
+from ..types.event_stream_cloud_event_role_deleted import EventStreamCloudEventRoleDeleted
+from ..types.event_stream_cloud_event_role_updated import EventStreamCloudEventRoleUpdated
 from ..types.event_stream_cloud_event_user_created import EventStreamCloudEventUserCreated
 from ..types.event_stream_cloud_event_user_deleted import EventStreamCloudEventUserDeleted
+from ..types.event_stream_cloud_event_user_role_assigned import EventStreamCloudEventUserRoleAssigned
+from ..types.event_stream_cloud_event_user_role_deleted import EventStreamCloudEventUserRoleDeleted
 from ..types.event_stream_cloud_event_user_updated import EventStreamCloudEventUserUpdated
 from ..types.event_stream_subscribe_events_event_type_enum import EventStreamSubscribeEventsEventTypeEnum
 from ..types.event_stream_subscribe_events_response_content import EventStreamSubscribeEventsResponseContent
@@ -220,6 +228,45 @@ class RawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'group.updated': {e}, sse: {_sse!r}")
+                                elif _sse.event == "organization.client.added":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientAdded,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientAdded,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.added': {e}, sse: {_sse!r}"
+                                        )
+                                elif _sse.event == "organization.client.removed":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientRemoved,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientRemoved,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.removed': {e}, sse: {_sse!r}"
+                                        )
+                                elif _sse.event == "organization.client.updated":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientUpdated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientUpdated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.updated': {e}, sse: {_sse!r}"
+                                        )
                                 elif _sse.event == "organization.connection.added":
                                     try:
                                         yield typing.cast(
@@ -370,6 +417,39 @@ class RawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'organization.updated': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.created":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleCreated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleCreated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.created': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.deleted":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleDeleted,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleDeleted,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.deleted': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.updated":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleUpdated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleUpdated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.updated': {e}, sse: {_sse!r}")
                                 elif _sse.event == "user.created":
                                     try:
                                         yield typing.cast(
@@ -392,6 +472,28 @@ class RawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'user.deleted': {e}, sse: {_sse!r}")
+                                elif _sse.event == "user.role.assigned":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventUserRoleAssigned,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventUserRoleAssigned,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'user.role.assigned': {e}, sse: {_sse!r}")
+                                elif _sse.event == "user.role.deleted":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventUserRoleDeleted,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventUserRoleDeleted,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'user.role.deleted': {e}, sse: {_sse!r}")
                                 elif _sse.event == "user.updated":
                                     try:
                                         yield typing.cast(
@@ -681,6 +783,45 @@ class AsyncRawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'group.updated': {e}, sse: {_sse!r}")
+                                elif _sse.event == "organization.client.added":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientAdded,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientAdded,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.added': {e}, sse: {_sse!r}"
+                                        )
+                                elif _sse.event == "organization.client.removed":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientRemoved,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientRemoved,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.removed': {e}, sse: {_sse!r}"
+                                        )
+                                elif _sse.event == "organization.client.updated":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventOrgClientUpdated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventOrgClientUpdated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(
+                                            f"Failed to parse SSE event 'organization.client.updated': {e}, sse: {_sse!r}"
+                                        )
                                 elif _sse.event == "organization.connection.added":
                                     try:
                                         yield typing.cast(
@@ -831,6 +972,39 @@ class AsyncRawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'organization.updated': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.created":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleCreated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleCreated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.created': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.deleted":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleDeleted,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleDeleted,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.deleted': {e}, sse: {_sse!r}")
+                                elif _sse.event == "role.updated":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventRoleUpdated,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventRoleUpdated,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'role.updated': {e}, sse: {_sse!r}")
                                 elif _sse.event == "user.created":
                                     try:
                                         yield typing.cast(
@@ -853,6 +1027,28 @@ class AsyncRawEventsClient:
                                         )
                                     except Exception as e:
                                         warning(f"Failed to parse SSE event 'user.deleted': {e}, sse: {_sse!r}")
+                                elif _sse.event == "user.role.assigned":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventUserRoleAssigned,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventUserRoleAssigned,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'user.role.assigned': {e}, sse: {_sse!r}")
+                                elif _sse.event == "user.role.deleted":
+                                    try:
+                                        yield typing.cast(
+                                            EventStreamCloudEventUserRoleDeleted,
+                                            parse_obj_as(
+                                                type_=EventStreamCloudEventUserRoleDeleted,  # type: ignore
+                                                object_=json.loads(_sse.data),
+                                            ),
+                                        )
+                                    except Exception as e:
+                                        warning(f"Failed to parse SSE event 'user.role.deleted': {e}, sse: {_sse!r}")
                                 elif _sse.event == "user.updated":
                                     try:
                                         yield typing.cast(

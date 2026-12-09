@@ -11,6 +11,11 @@ class ListRolesOffsetPaginatedResponseContent(UniversalBaseModel):
     start: float
     limit: float
     total: float
+    total_is_capped: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True if counting stopped before reaching the true size of the result set, in which case `total` is a lower bound (the true size is `total` or greater). When false, `total` is the full count. This field may be omitted.
+    """
+
     roles: typing.Optional[typing.List[Role]] = None
 
     if IS_PYDANTIC_V2:

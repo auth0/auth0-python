@@ -233,6 +233,11 @@ if typing.TYPE_CHECKING:
     from .client_authentication_method_tls_client_auth_credentials import (
         ClientAuthenticationMethodTlsClientAuthCredentials,
     )
+    from .client_authentication_method_workload_federation import ClientAuthenticationMethodWorkloadFederation
+    from .client_authentication_method_workload_federation_rule import ClientAuthenticationMethodWorkloadFederationRule
+    from .client_authentication_method_workload_federation_rules import (
+        ClientAuthenticationMethodWorkloadFederationRules,
+    )
     from .client_compliance_level_enum import ClientComplianceLevelEnum
     from .client_create_authentication_method import ClientCreateAuthenticationMethod
     from .client_create_authentication_method_private_key_jwt import ClientCreateAuthenticationMethodPrivateKeyJwt
@@ -242,6 +247,15 @@ if typing.TYPE_CHECKING:
     from .client_create_authentication_method_tls_client_auth import ClientCreateAuthenticationMethodTlsClientAuth
     from .client_create_authentication_method_tls_client_auth_credentials import (
         ClientCreateAuthenticationMethodTlsClientAuthCredentials,
+    )
+    from .client_create_authentication_method_workload_federation import (
+        ClientCreateAuthenticationMethodWorkloadFederation,
+    )
+    from .client_create_authentication_method_workload_federation_rule import (
+        ClientCreateAuthenticationMethodWorkloadFederationRule,
+    )
+    from .client_create_authentication_method_workload_federation_rules import (
+        ClientCreateAuthenticationMethodWorkloadFederationRules,
     )
     from .client_credential import ClientCredential
     from .client_credential_algorithm_enum import ClientCredentialAlgorithmEnum
@@ -365,6 +379,12 @@ if typing.TYPE_CHECKING:
         ClientTokenVaultPrivilegedAccessWithCredentialId,
     )
     from .client_token_vault_privileged_access_with_public_key import ClientTokenVaultPrivilegedAccessWithPublicKey
+    from .cloud_watch_destination_type_enum import CloudWatchDestinationTypeEnum
+    from .cloud_watch_metric_stream import CloudWatchMetricStream
+    from .cloud_watch_metric_stream_config_response import CloudWatchMetricStreamConfigResponse
+    from .cloud_watch_metric_stream_configuration import CloudWatchMetricStreamConfiguration
+    from .cloud_watch_metric_stream_destination import CloudWatchMetricStreamDestination
+    from .cloud_watch_metric_stream_destination_response import CloudWatchMetricStreamDestinationResponse
     from .conflict_schema import ConflictSchema
     from .conflict_schema_error import ConflictSchemaError
     from .connected_account import ConnectedAccount
@@ -457,6 +477,7 @@ if typing.TYPE_CHECKING:
     from .connection_debug_saml import ConnectionDebugSaml
     from .connection_decryption_key_saml import ConnectionDecryptionKeySaml
     from .connection_decryption_key_saml_cert import ConnectionDecryptionKeySamlCert
+    from .connection_deletion_behavior_enum import ConnectionDeletionBehaviorEnum
     from .connection_destination_url_saml import ConnectionDestinationUrlSaml
     from .connection_digest_algorithm_enum_saml import ConnectionDigestAlgorithmEnumSaml
     from .connection_digest_algorithm_saml import ConnectionDigestAlgorithmSaml
@@ -670,6 +691,10 @@ if typing.TYPE_CHECKING:
     )
     from .connection_profile_cross_app_access_resource_app_status_value_enum import (
         ConnectionProfileCrossAppAccessResourceAppStatusValueEnum,
+    )
+    from .connection_profile_domain_aliases_config import ConnectionProfileDomainAliasesConfig
+    from .connection_profile_domain_aliases_config_domain_verification_enum import (
+        ConnectionProfileDomainAliasesConfigDomainVerificationEnum,
     )
     from .connection_profile_enabled_features import ConnectionProfileEnabledFeatures
     from .connection_profile_id import ConnectionProfileId
@@ -1219,6 +1244,11 @@ if typing.TYPE_CHECKING:
     from .create_log_stream_segment_request_body import CreateLogStreamSegmentRequestBody
     from .create_log_stream_splunk_request_body import CreateLogStreamSplunkRequestBody
     from .create_log_stream_sumo_request_body import CreateLogStreamSumoRequestBody
+    from .create_metric_stream_cloud_watch_request_content import CreateMetricStreamCloudWatchRequestContent
+    from .create_metric_stream_datadog_request_content import CreateMetricStreamDatadogRequestContent
+    from .create_metric_stream_otlp_request_content import CreateMetricStreamOtlpRequestContent
+    from .create_metric_stream_request_content import CreateMetricStreamRequestContent
+    from .create_metric_stream_response_content import CreateMetricStreamResponseContent
     from .create_organization_all_connection_response_content import CreateOrganizationAllConnectionResponseContent
     from .create_organization_client_request_item import CreateOrganizationClientRequestItem
     from .create_organization_clients_response_content import CreateOrganizationClientsResponseContent
@@ -1290,6 +1320,12 @@ if typing.TYPE_CHECKING:
     from .custom_signing_key_type_enum import CustomSigningKeyTypeEnum
     from .custom_signing_key_use_enum import CustomSigningKeyUseEnum
     from .daily_stats import DailyStats
+    from .datadog_destination_type_enum import DatadogDestinationTypeEnum
+    from .datadog_metric_stream import DatadogMetricStream
+    from .datadog_metric_stream_config_response import DatadogMetricStreamConfigResponse
+    from .datadog_metric_stream_configuration import DatadogMetricStreamConfiguration
+    from .datadog_metric_stream_destination import DatadogMetricStreamDestination
+    from .datadog_metric_stream_destination_response import DatadogMetricStreamDestinationResponse
     from .default_config_enum import DefaultConfigEnum
     from .default_method_email_identifier_enum import DefaultMethodEmailIdentifierEnum
     from .default_method_phone_number_identifier_enum import DefaultMethodPhoneNumberIdentifierEnum
@@ -3886,6 +3922,73 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_group_updated_type_enum import EventStreamCloudEventGroupUpdatedTypeEnum
     from .event_stream_cloud_event_offset_only_message import EventStreamCloudEventOffsetOnlyMessage
     from .event_stream_cloud_event_offset_only_message_type_enum import EventStreamCloudEventOffsetOnlyMessageTypeEnum
+    from .event_stream_cloud_event_org_client_added import EventStreamCloudEventOrgClientAdded
+    from .event_stream_cloud_event_org_client_added_cloud_event import EventStreamCloudEventOrgClientAddedCloudEvent
+    from .event_stream_cloud_event_org_client_added_cloud_event_type_enum import (
+        EventStreamCloudEventOrgClientAddedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_org_client_added_data import EventStreamCloudEventOrgClientAddedData
+    from .event_stream_cloud_event_org_client_added_object import EventStreamCloudEventOrgClientAddedObject
+    from .event_stream_cloud_event_org_client_added_object_client import EventStreamCloudEventOrgClientAddedObjectClient
+    from .event_stream_cloud_event_org_client_added_object_organization import (
+        EventStreamCloudEventOrgClientAddedObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_added_previous_object import (
+        EventStreamCloudEventOrgClientAddedPreviousObject,
+    )
+    from .event_stream_cloud_event_org_client_added_previous_object_client import (
+        EventStreamCloudEventOrgClientAddedPreviousObjectClient,
+    )
+    from .event_stream_cloud_event_org_client_added_previous_object_organization import (
+        EventStreamCloudEventOrgClientAddedPreviousObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_added_type_enum import EventStreamCloudEventOrgClientAddedTypeEnum
+    from .event_stream_cloud_event_org_client_removed import EventStreamCloudEventOrgClientRemoved
+    from .event_stream_cloud_event_org_client_removed_cloud_event import EventStreamCloudEventOrgClientRemovedCloudEvent
+    from .event_stream_cloud_event_org_client_removed_cloud_event_type_enum import (
+        EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_org_client_removed_data import EventStreamCloudEventOrgClientRemovedData
+    from .event_stream_cloud_event_org_client_removed_object import EventStreamCloudEventOrgClientRemovedObject
+    from .event_stream_cloud_event_org_client_removed_object_client import (
+        EventStreamCloudEventOrgClientRemovedObjectClient,
+    )
+    from .event_stream_cloud_event_org_client_removed_object_organization import (
+        EventStreamCloudEventOrgClientRemovedObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_removed_previous_object import (
+        EventStreamCloudEventOrgClientRemovedPreviousObject,
+    )
+    from .event_stream_cloud_event_org_client_removed_previous_object_client import (
+        EventStreamCloudEventOrgClientRemovedPreviousObjectClient,
+    )
+    from .event_stream_cloud_event_org_client_removed_previous_object_organization import (
+        EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_removed_type_enum import EventStreamCloudEventOrgClientRemovedTypeEnum
+    from .event_stream_cloud_event_org_client_updated import EventStreamCloudEventOrgClientUpdated
+    from .event_stream_cloud_event_org_client_updated_cloud_event import EventStreamCloudEventOrgClientUpdatedCloudEvent
+    from .event_stream_cloud_event_org_client_updated_cloud_event_type_enum import (
+        EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_org_client_updated_data import EventStreamCloudEventOrgClientUpdatedData
+    from .event_stream_cloud_event_org_client_updated_object import EventStreamCloudEventOrgClientUpdatedObject
+    from .event_stream_cloud_event_org_client_updated_object_client import (
+        EventStreamCloudEventOrgClientUpdatedObjectClient,
+    )
+    from .event_stream_cloud_event_org_client_updated_object_organization import (
+        EventStreamCloudEventOrgClientUpdatedObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_updated_previous_object import (
+        EventStreamCloudEventOrgClientUpdatedPreviousObject,
+    )
+    from .event_stream_cloud_event_org_client_updated_previous_object_client import (
+        EventStreamCloudEventOrgClientUpdatedPreviousObjectClient,
+    )
+    from .event_stream_cloud_event_org_client_updated_previous_object_organization import (
+        EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization,
+    )
+    from .event_stream_cloud_event_org_client_updated_type_enum import EventStreamCloudEventOrgClientUpdatedTypeEnum
     from .event_stream_cloud_event_org_connection_added import EventStreamCloudEventOrgConnectionAdded
     from .event_stream_cloud_event_org_connection_added_cloud_event import (
         EventStreamCloudEventOrgConnectionAddedCloudEvent,
@@ -4392,6 +4495,111 @@ if typing.TYPE_CHECKING:
         EventStreamCloudEventOrgUpdatedPreviousObjectMetadata,
     )
     from .event_stream_cloud_event_org_updated_type_enum import EventStreamCloudEventOrgUpdatedTypeEnum
+    from .event_stream_cloud_event_role_created import EventStreamCloudEventRoleCreated
+    from .event_stream_cloud_event_role_created_cloud_event import EventStreamCloudEventRoleCreatedCloudEvent
+    from .event_stream_cloud_event_role_created_cloud_event_type_enum import (
+        EventStreamCloudEventRoleCreatedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_role_created_data import EventStreamCloudEventRoleCreatedData
+    from .event_stream_cloud_event_role_created_object import EventStreamCloudEventRoleCreatedObject
+    from .event_stream_cloud_event_role_created_object_owner_id import EventStreamCloudEventRoleCreatedObjectOwnerId
+    from .event_stream_cloud_event_role_created_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleCreatedObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_created_object_type import EventStreamCloudEventRoleCreatedObjectType
+    from .event_stream_cloud_event_role_created_object_type_0_enum import (
+        EventStreamCloudEventRoleCreatedObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_created_object_type_1_enum import (
+        EventStreamCloudEventRoleCreatedObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_created_previous_object import EventStreamCloudEventRoleCreatedPreviousObject
+    from .event_stream_cloud_event_role_created_previous_object_owner_id import (
+        EventStreamCloudEventRoleCreatedPreviousObjectOwnerId,
+    )
+    from .event_stream_cloud_event_role_created_previous_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleCreatedPreviousObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_created_previous_object_type import (
+        EventStreamCloudEventRoleCreatedPreviousObjectType,
+    )
+    from .event_stream_cloud_event_role_created_previous_object_type_0_enum import (
+        EventStreamCloudEventRoleCreatedPreviousObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_created_previous_object_type_1_enum import (
+        EventStreamCloudEventRoleCreatedPreviousObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_created_type_enum import EventStreamCloudEventRoleCreatedTypeEnum
+    from .event_stream_cloud_event_role_deleted import EventStreamCloudEventRoleDeleted
+    from .event_stream_cloud_event_role_deleted_cloud_event import EventStreamCloudEventRoleDeletedCloudEvent
+    from .event_stream_cloud_event_role_deleted_cloud_event_type_enum import (
+        EventStreamCloudEventRoleDeletedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_role_deleted_data import EventStreamCloudEventRoleDeletedData
+    from .event_stream_cloud_event_role_deleted_object import EventStreamCloudEventRoleDeletedObject
+    from .event_stream_cloud_event_role_deleted_object_owner_id import EventStreamCloudEventRoleDeletedObjectOwnerId
+    from .event_stream_cloud_event_role_deleted_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleDeletedObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_object_type import EventStreamCloudEventRoleDeletedObjectType
+    from .event_stream_cloud_event_role_deleted_object_type_0_enum import (
+        EventStreamCloudEventRoleDeletedObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_object_type_1_enum import (
+        EventStreamCloudEventRoleDeletedObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_previous_object import EventStreamCloudEventRoleDeletedPreviousObject
+    from .event_stream_cloud_event_role_deleted_previous_object_owner_id import (
+        EventStreamCloudEventRoleDeletedPreviousObjectOwnerId,
+    )
+    from .event_stream_cloud_event_role_deleted_previous_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleDeletedPreviousObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_previous_object_type import (
+        EventStreamCloudEventRoleDeletedPreviousObjectType,
+    )
+    from .event_stream_cloud_event_role_deleted_previous_object_type_0_enum import (
+        EventStreamCloudEventRoleDeletedPreviousObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_previous_object_type_1_enum import (
+        EventStreamCloudEventRoleDeletedPreviousObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_deleted_type_enum import EventStreamCloudEventRoleDeletedTypeEnum
+    from .event_stream_cloud_event_role_updated import EventStreamCloudEventRoleUpdated
+    from .event_stream_cloud_event_role_updated_cloud_event import EventStreamCloudEventRoleUpdatedCloudEvent
+    from .event_stream_cloud_event_role_updated_cloud_event_type_enum import (
+        EventStreamCloudEventRoleUpdatedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_role_updated_data import EventStreamCloudEventRoleUpdatedData
+    from .event_stream_cloud_event_role_updated_object import EventStreamCloudEventRoleUpdatedObject
+    from .event_stream_cloud_event_role_updated_object_owner_id import EventStreamCloudEventRoleUpdatedObjectOwnerId
+    from .event_stream_cloud_event_role_updated_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleUpdatedObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_updated_object_type import EventStreamCloudEventRoleUpdatedObjectType
+    from .event_stream_cloud_event_role_updated_object_type_0_enum import (
+        EventStreamCloudEventRoleUpdatedObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_updated_object_type_1_enum import (
+        EventStreamCloudEventRoleUpdatedObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_updated_previous_object import EventStreamCloudEventRoleUpdatedPreviousObject
+    from .event_stream_cloud_event_role_updated_previous_object_owner_id import (
+        EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId,
+    )
+    from .event_stream_cloud_event_role_updated_previous_object_owner_id_1_enum import (
+        EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_role_updated_previous_object_type import (
+        EventStreamCloudEventRoleUpdatedPreviousObjectType,
+    )
+    from .event_stream_cloud_event_role_updated_previous_object_type_0_enum import (
+        EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum,
+    )
+    from .event_stream_cloud_event_role_updated_previous_object_type_1_enum import (
+        EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum,
+    )
+    from .event_stream_cloud_event_role_updated_type_enum import EventStreamCloudEventRoleUpdatedTypeEnum
     from .event_stream_cloud_event_spec_version_enum import EventStreamCloudEventSpecVersionEnum
     from .event_stream_cloud_event_user_created import EventStreamCloudEventUserCreated
     from .event_stream_cloud_event_user_created_cloud_event import EventStreamCloudEventUserCreatedCloudEvent
@@ -4747,6 +4955,44 @@ if typing.TYPE_CHECKING:
         EventStreamCloudEventUserDeletedPreviousObjectUserMetadata,
     )
     from .event_stream_cloud_event_user_deleted_type_enum import EventStreamCloudEventUserDeletedTypeEnum
+    from .event_stream_cloud_event_user_role_assigned import EventStreamCloudEventUserRoleAssigned
+    from .event_stream_cloud_event_user_role_assigned_cloud_event import EventStreamCloudEventUserRoleAssignedCloudEvent
+    from .event_stream_cloud_event_user_role_assigned_cloud_event_type_enum import (
+        EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_user_role_assigned_data import EventStreamCloudEventUserRoleAssignedData
+    from .event_stream_cloud_event_user_role_assigned_object import EventStreamCloudEventUserRoleAssignedObject
+    from .event_stream_cloud_event_user_role_assigned_object_role import EventStreamCloudEventUserRoleAssignedObjectRole
+    from .event_stream_cloud_event_user_role_assigned_object_user import EventStreamCloudEventUserRoleAssignedObjectUser
+    from .event_stream_cloud_event_user_role_assigned_previous_object import (
+        EventStreamCloudEventUserRoleAssignedPreviousObject,
+    )
+    from .event_stream_cloud_event_user_role_assigned_previous_object_role import (
+        EventStreamCloudEventUserRoleAssignedPreviousObjectRole,
+    )
+    from .event_stream_cloud_event_user_role_assigned_previous_object_user import (
+        EventStreamCloudEventUserRoleAssignedPreviousObjectUser,
+    )
+    from .event_stream_cloud_event_user_role_assigned_type_enum import EventStreamCloudEventUserRoleAssignedTypeEnum
+    from .event_stream_cloud_event_user_role_deleted import EventStreamCloudEventUserRoleDeleted
+    from .event_stream_cloud_event_user_role_deleted_cloud_event import EventStreamCloudEventUserRoleDeletedCloudEvent
+    from .event_stream_cloud_event_user_role_deleted_cloud_event_type_enum import (
+        EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum,
+    )
+    from .event_stream_cloud_event_user_role_deleted_data import EventStreamCloudEventUserRoleDeletedData
+    from .event_stream_cloud_event_user_role_deleted_object import EventStreamCloudEventUserRoleDeletedObject
+    from .event_stream_cloud_event_user_role_deleted_object_role import EventStreamCloudEventUserRoleDeletedObjectRole
+    from .event_stream_cloud_event_user_role_deleted_object_user import EventStreamCloudEventUserRoleDeletedObjectUser
+    from .event_stream_cloud_event_user_role_deleted_previous_object import (
+        EventStreamCloudEventUserRoleDeletedPreviousObject,
+    )
+    from .event_stream_cloud_event_user_role_deleted_previous_object_role import (
+        EventStreamCloudEventUserRoleDeletedPreviousObjectRole,
+    )
+    from .event_stream_cloud_event_user_role_deleted_previous_object_user import (
+        EventStreamCloudEventUserRoleDeletedPreviousObjectUser,
+    )
+    from .event_stream_cloud_event_user_role_deleted_type_enum import EventStreamCloudEventUserRoleDeletedTypeEnum
     from .event_stream_cloud_event_user_updated import EventStreamCloudEventUserUpdated
     from .event_stream_cloud_event_user_updated_cloud_event import EventStreamCloudEventUserUpdatedCloudEvent
     from .event_stream_cloud_event_user_updated_cloud_event_type_enum import (
@@ -4953,6 +5199,9 @@ if typing.TYPE_CHECKING:
         EventStreamSubscribeEventsResponseContent_GroupRoleDeleted,
         EventStreamSubscribeEventsResponseContent_GroupUpdated,
         EventStreamSubscribeEventsResponseContent_OffsetOnly,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientAdded,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientRemoved,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientUpdated,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionAdded,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionRemoved,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionUpdated,
@@ -4965,8 +5214,13 @@ if typing.TYPE_CHECKING:
         EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleAssigned,
         EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleDeleted,
         EventStreamSubscribeEventsResponseContent_OrganizationUpdated,
+        EventStreamSubscribeEventsResponseContent_RoleCreated,
+        EventStreamSubscribeEventsResponseContent_RoleDeleted,
+        EventStreamSubscribeEventsResponseContent_RoleUpdated,
         EventStreamSubscribeEventsResponseContent_UserCreated,
         EventStreamSubscribeEventsResponseContent_UserDeleted,
+        EventStreamSubscribeEventsResponseContent_UserRoleAssigned,
+        EventStreamSubscribeEventsResponseContent_UserRoleDeleted,
         EventStreamSubscribeEventsResponseContent_UserUpdated,
     )
     from .event_stream_subscription import EventStreamSubscription
@@ -5660,6 +5914,7 @@ if typing.TYPE_CHECKING:
     from .get_job_user_error import GetJobUserError
     from .get_log_response_content import GetLogResponseContent
     from .get_log_stream_response_content import GetLogStreamResponseContent
+    from .get_metric_stream_response_content import GetMetricStreamResponseContent
     from .get_network_acls_response_content import GetNetworkAclsResponseContent
     from .get_organization_all_connection_response_content import GetOrganizationAllConnectionResponseContent
     from .get_organization_by_name_response_content import GetOrganizationByNameResponseContent
@@ -5708,6 +5963,7 @@ if typing.TYPE_CHECKING:
     from .get_user_response_content import GetUserResponseContent
     from .get_variation_response_content import GetVariationResponseContent
     from .get_verifiable_credential_template_response_content import GetVerifiableCredentialTemplateResponseContent
+    from .get_webtask_response_content import GetWebtaskResponseContent
     from .google_account_linking_configuration import GoogleAccountLinkingConfiguration
     from .google_account_linking_configuration_create import GoogleAccountLinkingConfigurationCreate
     from .google_account_linking_configuration_or_null import GoogleAccountLinkingConfigurationOrNull
@@ -5789,6 +6045,7 @@ if typing.TYPE_CHECKING:
     from .list_guardian_policies_response_content import ListGuardianPoliciesResponseContent
     from .list_hooks_offset_paginated_response_content import ListHooksOffsetPaginatedResponseContent
     from .list_log_offset_paginated_response_content import ListLogOffsetPaginatedResponseContent
+    from .list_metric_streams_response_content import ListMetricStreamsResponseContent
     from .list_network_acls_offset_paginated_response_content import ListNetworkAclsOffsetPaginatedResponseContent
     from .list_organization_all_connections_offset_paginated_response_content import (
         ListOrganizationAllConnectionsOffsetPaginatedResponseContent,
@@ -5818,6 +6075,9 @@ if typing.TYPE_CHECKING:
     from .list_organization_members_paginated_response_content import ListOrganizationMembersPaginatedResponseContent
     from .list_organization_role_groups_response_content import ListOrganizationRoleGroupsResponseContent
     from .list_organization_role_members_response_content import ListOrganizationRoleMembersResponseContent
+    from .list_organization_templates_paginated_response_content import (
+        ListOrganizationTemplatesPaginatedResponseContent,
+    )
     from .list_organizations_paginated_response_content import ListOrganizationsPaginatedResponseContent
     from .list_phone_templates_response_content import ListPhoneTemplatesResponseContent
     from .list_portals_response_content import ListPortalsResponseContent
@@ -5836,6 +6096,9 @@ if typing.TYPE_CHECKING:
     from .list_self_service_profile_custom_text_response_content import ListSelfServiceProfileCustomTextResponseContent
     from .list_self_service_profiles_paginated_response_content import ListSelfServiceProfilesPaginatedResponseContent
     from .list_synchronized_groups_response_content import ListSynchronizedGroupsResponseContent
+    from .list_template_organizations_paginated_response_content import (
+        ListTemplateOrganizationsPaginatedResponseContent,
+    )
     from .list_token_exchange_profile_response_content import ListTokenExchangeProfileResponseContent
     from .list_user_attribute_profile_template_response_content import ListUserAttributeProfileTemplateResponseContent
     from .list_user_attribute_profiles_paginated_response_content import (
@@ -5867,6 +6130,9 @@ if typing.TYPE_CHECKING:
     from .list_variations_response_content import ListVariationsResponseContent
     from .list_verifiable_credential_templates_paginated_response_content import (
         ListVerifiableCredentialTemplatesPaginatedResponseContent,
+    )
+    from .list_workload_identity_issuers_paginated_response_content import (
+        ListWorkloadIdentityIssuersPaginatedResponseContent,
     )
     from .log import Log
     from .log_date import LogDate
@@ -5918,6 +6184,11 @@ if typing.TYPE_CHECKING:
     from .mdl_presentation_properties import MdlPresentationProperties
     from .mdl_presentation_request import MdlPresentationRequest
     from .mdl_presentation_request_properties import MdlPresentationRequestProperties
+    from .metric_stream_destination_patch import MetricStreamDestinationPatch
+    from .metric_stream_metric_type_enum import MetricStreamMetricTypeEnum
+    from .metric_stream_response import MetricStreamResponse
+    from .metric_stream_status_enum import MetricStreamStatusEnum
+    from .metric_types import MetricTypes
     from .mfa_policy_enum import MfaPolicyEnum
     from .native_social_login import NativeSocialLogin
     from .native_social_login_apple import NativeSocialLoginApple
@@ -5964,6 +6235,7 @@ if typing.TYPE_CHECKING:
     from .organization_client_metadata_organization_usage_enum import OrganizationClientMetadataOrganizationUsageEnum
     from .organization_connection import OrganizationConnection
     from .organization_connection_information import OrganizationConnectionInformation
+    from .organization_deletion_behavior_enum import OrganizationDeletionBehaviorEnum
     from .organization_discovery_domain import OrganizationDiscoveryDomain
     from .organization_discovery_domain_status import OrganizationDiscoveryDomainStatus
     from .organization_enabled_connection import OrganizationEnabledConnection
@@ -5978,8 +6250,26 @@ if typing.TYPE_CHECKING:
     from .organization_member_role import OrganizationMemberRole
     from .organization_metadata import OrganizationMetadata
     from .organization_sort_field_enum import OrganizationSortFieldEnum
+    from .organization_template import OrganizationTemplate
+    from .organization_template_allowed_strategy_enum import OrganizationTemplateAllowedStrategyEnum
+    from .organization_template_assigned_organization import OrganizationTemplateAssignedOrganization
+    from .organization_template_third_party_client_access import OrganizationTemplateThirdPartyClientAccess
+    from .organization_template_third_party_client_access_default_value_enum import (
+        OrganizationTemplateThirdPartyClientAccessDefaultValueEnum,
+    )
+    from .organization_template_third_party_client_access_enum import OrganizationTemplateThirdPartyClientAccessEnum
+    from .organization_template_use_for_organization_discovery import OrganizationTemplateUseForOrganizationDiscovery
     from .organization_third_party_client_access_enum import OrganizationThirdPartyClientAccessEnum
     from .organization_usage_enum import OrganizationUsageEnum
+    from .otlp_auth_type_enum import OtlpAuthTypeEnum
+    from .otlp_destination_type_enum import OtlpDestinationTypeEnum
+    from .otlp_metric_stream import OtlpMetricStream
+    from .otlp_metric_stream_config_response import OtlpMetricStreamConfigResponse
+    from .otlp_metric_stream_configuration import OtlpMetricStreamConfiguration
+    from .otlp_metric_stream_destination import OtlpMetricStreamDestination
+    from .otlp_metric_stream_destination_response import OtlpMetricStreamDestinationResponse
+    from .otlp_metric_stream_provider_enum import OtlpMetricStreamProviderEnum
+    from .otlp_protocol_enum import OtlpProtocolEnum
     from .page_component import (
         PageComponent,
         PageComponent_PageComponentAuth0Form,
@@ -5989,6 +6279,7 @@ if typing.TYPE_CHECKING:
         PageComponent_PageComponentAuth0MyOrganizationDetailsEdit,
         PageComponent_PageComponentAuth0MyOrganizationDomainTable,
         PageComponent_PageComponentAuth0MyOrganizationMemberManagement,
+        PageComponent_PageComponentAuth0MyOrganizationSsoProviderManagement,
         PageComponent_PageComponentAuth0StructureSection,
         PageComponent_PageComponentAuth0StructureSeparator,
         PageComponent_PageComponentAuth0TypographyHeading,
@@ -6018,6 +6309,12 @@ if typing.TYPE_CHECKING:
     from .page_component_auth_0_my_organization_member_management_config import (
         PageComponentAuth0MyOrganizationMemberManagementConfig,
     )
+    from .page_component_auth_0_my_organization_sso_provider_management import (
+        PageComponentAuth0MyOrganizationSsoProviderManagement,
+    )
+    from .page_component_auth_0_my_organization_sso_provider_management_config import (
+        PageComponentAuth0MyOrganizationSsoProviderManagementConfig,
+    )
     from .page_component_auth_0_structure_section import PageComponentAuth0StructureSection
     from .page_component_auth_0_structure_section_config import PageComponentAuth0StructureSectionConfig
     from .page_component_auth_0_structure_section_variant_enum import PageComponentAuth0StructureSectionVariantEnum
@@ -6037,6 +6334,7 @@ if typing.TYPE_CHECKING:
         PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit,
         PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable,
         PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement,
+        PageComponentNoChildren_PageComponentAuth0MyOrganizationSsoProviderManagement,
         PageComponentNoChildren_PageComponentAuth0StructureSeparator,
         PageComponentNoChildren_PageComponentAuth0TypographyHeading,
         PageComponentNoChildren_PageComponentAuth0TypographyRichText,
@@ -6141,7 +6439,6 @@ if typing.TYPE_CHECKING:
     from .refresh_token_session_id import RefreshTokenSessionId
     from .regenerate_users_recovery_code_response_content import RegenerateUsersRecoveryCodeResponseContent
     from .register_cimd_client_response_content import RegisterCimdClientResponseContent
-    from .reset_phone_template_request_content import ResetPhoneTemplateRequestContent
     from .reset_phone_template_response_content import ResetPhoneTemplateResponseContent
     from .resource_server import ResourceServer
     from .resource_server_access_token import ResourceServerAccessToken
@@ -6509,6 +6806,7 @@ if typing.TYPE_CHECKING:
     from .update_hook_secret_request_content import UpdateHookSecretRequestContent
     from .update_identity_assertion_authorization_grant import UpdateIdentityAssertionAuthorizationGrant
     from .update_log_stream_response_content import UpdateLogStreamResponseContent
+    from .update_metric_stream_response_content import UpdateMetricStreamResponseContent
     from .update_network_acl_response_content import UpdateNetworkAclResponseContent
     from .update_organization_all_connection_response_content import UpdateOrganizationAllConnectionResponseContent
     from .update_organization_client_response_content import UpdateOrganizationClientResponseContent
@@ -6609,6 +6907,25 @@ if typing.TYPE_CHECKING:
     from .verification_method_enum import VerificationMethodEnum
     from .verify_custom_domain_response_content import VerifyCustomDomainResponseContent
     from .verify_email_ticket_response_content import VerifyEmailTicketResponseContent
+    from .webtask import Webtask
+    from .webtask_container import WebtaskContainer
+    from .webtask_name import WebtaskName
+    from .webtask_response_meta import WebtaskResponseMeta
+    from .webtask_response_secrets import WebtaskResponseSecrets
+    from .webtask_token import WebtaskToken
+    from .webtask_url import WebtaskUrl
+    from .workload_identity_issuer import WorkloadIdentityIssuer
+    from .workload_identity_issuer_claim import WorkloadIdentityIssuerClaim
+    from .workload_identity_issuer_display_name import WorkloadIdentityIssuerDisplayName
+    from .workload_identity_issuer_display_name_nullable import WorkloadIdentityIssuerDisplayNameNullable
+    from .workload_identity_issuer_id import WorkloadIdentityIssuerId
+    from .workload_identity_issuer_jwks_uri import WorkloadIdentityIssuerJwksUri
+    from .workload_identity_issuer_mapping import WorkloadIdentityIssuerMapping
+    from .workload_identity_issuer_mappings import WorkloadIdentityIssuerMappings
+    from .workload_identity_issuer_request_mapping import WorkloadIdentityIssuerRequestMapping
+    from .workload_identity_issuer_request_mappings import WorkloadIdentityIssuerRequestMappings
+    from .workload_identity_issuer_request_mappings_nullable import WorkloadIdentityIssuerRequestMappingsNullable
+    from .workload_identity_issuer_url import WorkloadIdentityIssuerUrl
     from .x_509_certificate_credential import X509CertificateCredential
     from .x_509_certificate_credential_type_enum import X509CertificateCredentialTypeEnum
     from .xss_protection_config import XssProtectionConfig
@@ -6805,12 +7122,18 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientAuthenticationMethodSelfSignedTlsClientAuthCredentials": ".client_authentication_method_self_signed_tls_client_auth_credentials",
     "ClientAuthenticationMethodTlsClientAuth": ".client_authentication_method_tls_client_auth",
     "ClientAuthenticationMethodTlsClientAuthCredentials": ".client_authentication_method_tls_client_auth_credentials",
+    "ClientAuthenticationMethodWorkloadFederation": ".client_authentication_method_workload_federation",
+    "ClientAuthenticationMethodWorkloadFederationRule": ".client_authentication_method_workload_federation_rule",
+    "ClientAuthenticationMethodWorkloadFederationRules": ".client_authentication_method_workload_federation_rules",
     "ClientComplianceLevelEnum": ".client_compliance_level_enum",
     "ClientCreateAuthenticationMethod": ".client_create_authentication_method",
     "ClientCreateAuthenticationMethodPrivateKeyJwt": ".client_create_authentication_method_private_key_jwt",
     "ClientCreateAuthenticationMethodPrivateKeyJwtCredentials": ".client_create_authentication_method_private_key_jwt_credentials",
     "ClientCreateAuthenticationMethodTlsClientAuth": ".client_create_authentication_method_tls_client_auth",
     "ClientCreateAuthenticationMethodTlsClientAuthCredentials": ".client_create_authentication_method_tls_client_auth_credentials",
+    "ClientCreateAuthenticationMethodWorkloadFederation": ".client_create_authentication_method_workload_federation",
+    "ClientCreateAuthenticationMethodWorkloadFederationRule": ".client_create_authentication_method_workload_federation_rule",
+    "ClientCreateAuthenticationMethodWorkloadFederationRules": ".client_create_authentication_method_workload_federation_rules",
     "ClientCredential": ".client_credential",
     "ClientCredentialAlgorithmEnum": ".client_credential_algorithm_enum",
     "ClientCredentialTypeEnum": ".client_credential_type_enum",
@@ -6899,6 +7222,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClientTokenExchangeTypeEnum": ".client_token_exchange_type_enum",
     "ClientTokenVaultPrivilegedAccessWithCredentialId": ".client_token_vault_privileged_access_with_credential_id",
     "ClientTokenVaultPrivilegedAccessWithPublicKey": ".client_token_vault_privileged_access_with_public_key",
+    "CloudWatchDestinationTypeEnum": ".cloud_watch_destination_type_enum",
+    "CloudWatchMetricStream": ".cloud_watch_metric_stream",
+    "CloudWatchMetricStreamConfigResponse": ".cloud_watch_metric_stream_config_response",
+    "CloudWatchMetricStreamConfiguration": ".cloud_watch_metric_stream_configuration",
+    "CloudWatchMetricStreamDestination": ".cloud_watch_metric_stream_destination",
+    "CloudWatchMetricStreamDestinationResponse": ".cloud_watch_metric_stream_destination_response",
     "ConflictSchema": ".conflict_schema",
     "ConflictSchemaError": ".conflict_schema_error",
     "ConnectedAccount": ".connected_account",
@@ -6989,6 +7318,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionDebugSaml": ".connection_debug_saml",
     "ConnectionDecryptionKeySaml": ".connection_decryption_key_saml",
     "ConnectionDecryptionKeySamlCert": ".connection_decryption_key_saml_cert",
+    "ConnectionDeletionBehaviorEnum": ".connection_deletion_behavior_enum",
     "ConnectionDestinationUrlSaml": ".connection_destination_url_saml",
     "ConnectionDigestAlgorithmEnumSaml": ".connection_digest_algorithm_enum_saml",
     "ConnectionDigestAlgorithmSaml": ".connection_digest_algorithm_saml",
@@ -7193,6 +7523,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionProfileCrossAppAccessResourceAppStatusAllowedValuesEnum": ".connection_profile_cross_app_access_resource_app_status_allowed_values_enum",
     "ConnectionProfileCrossAppAccessResourceAppStatusDefaultValueEnum": ".connection_profile_cross_app_access_resource_app_status_default_value_enum",
     "ConnectionProfileCrossAppAccessResourceAppStatusValueEnum": ".connection_profile_cross_app_access_resource_app_status_value_enum",
+    "ConnectionProfileDomainAliasesConfig": ".connection_profile_domain_aliases_config",
+    "ConnectionProfileDomainAliasesConfigDomainVerificationEnum": ".connection_profile_domain_aliases_config_domain_verification_enum",
     "ConnectionProfileEnabledFeatures": ".connection_profile_enabled_features",
     "ConnectionProfileId": ".connection_profile_id",
     "ConnectionProfileName": ".connection_profile_name",
@@ -7685,6 +8017,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateLogStreamSegmentRequestBody": ".create_log_stream_segment_request_body",
     "CreateLogStreamSplunkRequestBody": ".create_log_stream_splunk_request_body",
     "CreateLogStreamSumoRequestBody": ".create_log_stream_sumo_request_body",
+    "CreateMetricStreamCloudWatchRequestContent": ".create_metric_stream_cloud_watch_request_content",
+    "CreateMetricStreamDatadogRequestContent": ".create_metric_stream_datadog_request_content",
+    "CreateMetricStreamOtlpRequestContent": ".create_metric_stream_otlp_request_content",
+    "CreateMetricStreamRequestContent": ".create_metric_stream_request_content",
+    "CreateMetricStreamResponseContent": ".create_metric_stream_response_content",
     "CreateOrganizationAllConnectionResponseContent": ".create_organization_all_connection_response_content",
     "CreateOrganizationClientRequestItem": ".create_organization_client_request_item",
     "CreateOrganizationClientsResponseContent": ".create_organization_clients_response_content",
@@ -7750,6 +8087,12 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CustomSigningKeyTypeEnum": ".custom_signing_key_type_enum",
     "CustomSigningKeyUseEnum": ".custom_signing_key_use_enum",
     "DailyStats": ".daily_stats",
+    "DatadogDestinationTypeEnum": ".datadog_destination_type_enum",
+    "DatadogMetricStream": ".datadog_metric_stream",
+    "DatadogMetricStreamConfigResponse": ".datadog_metric_stream_config_response",
+    "DatadogMetricStreamConfiguration": ".datadog_metric_stream_configuration",
+    "DatadogMetricStreamDestination": ".datadog_metric_stream_destination",
+    "DatadogMetricStreamDestinationResponse": ".datadog_metric_stream_destination_response",
     "DefaultConfigEnum": ".default_config_enum",
     "DefaultMethodEmailIdentifierEnum": ".default_method_email_identifier_enum",
     "DefaultMethodPhoneNumberIdentifierEnum": ".default_method_phone_number_identifier_enum",
@@ -8714,6 +9057,39 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventGroupUpdatedTypeEnum": ".event_stream_cloud_event_group_updated_type_enum",
     "EventStreamCloudEventOffsetOnlyMessage": ".event_stream_cloud_event_offset_only_message",
     "EventStreamCloudEventOffsetOnlyMessageTypeEnum": ".event_stream_cloud_event_offset_only_message_type_enum",
+    "EventStreamCloudEventOrgClientAdded": ".event_stream_cloud_event_org_client_added",
+    "EventStreamCloudEventOrgClientAddedCloudEvent": ".event_stream_cloud_event_org_client_added_cloud_event",
+    "EventStreamCloudEventOrgClientAddedCloudEventTypeEnum": ".event_stream_cloud_event_org_client_added_cloud_event_type_enum",
+    "EventStreamCloudEventOrgClientAddedData": ".event_stream_cloud_event_org_client_added_data",
+    "EventStreamCloudEventOrgClientAddedObject": ".event_stream_cloud_event_org_client_added_object",
+    "EventStreamCloudEventOrgClientAddedObjectClient": ".event_stream_cloud_event_org_client_added_object_client",
+    "EventStreamCloudEventOrgClientAddedObjectOrganization": ".event_stream_cloud_event_org_client_added_object_organization",
+    "EventStreamCloudEventOrgClientAddedPreviousObject": ".event_stream_cloud_event_org_client_added_previous_object",
+    "EventStreamCloudEventOrgClientAddedPreviousObjectClient": ".event_stream_cloud_event_org_client_added_previous_object_client",
+    "EventStreamCloudEventOrgClientAddedPreviousObjectOrganization": ".event_stream_cloud_event_org_client_added_previous_object_organization",
+    "EventStreamCloudEventOrgClientAddedTypeEnum": ".event_stream_cloud_event_org_client_added_type_enum",
+    "EventStreamCloudEventOrgClientRemoved": ".event_stream_cloud_event_org_client_removed",
+    "EventStreamCloudEventOrgClientRemovedCloudEvent": ".event_stream_cloud_event_org_client_removed_cloud_event",
+    "EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum": ".event_stream_cloud_event_org_client_removed_cloud_event_type_enum",
+    "EventStreamCloudEventOrgClientRemovedData": ".event_stream_cloud_event_org_client_removed_data",
+    "EventStreamCloudEventOrgClientRemovedObject": ".event_stream_cloud_event_org_client_removed_object",
+    "EventStreamCloudEventOrgClientRemovedObjectClient": ".event_stream_cloud_event_org_client_removed_object_client",
+    "EventStreamCloudEventOrgClientRemovedObjectOrganization": ".event_stream_cloud_event_org_client_removed_object_organization",
+    "EventStreamCloudEventOrgClientRemovedPreviousObject": ".event_stream_cloud_event_org_client_removed_previous_object",
+    "EventStreamCloudEventOrgClientRemovedPreviousObjectClient": ".event_stream_cloud_event_org_client_removed_previous_object_client",
+    "EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization": ".event_stream_cloud_event_org_client_removed_previous_object_organization",
+    "EventStreamCloudEventOrgClientRemovedTypeEnum": ".event_stream_cloud_event_org_client_removed_type_enum",
+    "EventStreamCloudEventOrgClientUpdated": ".event_stream_cloud_event_org_client_updated",
+    "EventStreamCloudEventOrgClientUpdatedCloudEvent": ".event_stream_cloud_event_org_client_updated_cloud_event",
+    "EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum": ".event_stream_cloud_event_org_client_updated_cloud_event_type_enum",
+    "EventStreamCloudEventOrgClientUpdatedData": ".event_stream_cloud_event_org_client_updated_data",
+    "EventStreamCloudEventOrgClientUpdatedObject": ".event_stream_cloud_event_org_client_updated_object",
+    "EventStreamCloudEventOrgClientUpdatedObjectClient": ".event_stream_cloud_event_org_client_updated_object_client",
+    "EventStreamCloudEventOrgClientUpdatedObjectOrganization": ".event_stream_cloud_event_org_client_updated_object_organization",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObject": ".event_stream_cloud_event_org_client_updated_previous_object",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObjectClient": ".event_stream_cloud_event_org_client_updated_previous_object_client",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization": ".event_stream_cloud_event_org_client_updated_previous_object_organization",
+    "EventStreamCloudEventOrgClientUpdatedTypeEnum": ".event_stream_cloud_event_org_client_updated_type_enum",
     "EventStreamCloudEventOrgConnectionAdded": ".event_stream_cloud_event_org_connection_added",
     "EventStreamCloudEventOrgConnectionAddedCloudEvent": ".event_stream_cloud_event_org_connection_added_cloud_event",
     "EventStreamCloudEventOrgConnectionAddedCloudEventTypeEnum": ".event_stream_cloud_event_org_connection_added_cloud_event_type_enum",
@@ -8920,6 +9296,57 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgUpdatedPreviousObjectBrandingColors": ".event_stream_cloud_event_org_updated_previous_object_branding_colors",
     "EventStreamCloudEventOrgUpdatedPreviousObjectMetadata": ".event_stream_cloud_event_org_updated_previous_object_metadata",
     "EventStreamCloudEventOrgUpdatedTypeEnum": ".event_stream_cloud_event_org_updated_type_enum",
+    "EventStreamCloudEventRoleCreated": ".event_stream_cloud_event_role_created",
+    "EventStreamCloudEventRoleCreatedCloudEvent": ".event_stream_cloud_event_role_created_cloud_event",
+    "EventStreamCloudEventRoleCreatedCloudEventTypeEnum": ".event_stream_cloud_event_role_created_cloud_event_type_enum",
+    "EventStreamCloudEventRoleCreatedData": ".event_stream_cloud_event_role_created_data",
+    "EventStreamCloudEventRoleCreatedObject": ".event_stream_cloud_event_role_created_object",
+    "EventStreamCloudEventRoleCreatedObjectOwnerId": ".event_stream_cloud_event_role_created_object_owner_id",
+    "EventStreamCloudEventRoleCreatedObjectOwnerId1Enum": ".event_stream_cloud_event_role_created_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleCreatedObjectType": ".event_stream_cloud_event_role_created_object_type",
+    "EventStreamCloudEventRoleCreatedObjectType0Enum": ".event_stream_cloud_event_role_created_object_type_0_enum",
+    "EventStreamCloudEventRoleCreatedObjectType1Enum": ".event_stream_cloud_event_role_created_object_type_1_enum",
+    "EventStreamCloudEventRoleCreatedPreviousObject": ".event_stream_cloud_event_role_created_previous_object",
+    "EventStreamCloudEventRoleCreatedPreviousObjectOwnerId": ".event_stream_cloud_event_role_created_previous_object_owner_id",
+    "EventStreamCloudEventRoleCreatedPreviousObjectOwnerId1Enum": ".event_stream_cloud_event_role_created_previous_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType": ".event_stream_cloud_event_role_created_previous_object_type",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType0Enum": ".event_stream_cloud_event_role_created_previous_object_type_0_enum",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType1Enum": ".event_stream_cloud_event_role_created_previous_object_type_1_enum",
+    "EventStreamCloudEventRoleCreatedTypeEnum": ".event_stream_cloud_event_role_created_type_enum",
+    "EventStreamCloudEventRoleDeleted": ".event_stream_cloud_event_role_deleted",
+    "EventStreamCloudEventRoleDeletedCloudEvent": ".event_stream_cloud_event_role_deleted_cloud_event",
+    "EventStreamCloudEventRoleDeletedCloudEventTypeEnum": ".event_stream_cloud_event_role_deleted_cloud_event_type_enum",
+    "EventStreamCloudEventRoleDeletedData": ".event_stream_cloud_event_role_deleted_data",
+    "EventStreamCloudEventRoleDeletedObject": ".event_stream_cloud_event_role_deleted_object",
+    "EventStreamCloudEventRoleDeletedObjectOwnerId": ".event_stream_cloud_event_role_deleted_object_owner_id",
+    "EventStreamCloudEventRoleDeletedObjectOwnerId1Enum": ".event_stream_cloud_event_role_deleted_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleDeletedObjectType": ".event_stream_cloud_event_role_deleted_object_type",
+    "EventStreamCloudEventRoleDeletedObjectType0Enum": ".event_stream_cloud_event_role_deleted_object_type_0_enum",
+    "EventStreamCloudEventRoleDeletedObjectType1Enum": ".event_stream_cloud_event_role_deleted_object_type_1_enum",
+    "EventStreamCloudEventRoleDeletedPreviousObject": ".event_stream_cloud_event_role_deleted_previous_object",
+    "EventStreamCloudEventRoleDeletedPreviousObjectOwnerId": ".event_stream_cloud_event_role_deleted_previous_object_owner_id",
+    "EventStreamCloudEventRoleDeletedPreviousObjectOwnerId1Enum": ".event_stream_cloud_event_role_deleted_previous_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType": ".event_stream_cloud_event_role_deleted_previous_object_type",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType0Enum": ".event_stream_cloud_event_role_deleted_previous_object_type_0_enum",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType1Enum": ".event_stream_cloud_event_role_deleted_previous_object_type_1_enum",
+    "EventStreamCloudEventRoleDeletedTypeEnum": ".event_stream_cloud_event_role_deleted_type_enum",
+    "EventStreamCloudEventRoleUpdated": ".event_stream_cloud_event_role_updated",
+    "EventStreamCloudEventRoleUpdatedCloudEvent": ".event_stream_cloud_event_role_updated_cloud_event",
+    "EventStreamCloudEventRoleUpdatedCloudEventTypeEnum": ".event_stream_cloud_event_role_updated_cloud_event_type_enum",
+    "EventStreamCloudEventRoleUpdatedData": ".event_stream_cloud_event_role_updated_data",
+    "EventStreamCloudEventRoleUpdatedObject": ".event_stream_cloud_event_role_updated_object",
+    "EventStreamCloudEventRoleUpdatedObjectOwnerId": ".event_stream_cloud_event_role_updated_object_owner_id",
+    "EventStreamCloudEventRoleUpdatedObjectOwnerId1Enum": ".event_stream_cloud_event_role_updated_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleUpdatedObjectType": ".event_stream_cloud_event_role_updated_object_type",
+    "EventStreamCloudEventRoleUpdatedObjectType0Enum": ".event_stream_cloud_event_role_updated_object_type_0_enum",
+    "EventStreamCloudEventRoleUpdatedObjectType1Enum": ".event_stream_cloud_event_role_updated_object_type_1_enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObject": ".event_stream_cloud_event_role_updated_previous_object",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId": ".event_stream_cloud_event_role_updated_previous_object_owner_id",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId1Enum": ".event_stream_cloud_event_role_updated_previous_object_owner_id_1_enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType": ".event_stream_cloud_event_role_updated_previous_object_type",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum": ".event_stream_cloud_event_role_updated_previous_object_type_0_enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum": ".event_stream_cloud_event_role_updated_previous_object_type_1_enum",
+    "EventStreamCloudEventRoleUpdatedTypeEnum": ".event_stream_cloud_event_role_updated_type_enum",
     "EventStreamCloudEventSpecVersionEnum": ".event_stream_cloud_event_spec_version_enum",
     "EventStreamCloudEventUserCreated": ".event_stream_cloud_event_user_created",
     "EventStreamCloudEventUserCreatedCloudEvent": ".event_stream_cloud_event_user_created_cloud_event",
@@ -9047,6 +9474,28 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialUserId": ".event_stream_cloud_event_user_deleted_previous_object_identities_item_social_user_id",
     "EventStreamCloudEventUserDeletedPreviousObjectUserMetadata": ".event_stream_cloud_event_user_deleted_previous_object_user_metadata",
     "EventStreamCloudEventUserDeletedTypeEnum": ".event_stream_cloud_event_user_deleted_type_enum",
+    "EventStreamCloudEventUserRoleAssigned": ".event_stream_cloud_event_user_role_assigned",
+    "EventStreamCloudEventUserRoleAssignedCloudEvent": ".event_stream_cloud_event_user_role_assigned_cloud_event",
+    "EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum": ".event_stream_cloud_event_user_role_assigned_cloud_event_type_enum",
+    "EventStreamCloudEventUserRoleAssignedData": ".event_stream_cloud_event_user_role_assigned_data",
+    "EventStreamCloudEventUserRoleAssignedObject": ".event_stream_cloud_event_user_role_assigned_object",
+    "EventStreamCloudEventUserRoleAssignedObjectRole": ".event_stream_cloud_event_user_role_assigned_object_role",
+    "EventStreamCloudEventUserRoleAssignedObjectUser": ".event_stream_cloud_event_user_role_assigned_object_user",
+    "EventStreamCloudEventUserRoleAssignedPreviousObject": ".event_stream_cloud_event_user_role_assigned_previous_object",
+    "EventStreamCloudEventUserRoleAssignedPreviousObjectRole": ".event_stream_cloud_event_user_role_assigned_previous_object_role",
+    "EventStreamCloudEventUserRoleAssignedPreviousObjectUser": ".event_stream_cloud_event_user_role_assigned_previous_object_user",
+    "EventStreamCloudEventUserRoleAssignedTypeEnum": ".event_stream_cloud_event_user_role_assigned_type_enum",
+    "EventStreamCloudEventUserRoleDeleted": ".event_stream_cloud_event_user_role_deleted",
+    "EventStreamCloudEventUserRoleDeletedCloudEvent": ".event_stream_cloud_event_user_role_deleted_cloud_event",
+    "EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum": ".event_stream_cloud_event_user_role_deleted_cloud_event_type_enum",
+    "EventStreamCloudEventUserRoleDeletedData": ".event_stream_cloud_event_user_role_deleted_data",
+    "EventStreamCloudEventUserRoleDeletedObject": ".event_stream_cloud_event_user_role_deleted_object",
+    "EventStreamCloudEventUserRoleDeletedObjectRole": ".event_stream_cloud_event_user_role_deleted_object_role",
+    "EventStreamCloudEventUserRoleDeletedObjectUser": ".event_stream_cloud_event_user_role_deleted_object_user",
+    "EventStreamCloudEventUserRoleDeletedPreviousObject": ".event_stream_cloud_event_user_role_deleted_previous_object",
+    "EventStreamCloudEventUserRoleDeletedPreviousObjectRole": ".event_stream_cloud_event_user_role_deleted_previous_object_role",
+    "EventStreamCloudEventUserRoleDeletedPreviousObjectUser": ".event_stream_cloud_event_user_role_deleted_previous_object_user",
+    "EventStreamCloudEventUserRoleDeletedTypeEnum": ".event_stream_cloud_event_user_role_deleted_type_enum",
     "EventStreamCloudEventUserUpdated": ".event_stream_cloud_event_user_updated",
     "EventStreamCloudEventUserUpdatedCloudEvent": ".event_stream_cloud_event_user_updated_cloud_event",
     "EventStreamCloudEventUserUpdatedCloudEventTypeEnum": ".event_stream_cloud_event_user_updated_cloud_event_type_enum",
@@ -9138,6 +9587,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamSubscribeEventsResponseContent_GroupRoleDeleted": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_GroupUpdated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OffsetOnly": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientAdded": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientRemoved": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientUpdated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionAdded": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionRemoved": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionUpdated": ".event_stream_subscribe_events_response_content",
@@ -9150,8 +9602,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleAssigned": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleDeleted": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_OrganizationUpdated": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_RoleCreated": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_RoleDeleted": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_RoleUpdated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_UserCreated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_UserDeleted": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_UserRoleAssigned": ".event_stream_subscribe_events_response_content",
+    "EventStreamSubscribeEventsResponseContent_UserRoleDeleted": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscribeEventsResponseContent_UserUpdated": ".event_stream_subscribe_events_response_content",
     "EventStreamSubscription": ".event_stream_subscription",
     "EventStreamTestEventTypeEnum": ".event_stream_test_event_type_enum",
@@ -9814,6 +10271,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetJobUserError": ".get_job_user_error",
     "GetLogResponseContent": ".get_log_response_content",
     "GetLogStreamResponseContent": ".get_log_stream_response_content",
+    "GetMetricStreamResponseContent": ".get_metric_stream_response_content",
     "GetNetworkAclsResponseContent": ".get_network_acls_response_content",
     "GetOrganizationAllConnectionResponseContent": ".get_organization_all_connection_response_content",
     "GetOrganizationByNameResponseContent": ".get_organization_by_name_response_content",
@@ -9856,6 +10314,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetUserResponseContent": ".get_user_response_content",
     "GetVariationResponseContent": ".get_variation_response_content",
     "GetVerifiableCredentialTemplateResponseContent": ".get_verifiable_credential_template_response_content",
+    "GetWebtaskResponseContent": ".get_webtask_response_content",
     "GoogleAccountLinkingConfiguration": ".google_account_linking_configuration",
     "GoogleAccountLinkingConfigurationCreate": ".google_account_linking_configuration_create",
     "GoogleAccountLinkingConfigurationOrNull": ".google_account_linking_configuration_or_null",
@@ -9927,6 +10386,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListGuardianPoliciesResponseContent": ".list_guardian_policies_response_content",
     "ListHooksOffsetPaginatedResponseContent": ".list_hooks_offset_paginated_response_content",
     "ListLogOffsetPaginatedResponseContent": ".list_log_offset_paginated_response_content",
+    "ListMetricStreamsResponseContent": ".list_metric_streams_response_content",
     "ListNetworkAclsOffsetPaginatedResponseContent": ".list_network_acls_offset_paginated_response_content",
     "ListOrganizationAllConnectionsOffsetPaginatedResponseContent": ".list_organization_all_connections_offset_paginated_response_content",
     "ListOrganizationClientGrantsOffsetPaginatedResponseContent": ".list_organization_client_grants_offset_paginated_response_content",
@@ -9942,6 +10402,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListOrganizationMembersPaginatedResponseContent": ".list_organization_members_paginated_response_content",
     "ListOrganizationRoleGroupsResponseContent": ".list_organization_role_groups_response_content",
     "ListOrganizationRoleMembersResponseContent": ".list_organization_role_members_response_content",
+    "ListOrganizationTemplatesPaginatedResponseContent": ".list_organization_templates_paginated_response_content",
     "ListOrganizationsPaginatedResponseContent": ".list_organizations_paginated_response_content",
     "ListPhoneTemplatesResponseContent": ".list_phone_templates_response_content",
     "ListPortalsResponseContent": ".list_portals_response_content",
@@ -9958,6 +10419,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListSelfServiceProfileCustomTextResponseContent": ".list_self_service_profile_custom_text_response_content",
     "ListSelfServiceProfilesPaginatedResponseContent": ".list_self_service_profiles_paginated_response_content",
     "ListSynchronizedGroupsResponseContent": ".list_synchronized_groups_response_content",
+    "ListTemplateOrganizationsPaginatedResponseContent": ".list_template_organizations_paginated_response_content",
     "ListTokenExchangeProfileResponseContent": ".list_token_exchange_profile_response_content",
     "ListUserAttributeProfileTemplateResponseContent": ".list_user_attribute_profile_template_response_content",
     "ListUserAttributeProfilesPaginatedResponseContent": ".list_user_attribute_profiles_paginated_response_content",
@@ -9978,6 +10440,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListUsersOffsetPaginatedResponseContent": ".list_users_offset_paginated_response_content",
     "ListVariationsResponseContent": ".list_variations_response_content",
     "ListVerifiableCredentialTemplatesPaginatedResponseContent": ".list_verifiable_credential_templates_paginated_response_content",
+    "ListWorkloadIdentityIssuersPaginatedResponseContent": ".list_workload_identity_issuers_paginated_response_content",
     "Log": ".log",
     "LogDate": ".log_date",
     "LogDateObject": ".log_date_object",
@@ -10028,6 +10491,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MdlPresentationProperties": ".mdl_presentation_properties",
     "MdlPresentationRequest": ".mdl_presentation_request",
     "MdlPresentationRequestProperties": ".mdl_presentation_request_properties",
+    "MetricStreamDestinationPatch": ".metric_stream_destination_patch",
+    "MetricStreamMetricTypeEnum": ".metric_stream_metric_type_enum",
+    "MetricStreamResponse": ".metric_stream_response",
+    "MetricStreamStatusEnum": ".metric_stream_status_enum",
+    "MetricTypes": ".metric_types",
     "MfaPolicyEnum": ".mfa_policy_enum",
     "NativeSocialLogin": ".native_social_login",
     "NativeSocialLoginApple": ".native_social_login_apple",
@@ -10074,6 +10542,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrganizationClientMetadataOrganizationUsageEnum": ".organization_client_metadata_organization_usage_enum",
     "OrganizationConnection": ".organization_connection",
     "OrganizationConnectionInformation": ".organization_connection_information",
+    "OrganizationDeletionBehaviorEnum": ".organization_deletion_behavior_enum",
     "OrganizationDiscoveryDomain": ".organization_discovery_domain",
     "OrganizationDiscoveryDomainStatus": ".organization_discovery_domain_status",
     "OrganizationEnabledConnection": ".organization_enabled_connection",
@@ -10088,8 +10557,24 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OrganizationMemberRole": ".organization_member_role",
     "OrganizationMetadata": ".organization_metadata",
     "OrganizationSortFieldEnum": ".organization_sort_field_enum",
+    "OrganizationTemplate": ".organization_template",
+    "OrganizationTemplateAllowedStrategyEnum": ".organization_template_allowed_strategy_enum",
+    "OrganizationTemplateAssignedOrganization": ".organization_template_assigned_organization",
+    "OrganizationTemplateThirdPartyClientAccess": ".organization_template_third_party_client_access",
+    "OrganizationTemplateThirdPartyClientAccessDefaultValueEnum": ".organization_template_third_party_client_access_default_value_enum",
+    "OrganizationTemplateThirdPartyClientAccessEnum": ".organization_template_third_party_client_access_enum",
+    "OrganizationTemplateUseForOrganizationDiscovery": ".organization_template_use_for_organization_discovery",
     "OrganizationThirdPartyClientAccessEnum": ".organization_third_party_client_access_enum",
     "OrganizationUsageEnum": ".organization_usage_enum",
+    "OtlpAuthTypeEnum": ".otlp_auth_type_enum",
+    "OtlpDestinationTypeEnum": ".otlp_destination_type_enum",
+    "OtlpMetricStream": ".otlp_metric_stream",
+    "OtlpMetricStreamConfigResponse": ".otlp_metric_stream_config_response",
+    "OtlpMetricStreamConfiguration": ".otlp_metric_stream_configuration",
+    "OtlpMetricStreamDestination": ".otlp_metric_stream_destination",
+    "OtlpMetricStreamDestinationResponse": ".otlp_metric_stream_destination_response",
+    "OtlpMetricStreamProviderEnum": ".otlp_metric_stream_provider_enum",
+    "OtlpProtocolEnum": ".otlp_protocol_enum",
     "PageComponent": ".page_component",
     "PageComponentAuth0Form": ".page_component_auth_0_form",
     "PageComponentAuth0FormConfig": ".page_component_auth_0_form_config",
@@ -10105,6 +10590,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PageComponentAuth0MyOrganizationDomainTableConfig": ".page_component_auth_0_my_organization_domain_table_config",
     "PageComponentAuth0MyOrganizationMemberManagement": ".page_component_auth_0_my_organization_member_management",
     "PageComponentAuth0MyOrganizationMemberManagementConfig": ".page_component_auth_0_my_organization_member_management_config",
+    "PageComponentAuth0MyOrganizationSsoProviderManagement": ".page_component_auth_0_my_organization_sso_provider_management",
+    "PageComponentAuth0MyOrganizationSsoProviderManagementConfig": ".page_component_auth_0_my_organization_sso_provider_management_config",
     "PageComponentAuth0StructureSection": ".page_component_auth_0_structure_section",
     "PageComponentAuth0StructureSectionConfig": ".page_component_auth_0_structure_section_config",
     "PageComponentAuth0StructureSectionVariantEnum": ".page_component_auth_0_structure_section_variant_enum",
@@ -10123,6 +10610,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit": ".page_component_no_children",
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable": ".page_component_no_children",
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement": ".page_component_no_children",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationSsoProviderManagement": ".page_component_no_children",
     "PageComponentNoChildren_PageComponentAuth0StructureSeparator": ".page_component_no_children",
     "PageComponentNoChildren_PageComponentAuth0TypographyHeading": ".page_component_no_children",
     "PageComponentNoChildren_PageComponentAuth0TypographyRichText": ".page_component_no_children",
@@ -10133,6 +10621,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PageComponent_PageComponentAuth0MyOrganizationDetailsEdit": ".page_component",
     "PageComponent_PageComponentAuth0MyOrganizationDomainTable": ".page_component",
     "PageComponent_PageComponentAuth0MyOrganizationMemberManagement": ".page_component",
+    "PageComponent_PageComponentAuth0MyOrganizationSsoProviderManagement": ".page_component",
     "PageComponent_PageComponentAuth0StructureSection": ".page_component",
     "PageComponent_PageComponentAuth0StructureSeparator": ".page_component",
     "PageComponent_PageComponentAuth0TypographyHeading": ".page_component",
@@ -10223,7 +10712,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RefreshTokenSessionId": ".refresh_token_session_id",
     "RegenerateUsersRecoveryCodeResponseContent": ".regenerate_users_recovery_code_response_content",
     "RegisterCimdClientResponseContent": ".register_cimd_client_response_content",
-    "ResetPhoneTemplateRequestContent": ".reset_phone_template_request_content",
     "ResetPhoneTemplateResponseContent": ".reset_phone_template_response_content",
     "ResourceServer": ".resource_server",
     "ResourceServerAccessToken": ".resource_server_access_token",
@@ -10537,6 +11025,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateHookSecretRequestContent": ".update_hook_secret_request_content",
     "UpdateIdentityAssertionAuthorizationGrant": ".update_identity_assertion_authorization_grant",
     "UpdateLogStreamResponseContent": ".update_log_stream_response_content",
+    "UpdateMetricStreamResponseContent": ".update_metric_stream_response_content",
     "UpdateNetworkAclResponseContent": ".update_network_acl_response_content",
     "UpdateOrganizationAllConnectionResponseContent": ".update_organization_all_connection_response_content",
     "UpdateOrganizationClientResponseContent": ".update_organization_client_response_content",
@@ -10623,6 +11112,25 @@ _dynamic_imports: typing.Dict[str, str] = {
     "VerificationMethodEnum": ".verification_method_enum",
     "VerifyCustomDomainResponseContent": ".verify_custom_domain_response_content",
     "VerifyEmailTicketResponseContent": ".verify_email_ticket_response_content",
+    "Webtask": ".webtask",
+    "WebtaskContainer": ".webtask_container",
+    "WebtaskName": ".webtask_name",
+    "WebtaskResponseMeta": ".webtask_response_meta",
+    "WebtaskResponseSecrets": ".webtask_response_secrets",
+    "WebtaskToken": ".webtask_token",
+    "WebtaskUrl": ".webtask_url",
+    "WorkloadIdentityIssuer": ".workload_identity_issuer",
+    "WorkloadIdentityIssuerClaim": ".workload_identity_issuer_claim",
+    "WorkloadIdentityIssuerDisplayName": ".workload_identity_issuer_display_name",
+    "WorkloadIdentityIssuerDisplayNameNullable": ".workload_identity_issuer_display_name_nullable",
+    "WorkloadIdentityIssuerId": ".workload_identity_issuer_id",
+    "WorkloadIdentityIssuerJwksUri": ".workload_identity_issuer_jwks_uri",
+    "WorkloadIdentityIssuerMapping": ".workload_identity_issuer_mapping",
+    "WorkloadIdentityIssuerMappings": ".workload_identity_issuer_mappings",
+    "WorkloadIdentityIssuerRequestMapping": ".workload_identity_issuer_request_mapping",
+    "WorkloadIdentityIssuerRequestMappings": ".workload_identity_issuer_request_mappings",
+    "WorkloadIdentityIssuerRequestMappingsNullable": ".workload_identity_issuer_request_mappings_nullable",
+    "WorkloadIdentityIssuerUrl": ".workload_identity_issuer_url",
     "X509CertificateCredential": ".x_509_certificate_credential",
     "X509CertificateCredentialTypeEnum": ".x_509_certificate_credential_type_enum",
     "XssProtectionConfig": ".xss_protection_config",
@@ -10843,12 +11351,18 @@ __all__ = [
     "ClientAuthenticationMethodSelfSignedTlsClientAuthCredentials",
     "ClientAuthenticationMethodTlsClientAuth",
     "ClientAuthenticationMethodTlsClientAuthCredentials",
+    "ClientAuthenticationMethodWorkloadFederation",
+    "ClientAuthenticationMethodWorkloadFederationRule",
+    "ClientAuthenticationMethodWorkloadFederationRules",
     "ClientComplianceLevelEnum",
     "ClientCreateAuthenticationMethod",
     "ClientCreateAuthenticationMethodPrivateKeyJwt",
     "ClientCreateAuthenticationMethodPrivateKeyJwtCredentials",
     "ClientCreateAuthenticationMethodTlsClientAuth",
     "ClientCreateAuthenticationMethodTlsClientAuthCredentials",
+    "ClientCreateAuthenticationMethodWorkloadFederation",
+    "ClientCreateAuthenticationMethodWorkloadFederationRule",
+    "ClientCreateAuthenticationMethodWorkloadFederationRules",
     "ClientCredential",
     "ClientCredentialAlgorithmEnum",
     "ClientCredentialTypeEnum",
@@ -10937,6 +11451,12 @@ __all__ = [
     "ClientTokenExchangeTypeEnum",
     "ClientTokenVaultPrivilegedAccessWithCredentialId",
     "ClientTokenVaultPrivilegedAccessWithPublicKey",
+    "CloudWatchDestinationTypeEnum",
+    "CloudWatchMetricStream",
+    "CloudWatchMetricStreamConfigResponse",
+    "CloudWatchMetricStreamConfiguration",
+    "CloudWatchMetricStreamDestination",
+    "CloudWatchMetricStreamDestinationResponse",
     "ConflictSchema",
     "ConflictSchemaError",
     "ConnectedAccount",
@@ -11027,6 +11547,7 @@ __all__ = [
     "ConnectionDebugSaml",
     "ConnectionDecryptionKeySaml",
     "ConnectionDecryptionKeySamlCert",
+    "ConnectionDeletionBehaviorEnum",
     "ConnectionDestinationUrlSaml",
     "ConnectionDigestAlgorithmEnumSaml",
     "ConnectionDigestAlgorithmSaml",
@@ -11231,6 +11752,8 @@ __all__ = [
     "ConnectionProfileCrossAppAccessResourceAppStatusAllowedValuesEnum",
     "ConnectionProfileCrossAppAccessResourceAppStatusDefaultValueEnum",
     "ConnectionProfileCrossAppAccessResourceAppStatusValueEnum",
+    "ConnectionProfileDomainAliasesConfig",
+    "ConnectionProfileDomainAliasesConfigDomainVerificationEnum",
     "ConnectionProfileEnabledFeatures",
     "ConnectionProfileId",
     "ConnectionProfileName",
@@ -11723,6 +12246,11 @@ __all__ = [
     "CreateLogStreamSegmentRequestBody",
     "CreateLogStreamSplunkRequestBody",
     "CreateLogStreamSumoRequestBody",
+    "CreateMetricStreamCloudWatchRequestContent",
+    "CreateMetricStreamDatadogRequestContent",
+    "CreateMetricStreamOtlpRequestContent",
+    "CreateMetricStreamRequestContent",
+    "CreateMetricStreamResponseContent",
     "CreateOrganizationAllConnectionResponseContent",
     "CreateOrganizationClientRequestItem",
     "CreateOrganizationClientsResponseContent",
@@ -11788,6 +12316,12 @@ __all__ = [
     "CustomSigningKeyTypeEnum",
     "CustomSigningKeyUseEnum",
     "DailyStats",
+    "DatadogDestinationTypeEnum",
+    "DatadogMetricStream",
+    "DatadogMetricStreamConfigResponse",
+    "DatadogMetricStreamConfiguration",
+    "DatadogMetricStreamDestination",
+    "DatadogMetricStreamDestinationResponse",
     "DefaultConfigEnum",
     "DefaultMethodEmailIdentifierEnum",
     "DefaultMethodPhoneNumberIdentifierEnum",
@@ -12752,6 +13286,39 @@ __all__ = [
     "EventStreamCloudEventGroupUpdatedTypeEnum",
     "EventStreamCloudEventOffsetOnlyMessage",
     "EventStreamCloudEventOffsetOnlyMessageTypeEnum",
+    "EventStreamCloudEventOrgClientAdded",
+    "EventStreamCloudEventOrgClientAddedCloudEvent",
+    "EventStreamCloudEventOrgClientAddedCloudEventTypeEnum",
+    "EventStreamCloudEventOrgClientAddedData",
+    "EventStreamCloudEventOrgClientAddedObject",
+    "EventStreamCloudEventOrgClientAddedObjectClient",
+    "EventStreamCloudEventOrgClientAddedObjectOrganization",
+    "EventStreamCloudEventOrgClientAddedPreviousObject",
+    "EventStreamCloudEventOrgClientAddedPreviousObjectClient",
+    "EventStreamCloudEventOrgClientAddedPreviousObjectOrganization",
+    "EventStreamCloudEventOrgClientAddedTypeEnum",
+    "EventStreamCloudEventOrgClientRemoved",
+    "EventStreamCloudEventOrgClientRemovedCloudEvent",
+    "EventStreamCloudEventOrgClientRemovedCloudEventTypeEnum",
+    "EventStreamCloudEventOrgClientRemovedData",
+    "EventStreamCloudEventOrgClientRemovedObject",
+    "EventStreamCloudEventOrgClientRemovedObjectClient",
+    "EventStreamCloudEventOrgClientRemovedObjectOrganization",
+    "EventStreamCloudEventOrgClientRemovedPreviousObject",
+    "EventStreamCloudEventOrgClientRemovedPreviousObjectClient",
+    "EventStreamCloudEventOrgClientRemovedPreviousObjectOrganization",
+    "EventStreamCloudEventOrgClientRemovedTypeEnum",
+    "EventStreamCloudEventOrgClientUpdated",
+    "EventStreamCloudEventOrgClientUpdatedCloudEvent",
+    "EventStreamCloudEventOrgClientUpdatedCloudEventTypeEnum",
+    "EventStreamCloudEventOrgClientUpdatedData",
+    "EventStreamCloudEventOrgClientUpdatedObject",
+    "EventStreamCloudEventOrgClientUpdatedObjectClient",
+    "EventStreamCloudEventOrgClientUpdatedObjectOrganization",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObject",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObjectClient",
+    "EventStreamCloudEventOrgClientUpdatedPreviousObjectOrganization",
+    "EventStreamCloudEventOrgClientUpdatedTypeEnum",
     "EventStreamCloudEventOrgConnectionAdded",
     "EventStreamCloudEventOrgConnectionAddedCloudEvent",
     "EventStreamCloudEventOrgConnectionAddedCloudEventTypeEnum",
@@ -12958,6 +13525,57 @@ __all__ = [
     "EventStreamCloudEventOrgUpdatedPreviousObjectBrandingColors",
     "EventStreamCloudEventOrgUpdatedPreviousObjectMetadata",
     "EventStreamCloudEventOrgUpdatedTypeEnum",
+    "EventStreamCloudEventRoleCreated",
+    "EventStreamCloudEventRoleCreatedCloudEvent",
+    "EventStreamCloudEventRoleCreatedCloudEventTypeEnum",
+    "EventStreamCloudEventRoleCreatedData",
+    "EventStreamCloudEventRoleCreatedObject",
+    "EventStreamCloudEventRoleCreatedObjectOwnerId",
+    "EventStreamCloudEventRoleCreatedObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleCreatedObjectType",
+    "EventStreamCloudEventRoleCreatedObjectType0Enum",
+    "EventStreamCloudEventRoleCreatedObjectType1Enum",
+    "EventStreamCloudEventRoleCreatedPreviousObject",
+    "EventStreamCloudEventRoleCreatedPreviousObjectOwnerId",
+    "EventStreamCloudEventRoleCreatedPreviousObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType0Enum",
+    "EventStreamCloudEventRoleCreatedPreviousObjectType1Enum",
+    "EventStreamCloudEventRoleCreatedTypeEnum",
+    "EventStreamCloudEventRoleDeleted",
+    "EventStreamCloudEventRoleDeletedCloudEvent",
+    "EventStreamCloudEventRoleDeletedCloudEventTypeEnum",
+    "EventStreamCloudEventRoleDeletedData",
+    "EventStreamCloudEventRoleDeletedObject",
+    "EventStreamCloudEventRoleDeletedObjectOwnerId",
+    "EventStreamCloudEventRoleDeletedObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleDeletedObjectType",
+    "EventStreamCloudEventRoleDeletedObjectType0Enum",
+    "EventStreamCloudEventRoleDeletedObjectType1Enum",
+    "EventStreamCloudEventRoleDeletedPreviousObject",
+    "EventStreamCloudEventRoleDeletedPreviousObjectOwnerId",
+    "EventStreamCloudEventRoleDeletedPreviousObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType0Enum",
+    "EventStreamCloudEventRoleDeletedPreviousObjectType1Enum",
+    "EventStreamCloudEventRoleDeletedTypeEnum",
+    "EventStreamCloudEventRoleUpdated",
+    "EventStreamCloudEventRoleUpdatedCloudEvent",
+    "EventStreamCloudEventRoleUpdatedCloudEventTypeEnum",
+    "EventStreamCloudEventRoleUpdatedData",
+    "EventStreamCloudEventRoleUpdatedObject",
+    "EventStreamCloudEventRoleUpdatedObjectOwnerId",
+    "EventStreamCloudEventRoleUpdatedObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleUpdatedObjectType",
+    "EventStreamCloudEventRoleUpdatedObjectType0Enum",
+    "EventStreamCloudEventRoleUpdatedObjectType1Enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObject",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectOwnerId1Enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType0Enum",
+    "EventStreamCloudEventRoleUpdatedPreviousObjectType1Enum",
+    "EventStreamCloudEventRoleUpdatedTypeEnum",
     "EventStreamCloudEventSpecVersionEnum",
     "EventStreamCloudEventUserCreated",
     "EventStreamCloudEventUserCreatedCloudEvent",
@@ -13085,6 +13703,28 @@ __all__ = [
     "EventStreamCloudEventUserDeletedPreviousObjectIdentitiesItemSocialUserId",
     "EventStreamCloudEventUserDeletedPreviousObjectUserMetadata",
     "EventStreamCloudEventUserDeletedTypeEnum",
+    "EventStreamCloudEventUserRoleAssigned",
+    "EventStreamCloudEventUserRoleAssignedCloudEvent",
+    "EventStreamCloudEventUserRoleAssignedCloudEventTypeEnum",
+    "EventStreamCloudEventUserRoleAssignedData",
+    "EventStreamCloudEventUserRoleAssignedObject",
+    "EventStreamCloudEventUserRoleAssignedObjectRole",
+    "EventStreamCloudEventUserRoleAssignedObjectUser",
+    "EventStreamCloudEventUserRoleAssignedPreviousObject",
+    "EventStreamCloudEventUserRoleAssignedPreviousObjectRole",
+    "EventStreamCloudEventUserRoleAssignedPreviousObjectUser",
+    "EventStreamCloudEventUserRoleAssignedTypeEnum",
+    "EventStreamCloudEventUserRoleDeleted",
+    "EventStreamCloudEventUserRoleDeletedCloudEvent",
+    "EventStreamCloudEventUserRoleDeletedCloudEventTypeEnum",
+    "EventStreamCloudEventUserRoleDeletedData",
+    "EventStreamCloudEventUserRoleDeletedObject",
+    "EventStreamCloudEventUserRoleDeletedObjectRole",
+    "EventStreamCloudEventUserRoleDeletedObjectUser",
+    "EventStreamCloudEventUserRoleDeletedPreviousObject",
+    "EventStreamCloudEventUserRoleDeletedPreviousObjectRole",
+    "EventStreamCloudEventUserRoleDeletedPreviousObjectUser",
+    "EventStreamCloudEventUserRoleDeletedTypeEnum",
     "EventStreamCloudEventUserUpdated",
     "EventStreamCloudEventUserUpdatedCloudEvent",
     "EventStreamCloudEventUserUpdatedCloudEventTypeEnum",
@@ -13176,6 +13816,9 @@ __all__ = [
     "EventStreamSubscribeEventsResponseContent_GroupRoleDeleted",
     "EventStreamSubscribeEventsResponseContent_GroupUpdated",
     "EventStreamSubscribeEventsResponseContent_OffsetOnly",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientAdded",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientRemoved",
+    "EventStreamSubscribeEventsResponseContent_OrganizationClientUpdated",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionAdded",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionRemoved",
     "EventStreamSubscribeEventsResponseContent_OrganizationConnectionUpdated",
@@ -13188,8 +13831,13 @@ __all__ = [
     "EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleAssigned",
     "EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleDeleted",
     "EventStreamSubscribeEventsResponseContent_OrganizationUpdated",
+    "EventStreamSubscribeEventsResponseContent_RoleCreated",
+    "EventStreamSubscribeEventsResponseContent_RoleDeleted",
+    "EventStreamSubscribeEventsResponseContent_RoleUpdated",
     "EventStreamSubscribeEventsResponseContent_UserCreated",
     "EventStreamSubscribeEventsResponseContent_UserDeleted",
+    "EventStreamSubscribeEventsResponseContent_UserRoleAssigned",
+    "EventStreamSubscribeEventsResponseContent_UserRoleDeleted",
     "EventStreamSubscribeEventsResponseContent_UserUpdated",
     "EventStreamSubscription",
     "EventStreamTestEventTypeEnum",
@@ -13852,6 +14500,7 @@ __all__ = [
     "GetJobUserError",
     "GetLogResponseContent",
     "GetLogStreamResponseContent",
+    "GetMetricStreamResponseContent",
     "GetNetworkAclsResponseContent",
     "GetOrganizationAllConnectionResponseContent",
     "GetOrganizationByNameResponseContent",
@@ -13894,6 +14543,7 @@ __all__ = [
     "GetUserResponseContent",
     "GetVariationResponseContent",
     "GetVerifiableCredentialTemplateResponseContent",
+    "GetWebtaskResponseContent",
     "GoogleAccountLinkingConfiguration",
     "GoogleAccountLinkingConfigurationCreate",
     "GoogleAccountLinkingConfigurationOrNull",
@@ -13965,6 +14615,7 @@ __all__ = [
     "ListGuardianPoliciesResponseContent",
     "ListHooksOffsetPaginatedResponseContent",
     "ListLogOffsetPaginatedResponseContent",
+    "ListMetricStreamsResponseContent",
     "ListNetworkAclsOffsetPaginatedResponseContent",
     "ListOrganizationAllConnectionsOffsetPaginatedResponseContent",
     "ListOrganizationClientGrantsOffsetPaginatedResponseContent",
@@ -13980,6 +14631,7 @@ __all__ = [
     "ListOrganizationMembersPaginatedResponseContent",
     "ListOrganizationRoleGroupsResponseContent",
     "ListOrganizationRoleMembersResponseContent",
+    "ListOrganizationTemplatesPaginatedResponseContent",
     "ListOrganizationsPaginatedResponseContent",
     "ListPhoneTemplatesResponseContent",
     "ListPortalsResponseContent",
@@ -13996,6 +14648,7 @@ __all__ = [
     "ListSelfServiceProfileCustomTextResponseContent",
     "ListSelfServiceProfilesPaginatedResponseContent",
     "ListSynchronizedGroupsResponseContent",
+    "ListTemplateOrganizationsPaginatedResponseContent",
     "ListTokenExchangeProfileResponseContent",
     "ListUserAttributeProfileTemplateResponseContent",
     "ListUserAttributeProfilesPaginatedResponseContent",
@@ -14016,6 +14669,7 @@ __all__ = [
     "ListUsersOffsetPaginatedResponseContent",
     "ListVariationsResponseContent",
     "ListVerifiableCredentialTemplatesPaginatedResponseContent",
+    "ListWorkloadIdentityIssuersPaginatedResponseContent",
     "Log",
     "LogDate",
     "LogDateObject",
@@ -14066,6 +14720,11 @@ __all__ = [
     "MdlPresentationProperties",
     "MdlPresentationRequest",
     "MdlPresentationRequestProperties",
+    "MetricStreamDestinationPatch",
+    "MetricStreamMetricTypeEnum",
+    "MetricStreamResponse",
+    "MetricStreamStatusEnum",
+    "MetricTypes",
     "MfaPolicyEnum",
     "NativeSocialLogin",
     "NativeSocialLoginApple",
@@ -14112,6 +14771,7 @@ __all__ = [
     "OrganizationClientMetadataOrganizationUsageEnum",
     "OrganizationConnection",
     "OrganizationConnectionInformation",
+    "OrganizationDeletionBehaviorEnum",
     "OrganizationDiscoveryDomain",
     "OrganizationDiscoveryDomainStatus",
     "OrganizationEnabledConnection",
@@ -14126,8 +14786,24 @@ __all__ = [
     "OrganizationMemberRole",
     "OrganizationMetadata",
     "OrganizationSortFieldEnum",
+    "OrganizationTemplate",
+    "OrganizationTemplateAllowedStrategyEnum",
+    "OrganizationTemplateAssignedOrganization",
+    "OrganizationTemplateThirdPartyClientAccess",
+    "OrganizationTemplateThirdPartyClientAccessDefaultValueEnum",
+    "OrganizationTemplateThirdPartyClientAccessEnum",
+    "OrganizationTemplateUseForOrganizationDiscovery",
     "OrganizationThirdPartyClientAccessEnum",
     "OrganizationUsageEnum",
+    "OtlpAuthTypeEnum",
+    "OtlpDestinationTypeEnum",
+    "OtlpMetricStream",
+    "OtlpMetricStreamConfigResponse",
+    "OtlpMetricStreamConfiguration",
+    "OtlpMetricStreamDestination",
+    "OtlpMetricStreamDestinationResponse",
+    "OtlpMetricStreamProviderEnum",
+    "OtlpProtocolEnum",
     "PageComponent",
     "PageComponentAuth0Form",
     "PageComponentAuth0FormConfig",
@@ -14143,6 +14819,8 @@ __all__ = [
     "PageComponentAuth0MyOrganizationDomainTableConfig",
     "PageComponentAuth0MyOrganizationMemberManagement",
     "PageComponentAuth0MyOrganizationMemberManagementConfig",
+    "PageComponentAuth0MyOrganizationSsoProviderManagement",
+    "PageComponentAuth0MyOrganizationSsoProviderManagementConfig",
     "PageComponentAuth0StructureSection",
     "PageComponentAuth0StructureSectionConfig",
     "PageComponentAuth0StructureSectionVariantEnum",
@@ -14161,6 +14839,7 @@ __all__ = [
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationDetailsEdit",
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationDomainTable",
     "PageComponentNoChildren_PageComponentAuth0MyOrganizationMemberManagement",
+    "PageComponentNoChildren_PageComponentAuth0MyOrganizationSsoProviderManagement",
     "PageComponentNoChildren_PageComponentAuth0StructureSeparator",
     "PageComponentNoChildren_PageComponentAuth0TypographyHeading",
     "PageComponentNoChildren_PageComponentAuth0TypographyRichText",
@@ -14171,6 +14850,7 @@ __all__ = [
     "PageComponent_PageComponentAuth0MyOrganizationDetailsEdit",
     "PageComponent_PageComponentAuth0MyOrganizationDomainTable",
     "PageComponent_PageComponentAuth0MyOrganizationMemberManagement",
+    "PageComponent_PageComponentAuth0MyOrganizationSsoProviderManagement",
     "PageComponent_PageComponentAuth0StructureSection",
     "PageComponent_PageComponentAuth0StructureSeparator",
     "PageComponent_PageComponentAuth0TypographyHeading",
@@ -14261,7 +14941,6 @@ __all__ = [
     "RefreshTokenSessionId",
     "RegenerateUsersRecoveryCodeResponseContent",
     "RegisterCimdClientResponseContent",
-    "ResetPhoneTemplateRequestContent",
     "ResetPhoneTemplateResponseContent",
     "ResourceServer",
     "ResourceServerAccessToken",
@@ -14575,6 +15254,7 @@ __all__ = [
     "UpdateHookSecretRequestContent",
     "UpdateIdentityAssertionAuthorizationGrant",
     "UpdateLogStreamResponseContent",
+    "UpdateMetricStreamResponseContent",
     "UpdateNetworkAclResponseContent",
     "UpdateOrganizationAllConnectionResponseContent",
     "UpdateOrganizationClientResponseContent",
@@ -14661,6 +15341,25 @@ __all__ = [
     "VerificationMethodEnum",
     "VerifyCustomDomainResponseContent",
     "VerifyEmailTicketResponseContent",
+    "Webtask",
+    "WebtaskContainer",
+    "WebtaskName",
+    "WebtaskResponseMeta",
+    "WebtaskResponseSecrets",
+    "WebtaskToken",
+    "WebtaskUrl",
+    "WorkloadIdentityIssuer",
+    "WorkloadIdentityIssuerClaim",
+    "WorkloadIdentityIssuerDisplayName",
+    "WorkloadIdentityIssuerDisplayNameNullable",
+    "WorkloadIdentityIssuerId",
+    "WorkloadIdentityIssuerJwksUri",
+    "WorkloadIdentityIssuerMapping",
+    "WorkloadIdentityIssuerMappings",
+    "WorkloadIdentityIssuerRequestMapping",
+    "WorkloadIdentityIssuerRequestMappings",
+    "WorkloadIdentityIssuerRequestMappingsNullable",
+    "WorkloadIdentityIssuerUrl",
     "X509CertificateCredential",
     "X509CertificateCredentialTypeEnum",
     "XssProtectionConfig",

@@ -36,7 +36,9 @@ if typing.TYPE_CHECKING:
     from .keys.client import AsyncKeysClient, KeysClient
     from .log_streams.client import AsyncLogStreamsClient, LogStreamsClient
     from .logs.client import AsyncLogsClient, LogsClient
+    from .metric_streams.client import AsyncMetricStreamsClient, MetricStreamsClient
     from .network_acls.client import AsyncNetworkAclsClient, NetworkAclsClient
+    from .organization_templates.client import AsyncOrganizationTemplatesClient, OrganizationTemplatesClient
     from .organizations.client import AsyncOrganizationsClient, OrganizationsClient
     from .portals.client import AsyncPortalsClient, PortalsClient
     from .prompts.client import AsyncPromptsClient, PromptsClient
@@ -59,6 +61,7 @@ if typing.TYPE_CHECKING:
     from .user_grants.client import AsyncUserGrantsClient, UserGrantsClient
     from .users.client import AsyncUsersClient, UsersClient
     from .verifiable_credentials.client import AsyncVerifiableCredentialsClient, VerifiableCredentialsClient
+    from .workload_identity_issuers.client import AsyncWorkloadIdentityIssuersClient, WorkloadIdentityIssuersClient
 
 
 class Auth0:
@@ -179,7 +182,9 @@ class Auth0:
         self._jobs: typing.Optional[JobsClient] = None
         self._log_streams: typing.Optional[LogStreamsClient] = None
         self._logs: typing.Optional[LogsClient] = None
+        self._metric_streams: typing.Optional[MetricStreamsClient] = None
         self._network_acls: typing.Optional[NetworkAclsClient] = None
+        self._organization_templates: typing.Optional[OrganizationTemplatesClient] = None
         self._organizations: typing.Optional[OrganizationsClient] = None
         self._portals: typing.Optional[PortalsClient] = None
         self._prompts: typing.Optional[PromptsClient] = None
@@ -198,6 +203,7 @@ class Auth0:
         self._user_attribute_profiles: typing.Optional[UserAttributeProfilesClient] = None
         self._user_blocks: typing.Optional[UserBlocksClient] = None
         self._users: typing.Optional[UsersClient] = None
+        self._workload_identity_issuers: typing.Optional[WorkloadIdentityIssuersClient] = None
         self._anomaly: typing.Optional[AnomalyClient] = None
         self._attack_protection: typing.Optional[AttackProtectionClient] = None
         self._emails: typing.Optional[EmailsClient] = None
@@ -384,12 +390,28 @@ class Auth0:
         return self._logs
 
     @property
+    def metric_streams(self):
+        if self._metric_streams is None:
+            from .metric_streams.client import MetricStreamsClient  # noqa: E402
+
+            self._metric_streams = MetricStreamsClient(client_wrapper=self._client_wrapper)
+        return self._metric_streams
+
+    @property
     def network_acls(self):
         if self._network_acls is None:
             from .network_acls.client import NetworkAclsClient  # noqa: E402
 
             self._network_acls = NetworkAclsClient(client_wrapper=self._client_wrapper)
         return self._network_acls
+
+    @property
+    def organization_templates(self):
+        if self._organization_templates is None:
+            from .organization_templates.client import OrganizationTemplatesClient  # noqa: E402
+
+            self._organization_templates = OrganizationTemplatesClient(client_wrapper=self._client_wrapper)
+        return self._organization_templates
 
     @property
     def organizations(self):
@@ -534,6 +556,14 @@ class Auth0:
 
             self._users = UsersClient(client_wrapper=self._client_wrapper)
         return self._users
+
+    @property
+    def workload_identity_issuers(self):
+        if self._workload_identity_issuers is None:
+            from .workload_identity_issuers.client import WorkloadIdentityIssuersClient  # noqa: E402
+
+            self._workload_identity_issuers = WorkloadIdentityIssuersClient(client_wrapper=self._client_wrapper)
+        return self._workload_identity_issuers
 
     @property
     def anomaly(self):
@@ -739,7 +769,9 @@ class AsyncAuth0:
         self._jobs: typing.Optional[AsyncJobsClient] = None
         self._log_streams: typing.Optional[AsyncLogStreamsClient] = None
         self._logs: typing.Optional[AsyncLogsClient] = None
+        self._metric_streams: typing.Optional[AsyncMetricStreamsClient] = None
         self._network_acls: typing.Optional[AsyncNetworkAclsClient] = None
+        self._organization_templates: typing.Optional[AsyncOrganizationTemplatesClient] = None
         self._organizations: typing.Optional[AsyncOrganizationsClient] = None
         self._portals: typing.Optional[AsyncPortalsClient] = None
         self._prompts: typing.Optional[AsyncPromptsClient] = None
@@ -758,6 +790,7 @@ class AsyncAuth0:
         self._user_attribute_profiles: typing.Optional[AsyncUserAttributeProfilesClient] = None
         self._user_blocks: typing.Optional[AsyncUserBlocksClient] = None
         self._users: typing.Optional[AsyncUsersClient] = None
+        self._workload_identity_issuers: typing.Optional[AsyncWorkloadIdentityIssuersClient] = None
         self._anomaly: typing.Optional[AsyncAnomalyClient] = None
         self._attack_protection: typing.Optional[AsyncAttackProtectionClient] = None
         self._emails: typing.Optional[AsyncEmailsClient] = None
@@ -944,12 +977,28 @@ class AsyncAuth0:
         return self._logs
 
     @property
+    def metric_streams(self):
+        if self._metric_streams is None:
+            from .metric_streams.client import AsyncMetricStreamsClient  # noqa: E402
+
+            self._metric_streams = AsyncMetricStreamsClient(client_wrapper=self._client_wrapper)
+        return self._metric_streams
+
+    @property
     def network_acls(self):
         if self._network_acls is None:
             from .network_acls.client import AsyncNetworkAclsClient  # noqa: E402
 
             self._network_acls = AsyncNetworkAclsClient(client_wrapper=self._client_wrapper)
         return self._network_acls
+
+    @property
+    def organization_templates(self):
+        if self._organization_templates is None:
+            from .organization_templates.client import AsyncOrganizationTemplatesClient  # noqa: E402
+
+            self._organization_templates = AsyncOrganizationTemplatesClient(client_wrapper=self._client_wrapper)
+        return self._organization_templates
 
     @property
     def organizations(self):
@@ -1094,6 +1143,14 @@ class AsyncAuth0:
 
             self._users = AsyncUsersClient(client_wrapper=self._client_wrapper)
         return self._users
+
+    @property
+    def workload_identity_issuers(self):
+        if self._workload_identity_issuers is None:
+            from .workload_identity_issuers.client import AsyncWorkloadIdentityIssuersClient  # noqa: E402
+
+            self._workload_identity_issuers = AsyncWorkloadIdentityIssuersClient(client_wrapper=self._client_wrapper)
+        return self._workload_identity_issuers
 
     @property
     def anomaly(self):
