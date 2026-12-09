@@ -1,5 +1,20 @@
 # Change Log
 
+## [6.12.0](https://github.com/auth0/auth0-python/tree/6.12.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.11.0...6.12.0)
+
+⚠️ **Breaking Changes**
+- `client.branding.phone.templates.reset()` no longer takes a `request` argument and `ResetPhoneTemplateRequestContent` is removed. Calls that pass `request=` raise `TypeError`, so call `reset(id)` instead. The response of `client.organizations.client_grants.create()` returns `grant_id` where it returned `id`, so code that reads `.id` must read `.grant_id`. `subject_type` is now required on that response and on `OrganizationClientGrant`, and `created_at` and `updated_at` are now required on phone template responses, including the reset response. A response without these fields fails validation. `displayName` on branding theme responses is now `Optional[str]`, so type checkers flag code that treats it as `str` [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- `client.metric_streams` with `list()`, `create()`, `get()`, `update()`, and `delete()`. A stream subscribes to `auth0.api_request.count` and delivers to a Datadog, OTLP, or CloudWatch destination, and can be `enabled` or `disabled`. `client.workload_identity_issuers` with `list()`, `create()`, `get()`, `update()`, and `delete()`, where an issuer has an `issuer` URL, a `jwks_uri`, and claim `mappings`. `workload_federation` inside `client_authentication_methods` on `client.clients.create()` and `update()` and in client responses, plus a `workload_identity_issuer_id` filter on `client.clients.list()`. `client.organization_templates` with `list()`, `create()`, `get()`, `update()`, and `list_organizations()`, and `client.organizations.organization_template` with `get()`, `assign_organization_template()`, and `unassign_organization_template()`. `domain_aliases_config` on `client.connection_profiles.create()` and `update()` and in connection profile responses, whose `domain_verification` is `none`, `optional`, or `required`. The event types `organization.client.added`, `organization.client.removed`, `organization.client.updated`, `role.created`, `role.updated`, `role.deleted`, `user.role.assigned`, and `user.role.deleted` with typed payload models, and `is_app_entitlement_active` on organization event payloads. `total_is_capped` on `client.roles.list()` responses, where `true` means `total` is a lower bound. Scopes for workload identity issuers and organization templates, the `page:component:auth0:my_organization:sso_provider_management` page component type, and the exported `Webtask` and related response models. `ManagementClient` and `AsyncManagementClient` expose `metric_streams`, `organization_templates`, and `workload_identity_issuers` [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- `client.agents.read()`, `client.attack_protection.captcha.update()`, and `client.attack_protection.phone_provider_protection.patch()` now raise `BadRequestError` on a 400 response. The `allow_legacy_delegation_grant_types` tenant flag is documented as deprecated and as limited to first-party applications [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Fixed**
+- `JwksFetcher` and `AsyncJwksFetcher` now ignore keys in the JWKS whose `kty` is not `RSA`. Before, a JWKS that also contained a key of another type, such as `EC`, made `TokenVerifier` fail for every token with a PyJWT `InvalidKeyError`. Requesting the key id of a skipped key raises `TokenValidationError` [\#917](https://github.com/auth0/auth0-python/pull/917) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [6.11.0](https://github.com/auth0/auth0-python/tree/6.11.0) (2026-11-23)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/6.10.0...6.11.0)
 
