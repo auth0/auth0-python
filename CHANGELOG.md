@@ -1,5 +1,11 @@
 # Change Log
 
+## [5.8.1](https://github.com/auth0/auth0-python/tree/5.8.1) (2026-12-10)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/5.8.0...5.8.1)
+
+**Fixed**
+- fix: ignore non-RSA keys when parsing the JWKS in the token verifier. `JwksFetcher` and `AsyncJwksFetcher` now skip keys whose `kty` is not `RSA` instead of failing the whole key set with `InvalidKeyError`. Requesting the key ID of a skipped key raises `TokenValidationError` [\#919](https://github.com/auth0/auth0-python/pull/919) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [5.8.0](https://github.com/auth0/auth0-python/tree/5.8.0) (2026-06-29)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/5.7.0...5.8.0)
 
