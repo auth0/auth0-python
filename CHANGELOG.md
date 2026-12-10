@@ -1,5 +1,14 @@
 # Change Log
 
+## [4.14.0](https://github.com/auth0/auth0-python/tree/4.14.0) (2026-12-10)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/4.13.0...4.14.0)
+
+⚠️ **Breaking Changes**
+- Python 3.8 and 3.9 support dropped. Both versions are end of life and this release requires Python >=3.10. Users on Python 3.8 or 3.9 should remain on 4.13.0 until they upgrade their Python version. Python 3.13 is now tested [\#925](https://github.com/auth0/auth0-python/pull/925) ([rmad17](https://github.com/rmad17))
+
+**Fixed**
+- fix: ignore non-RSA keys when parsing the JWKS in the token verifier. `JwksFetcher` and `AsyncJwksFetcher` now skip keys whose `kty` is not `RSA` instead of failing the whole key set with `InvalidKeyError`. Requesting the key ID of a skipped key raises `TokenValidationError` [\#920](https://github.com/auth0/auth0-python/pull/920) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [4.13.0](https://github.com/auth0/auth0-python/tree/4.13.0) (2025-09-17)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/4.12.0...4.13.0)
 
