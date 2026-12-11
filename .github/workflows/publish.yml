@@ -1,13 +1,14 @@
 name: Publish Release
 
-run-name: Publish Release (${{ inputs.release_branch }})
-
-# One release pipeline for every supported line. It may only run from master, v4 or v5.
-# Pick the line to ship in release_branch.
+# One release pipeline for every supported line. It runs only from master and releases
+# the line picked in release_branch.
+#
+# To add a release line (for example v6): add it to release_branch below and to LINES in the
+# Validate dispatch context step. If master moves to a new major, raise its minimum there.
 #
 # Settings outside this file that this workflow relies on:
-#   - GitHub environment "release": deployment branches limited to master, v4 and v5,
-#     with required reviewers.
+#   - GitHub environment "release": deployment branches limited to master only, with required
+#     reviewers. This is what stops older copies of publish.yml on other branches from publishing.
 #   - PyPI trusted publisher for auth0-python: workflow publish.yml, environment release.
 
 on:
@@ -17,7 +18,7 @@ on:
         description: "Release line to publish from"
         type: choice
         required: true
-        # To support another release line, add it here and to LINES in the Validate release step.
+        # To support another release line, add it here and to LINES in Validate dispatch context.
         options:
           - v4
           - v5
@@ -25,10 +26,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: publish-release
-  cancel-in-progress: false
 
 jobs:
   rl-scanner:
@@ -51,16 +48,20 @@ jobs:
           DISPATCH_REF: ${{ github.ref }}
           RELEASE_BRANCH: ${{ inputs.release_branch }}
         run: |
-          if [[ ! "$DISPATCH_REF" =~ ^refs/heads/(master|v4|v5)$ ]]
+          # Allowed major versions per release line as "min max". Add new lines here.
+          declare -A LINES=([v4]="4 4" [v5]="5 5" [master]="6 999")
+
+          if [ "$DISPATCH_REF" != "refs/heads/master" ]
           then
-            echo "::error::Publishing is only allowed from master, v4 or v5. Got: $DISPATCH_REF"
+            echo "::error::Publishing is only allowed from master. Got: $DISPATCH_REF"
             exit 1
           fi
-          if [[ ! "$RELEASE_BRANCH" =~ ^(v4|v5|master)$ ]]
+          if [ -z "${LINES[$RELEASE_BRANCH]:-}" ]
           then
-            echo "::error::Unsupported release_branch"
+            echo "::error::Unsupported release_branch: $RELEASE_BRANCH"
             exit 1
           fi
+          echo "MAJOR_RANGE=${LINES[$RELEASE_BRANCH]}" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -82,99 +83,63 @@ jobs:
         env:
           RELEASE_BRANCH: ${{ inputs.release_branch }}
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          NOTES_DIR: ${{ runner.temp }}/release-notes
         run: |
-          python -m pip install "packaging==26.4"
-          python -I - <<'PY'
-          import json
-          import os
-          import re
-          import subprocess
-          import sys
+          fail() {
+            echo "::error::$1"
+            exit 1
+          }
 
-          from packaging.version import InvalidVersion, Version
+          sha="$(git rev-parse HEAD)"
+          version="$(tr -d '[:space:]' < .version)"
 
-          # Allowed major version range per release line, inclusive.
-          LINES = {"v4": (4, 4), "v5": (5, 5), "master": (6, 999)}
+          # Only normalized versions (4.13.1, 5.0.0b1, 6.0.0rc1) so they match the built file names.
+          re='^([0-9]+)\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$'
+          [[ "$version" =~ $re ]] || fail ".version must look like 4.13.1 or 5.0.0b1, got: $version"
+          major="${BASH_REMATCH[1]}"
 
-
-          def fail(message):
-              print(f"::error::{message}")
-              sys.exit(1)
-
-
-          branch = os.environ["RELEASE_BRANCH"]
-
-          sha = subprocess.run(
-              ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
-          ).stdout.strip()
-
-          with open(".version", encoding="utf-8") as handle:
-              version = handle.read().strip()
-          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+[0-9A-Za-z.\-]*", version):
-              fail(f".version is not a valid release version: {version!r}")
-          try:
-              parsed = Version(version)
-          except InvalidVersion:
-              fail(f".version is not a valid PEP 440 version: {version!r}")
-
-          low, high = LINES[branch]
-          if not low <= parsed.major <= high:
-              fail(f"Version {version} is outside the major range {low}-{high} allowed for {branch}")
+          read -r min_major max_major <<< "$MAJOR_RANGE"
+          if [ "$major" -lt "$min_major" ] || [ "$major" -gt "$max_major" ]
+          then
+            fail "$RELEASE_BRANCH releases must be major $min_major to $max_major, got $version"
+          fi
 
           # A tag may already exist only if it points at this exact commit (a re-run).
-          tag_lookup = subprocess.run(
-              ["git", "rev-parse", "-q", "--verify", f"refs/tags/{version}^{{commit}}"],
-              capture_output=True,
-              text=True,
-          )
-          if tag_lookup.returncode == 0 and tag_lookup.stdout.strip() != sha:
-              fail(f"Tag {version} already exists at a different commit")
+          tag_sha="$(git rev-parse -q --verify "refs/tags/$version^{commit}" || true)"
+          if [ -n "$tag_sha" ] && [ "$tag_sha" != "$sha" ]
+          then
+            fail "Tag $version already exists at a different commit"
+          fi
 
-          listing = subprocess.run(
-              [
-                  "gh", "pr", "list",
-                  "--repo", os.environ["REPO"],
-                  "--state", "merged",
-                  "--head", f"release/{version}",
-                  "--json", "number,baseRefName,isCrossRepository,mergeCommit,body",
-                  "--limit", "20",
-              ],
-              check=True,
-              capture_output=True,
-              text=True,
-          ).stdout
           # The released commit must be the merge commit of the reviewed release PR,
           # so a commit pushed after that PR cannot ship.
-          matches = [
-              pr
-              for pr in json.loads(listing)
-              if not pr["isCrossRepository"]
-              and pr["baseRefName"] == branch
-              and pr["mergeCommit"]
-              and pr["mergeCommit"]["oid"] == sha
-          ]
-          if len(matches) != 1:
-              fail(
-                  f"Expected one merged PR from release/{version} into {branch} "
-                  f"whose merge commit is {sha}, found {len(matches)}"
-              )
+          gh pr list --repo "$GITHUB_REPOSITORY" --state merged --head "release/$version" \
+            --json baseRefName,isCrossRepository,mergeCommit,body --limit 20 \
+            | jq --arg base "$RELEASE_BRANCH" --arg sha "$sha" \
+              '[.[] | select(.isCrossRepository == false and .baseRefName == $base and .mergeCommit.oid == $sha)]' \
+            > "$RUNNER_TEMP/release-pr.json"
+          [ "$(jq length "$RUNNER_TEMP/release-pr.json")" = "1" ] \
+            || fail "Expected one merged PR from release/$version into $RELEASE_BRANCH with merge commit $sha"
+          mkdir -p "$RUNNER_TEMP/release-notes"
+          jq -r '.[0].body // ""' "$RUNNER_TEMP/release-pr.json" > "$RUNNER_TEMP/release-notes/release-notes.md"
 
-          os.makedirs(os.environ["NOTES_DIR"], exist_ok=True)
-          notes_path = os.path.join(os.environ["NOTES_DIR"], "release-notes.md")
-          with open(notes_path, "w", encoding="utf-8") as handle:
-              handle.write(matches[0]["body"] or "")
+          prerelease=false
+          if [[ "$version" =~ (a|b|rc)[0-9]+$ ]]
+          then
+            prerelease=true
+          fi
+          latest=false
+          if [ "$prerelease" = "false" ] && [ "$RELEASE_BRANCH" = "master" ]
+          then
+            latest=true
+          fi
 
-          prerelease = parsed.is_prerelease or parsed.is_devrelease
-          latest = not prerelease and branch == "master"
-          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
-              handle.write(f"sha={sha}\n")
-              handle.write(f"version={version}\n")
-              handle.write(f"prerelease={str(prerelease).lower()}\n")
-              handle.write(f"latest={str(latest).lower()}\n")
-          print(f"Releasing auth0-python {version} from {branch} at {sha}")
-          PY
+          {
+            echo "sha=$sha"
+            echo "version=$version"
+            echo "prerelease=$prerelease"
+            echo "latest=$latest"
+          } >> "$GITHUB_OUTPUT"
+          echo "Releasing auth0-python $version from $RELEASE_BRANCH at $sha"
 
       - name: Configure dependencies
         run: |
@@ -183,7 +148,6 @@ jobs:
           pipx ensurepath
           pipx install poetry
           poetry config virtualenvs.in-project true
-          poetry install --with dev
           poetry self add "poetry-dynamic-versioning[plugin]"
 
       # The version comes from .version, never from tags. Lines with a static
@@ -199,42 +163,20 @@ jobs:
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          python -I - <<'PY'
-          import os
-          import re
-          import sys
-          import zipfile
-
-          from packaging.utils import parse_sdist_filename, parse_wheel_filename
-          from packaging.version import Version
-
-
-          def fail(message):
-              print(f"::error::{message}")
-              sys.exit(1)
-
-
-          expected = Version(os.environ["VERSION"])
-          files = sorted(os.listdir("dist"))
-          wheels = [name for name in files if name.endswith(".whl")]
-          sdists = [name for name in files if name.endswith(".tar.gz")]
-          if len(files) != 2 or len(wheels) != 1 or len(sdists) != 1:
-              fail(f"Expected one wheel and one sdist in dist/, found {files}")
-
-          wheel_name, wheel_version, _, _ = parse_wheel_filename(wheels[0])
-          sdist_name, sdist_version = parse_sdist_filename(sdists[0])
-          for name, found in ((wheel_name, wheel_version), (sdist_name, sdist_version)):
-              if name != "auth0-python" or found != expected:
-                  fail(f"Built {name} {found}, expected auth0-python {expected}")
-
-          with zipfile.ZipFile(os.path.join("dist", wheels[0])) as archive:
-              for member in archive.namelist():
-                  if re.fullmatch(r"[^/]+/__init__\.py", member):
-                      source = archive.read(member).decode("utf-8")
-                      if re.search(r"^__version__\s*=\s*[\"']0\.0\.0[\"']", source, re.MULTILINE):
-                          fail(f"{member} still has the placeholder version 0.0.0")
-          print(f"Built auth0-python {expected}: {files}")
-          PY
+          count="$(ls dist | wc -l)"
+          wheel=(dist/auth0?python-"$VERSION"-*.whl)
+          sdist=(dist/auth0?python-"$VERSION".tar.gz)
+          if [ "$count" -ne 2 ] || [ ! -f "${wheel[0]}" ] || [ ! -f "${sdist[0]}" ]
+          then
+            echo "::error::dist/ must hold exactly one wheel and one sdist for auth0-python $VERSION"
+            ls dist
+            exit 1
+          fi
+          if unzip -p "${wheel[0]}" auth0/__init__.py 2> /dev/null | grep '__version__ = "0.0.0"' > /dev/null
+          then
+            echo "::error::The wheel still has the placeholder version 0.0.0"
+            exit 1
+          fi
 
       - name: Create scan archive
         run: tar -czf auth0-python.tgz *
@@ -297,8 +239,8 @@ jobs:
           name: release-notes
           path: notes
 
-      # Required to tag the exact commit that was built, before the PyPI upload. On a re-run an
-      # existing release is reused only if its tag points at the same commit.
+      # Required to tag the exact commit that was built, before the PyPI upload. A re-run reuses
+      # the existing release, and Validate release already rejected a tag at another commit.
       - name: Create tag and release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -307,24 +249,14 @@ jobs:
           PRERELEASE: ${{ needs.rl-scanner.outputs.prerelease }}
           LATEST: ${{ needs.rl-scanner.outputs.latest }}
         run: |
-          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1
-          then
-            tag_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" --jq .object.sha)"
-            if [ "$tag_sha" != "$SHA" ]
-            then
-              echo "::error::Release $VERSION already exists at a different commit"
-              exit 1
-            fi
-            echo "Release $VERSION already exists at $SHA, reusing it"
-          else
-            gh release create "$VERSION" dist/* \
+          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 \
+            || gh release create "$VERSION" \
               --repo "$GITHUB_REPOSITORY" \
               --target "$SHA" \
               --title "$VERSION" \
               --notes-file notes/release-notes.md \
               --prerelease="$PRERELEASE" \
               --latest="$LATEST"
-          fi
 
       # skip-existing stays off on purpose, so a duplicate version fails the run.
       - name: Publish release
