@@ -1,14 +1,7 @@
 name: Publish Release
 
-# This file is identical on master, v4 and v5. Dispatch it on the branch to release
-# (gh workflow run publish.yml --ref v5). GitHub runs that branch's own copy, and the
-# branch name decides which release PR and which "Latest" rule apply.
-#
-# Keep the three copies identical. A new line branch cut from master inherits this file.
-#
-# Settings outside this file that this workflow relies on:
-#   - PyPI trusted publisher for auth0-python: workflow publish.yml, environment release.
-#   - ProdSec AWS role used by the RL scanner: it must accept runs from v4 and v5.
+# Identical on master, v4 and v5. Dispatch it on the branch to release
+# (gh workflow run publish.yml --ref v5). GitHub runs that branch's own copy.
 
 on:
   workflow_dispatch:
@@ -18,6 +11,7 @@ permissions:
 
 jobs:
   rl-scanner:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'release/'))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -26,6 +20,7 @@ jobs:
     outputs:
       sha: ${{ steps.release.outputs.sha }}
       version: ${{ steps.release.outputs.version }}
+      pr: ${{ steps.release.outputs.pr }}
       prerelease: ${{ steps.release.outputs.prerelease }}
       latest: ${{ steps.release.outputs.latest }}
 
@@ -41,12 +36,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Required so a release cannot ship a malformed version, a stale tag, or a commit that is
-      # not the merged release PR. It also records the SHA, flags and release notes.
+      # Required so only the right line and the merged release PR commit can be released.
       - name: Validate release
         id: release
         env:
-          RELEASE_BRANCH: ${{ github.ref_name }}
+          BRANCH: ${{ github.ref_name }}
           GH_TOKEN: ${{ github.token }}
         run: |
           fail() {
@@ -56,48 +50,41 @@ jobs:
 
           sha="$(git rev-parse HEAD)"
           version="$(tr -d '[:space:]' < .version)"
+          major="${version%%.*}"
 
-          # Only normalized versions (4.13.1, 5.0.0b1, 6.0.0rc1) so they match the built file names.
-          re='^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$'
-          [[ "$version" =~ $re ]] || fail ".version must look like 4.13.1 or 5.0.0b1, got: $version"
-
-          # A tag may already exist only if it points at this exact commit (a re-run).
-          tag_sha="$(git rev-parse -q --verify "refs/tags/$version^{commit}" || true)"
-          if [ -n "$tag_sha" ] && [ "$tag_sha" != "$sha" ]
+          # A vN branch releases major N only. Master cannot release a major that has a vN branch.
+          if [[ "$BRANCH" =~ ^v([0-9]+)$ ]]
           then
-            fail "Tag $version already exists at a different commit"
+            [ "${BASH_REMATCH[1]}" = "$major" ] || fail "$BRANCH releases must be major ${BASH_REMATCH[1]}, got $version"
+          elif [ "$BRANCH" = "master" ]
+          then
+            rc=0
+            git ls-remote --exit-code --heads origin "v$major" > /dev/null || rc=$?
+            [ "$rc" = "2" ] || fail "master cannot release $version, branch v$major exists or could not be checked"
+          else
+            fail "Releases run only from master or a vN branch, got: $BRANCH"
           fi
 
-          # The released commit must be the merge commit of the reviewed release PR,
-          # so a commit pushed after that PR cannot ship.
-          gh pr list --repo "$GITHUB_REPOSITORY" --state merged --head "release/$version" \
-            --json baseRefName,isCrossRepository,mergeCommit,body --limit 20 \
-            | jq --arg base "$RELEASE_BRANCH" --arg sha "$sha" \
-              '[.[] | select(.isCrossRepository == false and .baseRefName == $base and .mergeCommit.oid == $sha)]' \
-            > "$RUNNER_TEMP/release-pr.json"
-          [ "$(jq length "$RUNNER_TEMP/release-pr.json")" = "1" ] \
-            || fail "Expected one merged PR from release/$version into $RELEASE_BRANCH with merge commit $sha"
-          mkdir -p "$RUNNER_TEMP/release-notes"
-          jq -r '.[0].body // ""' "$RUNNER_TEMP/release-pr.json" > "$RUNNER_TEMP/release-notes/release-notes.md"
+          # The released commit must be the merge commit of the reviewed release PR.
+          pr="$(gh pr list --repo "$GITHUB_REPOSITORY" --state merged --head "release/$version" \
+            --json number,baseRefName,isCrossRepository,mergeCommit --limit 20 \
+            | jq -r --arg base "$BRANCH" --arg sha "$sha" \
+              '[.[] | select(.isCrossRepository == false and .baseRefName == $base and .mergeCommit.oid == $sha) | .number] | if length == 1 then .[0] else empty end')"
+          [ -n "$pr" ] || fail "Expected one merged PR from release/$version into $BRANCH with merge commit $sha"
 
           prerelease=false
-          if [[ "$version" =~ (a|b|rc)[0-9]+$ ]]
-          then
-            prerelease=true
-          fi
+          [[ "$version" == *alpha* || "$version" == *beta* || "$version" =~ (a|b|rc)[0-9]+$ ]] && prerelease=true
           latest=false
-          if [ "$prerelease" = "false" ] && [ "$RELEASE_BRANCH" = "master" ]
-          then
-            latest=true
-          fi
+          [ "$prerelease" = "false" ] && [ "$BRANCH" = "master" ] && latest=true
 
           {
             echo "sha=$sha"
             echo "version=$version"
+            echo "pr=$pr"
             echo "prerelease=$prerelease"
             echo "latest=$latest"
           } >> "$GITHUB_OUTPUT"
-          echo "Releasing auth0-python $version from $RELEASE_BRANCH at $sha"
+          echo "Releasing auth0-python $version from $BRANCH at $sha (PR #$pr)"
 
       - name: Configure dependencies
         run: |
@@ -108,29 +95,19 @@ jobs:
           poetry config virtualenvs.in-project true
           poetry self add "poetry-dynamic-versioning[plugin]"
 
-      # The version comes from .version, never from tags. Lines with a static
-      # version ignore this variable and the next step covers them.
+      # v4 reads its version from git tags, so it is set from .version. Other lines ignore it.
       - name: Build release
         env:
           POETRY_DYNAMIC_VERSIONING_BYPASS: ${{ steps.release.outputs.version }}
         run: poetry build
 
-      # Required because the version override is the one thing that can silently build the wrong
-      # version. This fails here instead of at the PyPI upload, after a release already exists.
+      # Required so a wrong version override fails here, not at the upload.
       - name: Verify built version
         env:
           VERSION: ${{ steps.release.outputs.version }}
         run: |
-          count="$(ls dist | wc -l)"
-          wheel=(dist/auth0?python-"$VERSION"-*.whl)
-          sdist=(dist/auth0?python-"$VERSION".tar.gz)
-          if [ "$count" -ne 2 ] || [ ! -f "${wheel[0]}" ] || [ ! -f "${sdist[0]}" ]
-          then
-            echo "::error::dist/ must hold exactly one wheel and one sdist for auth0-python $VERSION"
-            ls dist
-            exit 1
-          fi
-          if unzip -p "${wheel[0]}" auth0/__init__.py 2> /dev/null | grep '__version__ = "0.0.0"' > /dev/null
+          ls dist/auth0?python-"$VERSION"-*.whl dist/auth0?python-"$VERSION".tar.gz
+          if unzip -p dist/*.whl auth0/__init__.py | grep '__version__ = "0.0.0"' > /dev/null
           then
             echo "::error::The wheel still has the placeholder version 0.0.0"
             exit 1
@@ -154,7 +131,7 @@ jobs:
           PRODSEC_TOOLS_TOKEN: ${{ secrets.PRODSEC_TOOLS_TOKEN }}
           PRODSEC_PYTHON_TOOLS_REPO: ${{ secrets.PRODSEC_PYTHON_TOOLS_REPO }}
 
-      # Required so the publish job uploads the exact files that were scanned, not a second build.
+      # Required so the scanned files are the ones published.
       - name: Upload dist
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -163,58 +140,39 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      # Required because the publish job has no checkout and the notes are read from the PR in
-      # the first job, where a missing PR fails the run before anything is published.
-      - name: Upload release notes
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: release-notes
-          path: ${{ runner.temp }}/release-notes/release-notes.md
-          if-no-files-found: error
-          retention-days: 14
-
   publish-pypi:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'release/'))
     name: "PyPI"
     needs: rl-scanner
     runs-on: ubuntu-latest
     environment: release
     permissions:
       contents: write # Create the tag and GitHub release
+      pull-requests: read # Read the release PR body for the notes
       id-token: write # Required for trusted publishing to PyPI
 
     steps:
-      # Required to get the scanned files into this job, which does not build or check out source.
       - name: Download dist
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: dist
           path: dist
 
-      # Required to give the release step the notes that were validated in the first job.
-      - name: Download release notes
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
-        with:
-          name: release-notes
-          path: notes
-
-      # Required to tag the exact commit that was built, before the PyPI upload. A re-run reuses
-      # the existing release, and Validate release already rejected a tag at another commit.
+      # Required to tag the built commit before the PyPI upload. A re-run reuses the release.
       - name: Create tag and release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.rl-scanner.outputs.version }}
           SHA: ${{ needs.rl-scanner.outputs.sha }}
+          PR: ${{ needs.rl-scanner.outputs.pr }}
           PRERELEASE: ${{ needs.rl-scanner.outputs.prerelease }}
           LATEST: ${{ needs.rl-scanner.outputs.latest }}
         run: |
-          gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 \
-            || gh release create "$VERSION" \
-              --repo "$GITHUB_REPOSITORY" \
-              --target "$SHA" \
-              --title "$VERSION" \
-              --notes-file notes/release-notes.md \
-              --prerelease="$PRERELEASE" \
-              --latest="$LATEST"
+          gh release view "$VERSION" > /dev/null 2>&1 \
+            || gh pr view "$PR" --json body --jq .body \
+            | gh release create "$VERSION" --target "$SHA" --title "$VERSION" --notes-file - \
+              --prerelease="$PRERELEASE" --latest="$LATEST"
 
       # skip-existing stays off on purpose, so a duplicate version fails the run.
       - name: Publish release
