@@ -195,6 +195,8 @@ class TestJwksFetcher(unittest.TestCase):
         fetcher.get_key("test-key-1")
 
         headers = mock_get.call_args.kwargs["headers"]
+        # Nothing else, in particular no Authorization and no Content-Type
+        self.assertEqual(set(headers), {"User-Agent", "Auth0-Client"})
         auth0_client = json.loads(base64.b64decode(headers["Auth0-Client"]))
         self.assertEqual(auth0_client["name"], "auth0-python")
         self.assertEqual(headers["User-Agent"], f"Python/{platform.python_version()}")
