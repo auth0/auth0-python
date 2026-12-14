@@ -1,7 +1,9 @@
+import base64
 import json
+import platform
 import time
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import ANY, MagicMock, patch
 
 import jwt
 
@@ -13,6 +15,7 @@ from ...authentication.token_verifier import (
     TokenVerifier,
 )
 from ...exceptions import TokenValidationError
+from ...rest_async import AsyncRestClient
 
 RSA_PUB_KEY_1_PEM = b"""-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuGbXWiK3dQTyCbX5xdE4\nyCuYp0AF2d15Qq1JSXT/lx8CEcXb9RbDddl8jGDv+spi5qPa8qEHiK7FwV2KpRE9\n83wGPnYsAm9BxLFb4YrLYcDFOIGULuk2FtrPS512Qea1bXASuvYXEpQNpGbnTGVs\nWXI9C+yjHztqyL2h8P6mlThPY9E9ue2fCqdgixfTFIF9Dm4SLHbphUS2iw7w1JgT\n69s7of9+I9l5lsJ9cozf1rxrXX4V1u/SotUuNB3Fp8oB4C1fLBEhSlMcUJirz1E8\nAziMCxS+VrRPDM+zfvpIJg3JljAh3PJHDiLu902v9w+Iplu1WyoB2aPfitxEhRN0\nYwIDAQAB\n-----END PUBLIC KEY-----\n"""
 RSA_PUB_KEY_2_PEM = b"""-----BEGIN PUBLIC KEY-----\nMDowDQYJKoZIhvcNAQEBBQADKQAwJgIfAI7TBUCn8e1hj/fNpb5dqMf8Jj6Ja6qN\npqyeOGYEzAIDAQAB\n-----END PUBLIC KEY-----\n"""
@@ -167,7 +170,7 @@ class TestJwksFetcher(unittest.TestCase):
         expected_key_1_pem = self._get_pem_bytes(key_1)
         self.assertEqual(expected_key_1_pem, RSA_PUB_KEY_1_PEM)
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(mock_get.call_count, 1)
 
         time.sleep(2)
@@ -177,8 +180,30 @@ class TestJwksFetcher(unittest.TestCase):
         expected_key_1_pem = self._get_pem_bytes(key_1)
         self.assertEqual(expected_key_1_pem, RSA_PUB_KEY_1_PEM)
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(mock_get.call_count, 2)
+
+    @patch("requests.get")
+    def test_get_key_sends_the_auth0_client_header(self, mock_get):
+        JWKS_URL = "https://app.myhosting.com/.well-known/jwks.json"
+        fetcher = JwksFetcher(JWKS_URL)
+
+        mock_get.return_value.ok = True
+        mock_get.return_value.status_code = 200
+        mock_get.return_value.json.return_value = JWKS_RESPONSE_SINGLE_KEY
+
+        fetcher.get_key("test-key-1")
+
+        headers = mock_get.call_args.kwargs["headers"]
+        # Nothing else, in particular no Authorization and no Content-Type
+        self.assertEqual(set(headers), {"User-Agent", "Auth0-Client"})
+        auth0_client = json.loads(base64.b64decode(headers["Auth0-Client"]))
+        self.assertEqual(auth0_client["name"], "auth0-python")
+        self.assertEqual(headers["User-Agent"], f"Python/{platform.python_version()}")
+        # The same headers that the async fetcher sends
+        async_headers = AsyncRestClient(None).base_headers
+        self.assertEqual(headers["Auth0-Client"], async_headers["Auth0-Client"])
+        self.assertEqual(headers["User-Agent"], async_headers["User-Agent"])
 
     @patch("requests.get")
     def test_get_key_ignores_keys_that_are_not_rsa(self, mock_get):
@@ -247,7 +272,7 @@ class TestJwksFetcher(unittest.TestCase):
         self.assertEqual(expected_key_1_pem, RSA_PUB_KEY_1_PEM)
         self.assertEqual(expected_key_2_pem, RSA_PUB_KEY_2_PEM)
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(mock_get.call_count, 1)
 
     @patch("requests.get")
@@ -264,7 +289,7 @@ class TestJwksFetcher(unittest.TestCase):
         expected_key_1_pem = self._get_pem_bytes(key_1)
         self.assertEqual(expected_key_1_pem, RSA_PUB_KEY_1_PEM)
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(mock_get.call_count, 1)
 
         mock_get.return_value.json.return_value = JWKS_RESPONSE_MULTIPLE_KEYS
@@ -274,7 +299,7 @@ class TestJwksFetcher(unittest.TestCase):
         expected_key_2_pem = self._get_pem_bytes(key_2)
         self.assertEqual(expected_key_2_pem, RSA_PUB_KEY_2_PEM)
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(mock_get.call_count, 2)
 
     @patch("requests.get")
@@ -289,7 +314,7 @@ class TestJwksFetcher(unittest.TestCase):
         with self.assertRaises(Exception) as err:
             fetcher.get_key("missing-key")
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(
             str(err.exception), 'RSA Public Key with ID "missing-key" was not found.'
         )
@@ -307,7 +332,7 @@ class TestJwksFetcher(unittest.TestCase):
         with self.assertRaises(Exception) as err:
             fetcher.get_key("id1")
 
-        mock_get.assert_called_with(JWKS_URL)
+        mock_get.assert_called_with(JWKS_URL, headers=ANY)
         self.assertEqual(
             str(err.exception), 'RSA Public Key with ID "id1" was not found.'
         )
