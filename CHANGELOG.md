@@ -1,5 +1,11 @@
 # Change Log
 
+## [6.12.1](https://github.com/auth0/auth0-python/tree/6.12.1) (2026-12-17)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.12.0...6.12.1)
+
+**Fixed**
+- `JwksFetcher`, the sync fetcher behind `TokenVerifier` and `AsymmetricSignatureVerifier`, now sends the SDK `Auth0-Client` and `User-Agent` headers on the JWKS request, the same values `AsyncJwksFetcher` sends. Before, it fetched the key list with neither header. Caching, error handling, and the timeout are unchanged [\#932](https://github.com/auth0/auth0-python/pull/932) ([frederikprijck](https://github.com/frederikprijck))
+
 ## [6.12.0](https://github.com/auth0/auth0-python/tree/6.12.0) (2026-12-09)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/6.11.0...6.12.0)
 
