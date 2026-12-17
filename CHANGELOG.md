@@ -5,6 +5,10 @@
 
 **Fixed**
 - fix: ignore non-RSA keys when parsing the JWKS in the token verifier. `JwksFetcher` and `AsyncJwksFetcher` now skip keys whose `kty` is not `RSA` instead of failing the whole key set with `InvalidKeyError`. Requesting the key ID of a skipped key raises `TokenValidationError` [\#919](https://github.com/auth0/auth0-python/pull/919) ([frederikprijck](https://github.com/frederikprijck))
+- fix: send the `Auth0-Client` header on the JWKS request of the token verifier. `JwksFetcher` now sends the same `User-Agent` and `Auth0-Client` headers as `AsyncJwksFetcher` [\#933](https://github.com/auth0/auth0-python/pull/933) ([frederikprijck](https://github.com/frederikprijck))
+
+**Changed**
+- chore: update requests and urllib3 in the lockfile. Only the locked development and CI versions change, the declared dependency ranges are unchanged [\#936](https://github.com/auth0/auth0-python/pull/936) ([frederikprijck](https://github.com/frederikprijck))
 
 ## [5.8.0](https://github.com/auth0/auth0-python/tree/5.8.0) (2026-06-29)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/5.7.0...5.8.0)
