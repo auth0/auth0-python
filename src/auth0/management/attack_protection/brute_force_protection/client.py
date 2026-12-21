@@ -4,6 +4,7 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.brute_force_protection_form_submission_mode_enum import BruteForceProtectionFormSubmissionModeEnum
 from ...types.brute_force_protection_mode_enum import BruteForceProtectionModeEnum
 from ...types.brute_force_protection_shields_enum import BruteForceProtectionShieldsEnum
 from ...types.get_brute_force_settings_response_content import GetBruteForceSettingsResponseContent
@@ -62,6 +63,7 @@ class BruteForceProtectionClient:
         shields: typing.Optional[typing.Sequence[BruteForceProtectionShieldsEnum]] = OMIT,
         allowlist: typing.Optional[typing.Sequence[str]] = OMIT,
         mode: typing.Optional[BruteForceProtectionModeEnum] = OMIT,
+        form_submission_mode: typing.Optional[BruteForceProtectionFormSubmissionModeEnum] = OMIT,
         max_attempts: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateBruteForceSettingsResponseContent:
@@ -81,6 +83,8 @@ class BruteForceProtectionClient:
             List of trusted IP addresses that will not have attack protection enforced against them.
 
         mode : typing.Optional[BruteForceProtectionModeEnum]
+
+        form_submission_mode : typing.Optional[BruteForceProtectionFormSubmissionModeEnum]
 
         max_attempts : typing.Optional[int]
             Maximum number of unsuccessful attempts.
@@ -107,6 +111,7 @@ class BruteForceProtectionClient:
             shields=shields,
             allowlist=allowlist,
             mode=mode,
+            form_submission_mode=form_submission_mode,
             max_attempts=max_attempts,
             request_options=request_options,
         )
@@ -171,6 +176,7 @@ class AsyncBruteForceProtectionClient:
         shields: typing.Optional[typing.Sequence[BruteForceProtectionShieldsEnum]] = OMIT,
         allowlist: typing.Optional[typing.Sequence[str]] = OMIT,
         mode: typing.Optional[BruteForceProtectionModeEnum] = OMIT,
+        form_submission_mode: typing.Optional[BruteForceProtectionFormSubmissionModeEnum] = OMIT,
         max_attempts: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateBruteForceSettingsResponseContent:
@@ -190,6 +196,8 @@ class AsyncBruteForceProtectionClient:
             List of trusted IP addresses that will not have attack protection enforced against them.
 
         mode : typing.Optional[BruteForceProtectionModeEnum]
+
+        form_submission_mode : typing.Optional[BruteForceProtectionFormSubmissionModeEnum]
 
         max_attempts : typing.Optional[int]
             Maximum number of unsuccessful attempts.
@@ -224,6 +232,7 @@ class AsyncBruteForceProtectionClient:
             shields=shields,
             allowlist=allowlist,
             mode=mode,
+            form_submission_mode=form_submission_mode,
             max_attempts=max_attempts,
             request_options=request_options,
         )

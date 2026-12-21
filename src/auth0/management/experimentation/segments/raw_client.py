@@ -24,6 +24,7 @@ from ...types.get_segment_response_content import GetSegmentResponseContent
 from ...types.list_segments_response_content import ListSegmentsResponseContent
 from ...types.segment import Segment
 from ...types.segment_rule import SegmentRule
+from ...types.segment_status_enum import SegmentStatusEnum
 from ...types.segment_type_filter_enum import SegmentTypeFilterEnum
 from ...types.update_segment_response_content import UpdateSegmentResponseContent
 from pydantic import ValidationError
@@ -42,6 +43,7 @@ class RawSegmentsClient:
         from_: typing.Optional[str] = None,
         take: typing.Optional[int] = 50,
         type: typing.Optional[SegmentTypeFilterEnum] = None,
+        status: typing.Optional[SegmentStatusEnum] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[Segment, ListSegmentsResponseContent]:
         """
@@ -58,6 +60,9 @@ class RawSegmentsClient:
         type : typing.Optional[SegmentTypeFilterEnum]
             Filter by type. Exact match.
 
+        status : typing.Optional[SegmentStatusEnum]
+            Filter by status. Exact match.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -73,6 +78,7 @@ class RawSegmentsClient:
                 "from": from_,
                 "take": take,
                 "type": type,
+                "status": status,
             },
             request_options=request_options,
         )
@@ -92,6 +98,7 @@ class RawSegmentsClient:
                     from_=_parsed_next,
                     take=take,
                     type=type,
+                    status=status,
                     request_options=request_options,
                 )
                 return SyncPager(has_next=_has_next, items=_items, get_next=_get_next, response=_parsed_response)
@@ -439,6 +446,7 @@ class RawSegmentsClient:
         name: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         rules: typing.Optional[typing.Sequence[SegmentRule]] = OMIT,
+        status: typing.Optional[SegmentStatusEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateSegmentResponseContent]:
         """
@@ -458,6 +466,9 @@ class RawSegmentsClient:
         rules : typing.Optional[typing.Sequence[SegmentRule]]
             Replaces the entire rules array. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
 
+        status : typing.Optional[SegmentStatusEnum]
+            Target lifecycle status. Archiving removes the segment from the active pool and is terminal (an archived segment cannot return to active). When combined with field edits, the edits apply first and the transition follows.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -475,6 +486,7 @@ class RawSegmentsClient:
                 "rules": convert_and_respect_annotation_metadata(
                     object_=rules, annotation=typing.Sequence[SegmentRule], direction="write"
                 ),
+                "status": status,
             },
             headers={
                 "content-type": "application/json",
@@ -589,6 +601,7 @@ class AsyncRawSegmentsClient:
         from_: typing.Optional[str] = None,
         take: typing.Optional[int] = 50,
         type: typing.Optional[SegmentTypeFilterEnum] = None,
+        status: typing.Optional[SegmentStatusEnum] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[Segment, ListSegmentsResponseContent]:
         """
@@ -605,6 +618,9 @@ class AsyncRawSegmentsClient:
         type : typing.Optional[SegmentTypeFilterEnum]
             Filter by type. Exact match.
 
+        status : typing.Optional[SegmentStatusEnum]
+            Filter by status. Exact match.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -620,6 +636,7 @@ class AsyncRawSegmentsClient:
                 "from": from_,
                 "take": take,
                 "type": type,
+                "status": status,
             },
             request_options=request_options,
         )
@@ -641,6 +658,7 @@ class AsyncRawSegmentsClient:
                         from_=_parsed_next,
                         take=take,
                         type=type,
+                        status=status,
                         request_options=request_options,
                     )
 
@@ -991,6 +1009,7 @@ class AsyncRawSegmentsClient:
         name: typing.Optional[str] = OMIT,
         description: typing.Optional[str] = OMIT,
         rules: typing.Optional[typing.Sequence[SegmentRule]] = OMIT,
+        status: typing.Optional[SegmentStatusEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateSegmentResponseContent]:
         """
@@ -1010,6 +1029,9 @@ class AsyncRawSegmentsClient:
         rules : typing.Optional[typing.Sequence[SegmentRule]]
             Replaces the entire rules array. Each rule is limited to 4KB and the whole segment to 10KB (serialized).
 
+        status : typing.Optional[SegmentStatusEnum]
+            Target lifecycle status. Archiving removes the segment from the active pool and is terminal (an archived segment cannot return to active). When combined with field edits, the edits apply first and the transition follows.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1027,6 +1049,7 @@ class AsyncRawSegmentsClient:
                 "rules": convert_and_respect_annotation_metadata(
                     object_=rules, annotation=typing.Sequence[SegmentRule], direction="write"
                 ),
+                "status": status,
             },
             headers={
                 "content-type": "application/json",

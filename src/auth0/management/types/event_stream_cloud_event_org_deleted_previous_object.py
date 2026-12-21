@@ -30,6 +30,10 @@ class EventStreamCloudEventOrgDeletedPreviousObject(UniversalBaseModel):
     """
 
     metadata: typing.Optional[EventStreamCloudEventOrgDeletedPreviousObjectMetadata] = None
+    is_app_entitlement_active: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether app entitlement is active for this organization.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

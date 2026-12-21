@@ -18,8 +18,10 @@ class CreateBrandingThemeResponseContent(UniversalBaseModel):
     borders: BrandingThemeBorders
     colors: BrandingThemeColors
     display_name: typing_extensions.Annotated[
-        str, FieldMetadata(alias="displayName"), pydantic.Field(alias="displayName", description="Display Name")
-    ]
+        typing.Optional[str],
+        FieldMetadata(alias="displayName"),
+        pydantic.Field(alias="displayName", description="Display Name"),
+    ] = None
     """
     Display Name
     """

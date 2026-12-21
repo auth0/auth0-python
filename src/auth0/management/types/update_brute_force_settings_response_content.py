@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .brute_force_protection_form_submission_mode_enum import BruteForceProtectionFormSubmissionModeEnum
 from .brute_force_protection_mode_enum import BruteForceProtectionModeEnum
 from .brute_force_protection_shields_enum import BruteForceProtectionShieldsEnum
 
@@ -26,6 +27,7 @@ class UpdateBruteForceSettingsResponseContent(UniversalBaseModel):
     """
 
     mode: typing.Optional[BruteForceProtectionModeEnum] = None
+    form_submission_mode: typing.Optional[BruteForceProtectionFormSubmissionModeEnum] = None
     max_attempts: typing.Optional[int] = pydantic.Field(default=None)
     """
     Maximum number of unsuccessful attempts.

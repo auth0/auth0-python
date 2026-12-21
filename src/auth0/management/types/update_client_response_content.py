@@ -10,6 +10,7 @@ from ..core.serialization import FieldMetadata
 from .anonymous_sessions import AnonymousSessions
 from .b_2_b_integration_configuration import B2BIntegrationConfiguration
 from .client_addons import ClientAddons
+from .client_anonymous_session_transfer_network_binding_enum import ClientAnonymousSessionTransferNetworkBindingEnum
 from .client_app_type_enum import ClientAppTypeEnum
 from .client_async_approval_notifications_channels_api_post_configuration import (
     ClientAsyncApprovalNotificationsChannelsApiPostConfiguration,
@@ -19,12 +20,14 @@ from .client_compliance_level_enum import ClientComplianceLevelEnum
 from .client_default_organization import ClientDefaultOrganization
 from .client_encryption_key import ClientEncryptionKey
 from .client_external_metadata_created_by_enum import ClientExternalMetadataCreatedByEnum
+from .client_external_metadata_status_enum import ClientExternalMetadataStatusEnum
 from .client_external_metadata_type_enum import ClientExternalMetadataTypeEnum
 from .client_jwt_configuration import ClientJwtConfiguration
 from .client_metadata import ClientMetadata
 from .client_mobile import ClientMobile
 from .client_my_organization_response_configuration import ClientMyOrganizationResponseConfiguration
 from .client_oidc_backchannel_logout_settings import ClientOidcBackchannelLogoutSettings
+from .client_oidc_support import ClientOidcSupport
 from .client_organization_discovery_enum import ClientOrganizationDiscoveryEnum
 from .client_organization_require_behavior_enum import ClientOrganizationRequireBehaviorEnum
 from .client_organization_usage_enum import ClientOrganizationUsageEnum
@@ -39,6 +42,7 @@ from .client_token_exchange_configuration import ClientTokenExchangeConfiguratio
 from .client_token_vault_privileged_access_with_credential_id import ClientTokenVaultPrivilegedAccessWithCredentialId
 from .express_configuration import ExpressConfiguration
 from .fed_cm_login import FedCmLogin
+from .google_account_linking_configuration import GoogleAccountLinkingConfiguration
 from .identity_assertion_authorization_grant import IdentityAssertionAuthorizationGrant
 from .native_social_login import NativeSocialLogin
 from .token_quota import TokenQuota
@@ -250,9 +254,14 @@ class UpdateClientResponseContent(UniversalBaseModel):
         pydantic.Field(alias="b2b_integration_configuration"),
     ] = None
     my_organization_configuration: typing.Optional[ClientMyOrganizationResponseConfiguration] = None
+    google_account_linking: typing.Optional[GoogleAccountLinkingConfiguration] = None
     identity_assertion_authorization_grant: typing.Optional[IdentityAssertionAuthorizationGrant] = None
     anonymous_sessions: typing.Optional[AnonymousSessions] = None
+    enforce_anon_session_transfer_network_binding: typing.Optional[ClientAnonymousSessionTransferNetworkBindingEnum] = (
+        None
+    )
     third_party_security_mode: typing.Optional[ClientThirdPartySecurityModeEnum] = None
+    oidc_support: typing.Optional[ClientOidcSupport] = None
     redirection_policy: typing.Optional[ClientRedirectionPolicyEnum] = None
     resource_server_identifier: typing.Optional[str] = pydantic.Field(default=None)
     """
@@ -264,6 +273,12 @@ class UpdateClientResponseContent(UniversalBaseModel):
     ] = None
     external_metadata_type: typing.Optional[ClientExternalMetadataTypeEnum] = None
     external_metadata_created_by: typing.Optional[ClientExternalMetadataCreatedByEnum] = None
+    external_metadata_status: typing.Optional[ClientExternalMetadataStatusEnum] = None
+    agent_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the agent associated with this client.
+    """
+
     external_client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     An alternate client identifier to be used during authorization flows. Only supports CIMD-based client identifiers.

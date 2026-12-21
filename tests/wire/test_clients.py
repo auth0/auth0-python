@@ -15,6 +15,8 @@ def test_clients_list_() -> None:
         is_first_party=True,
         app_type="app_type",
         external_client_id="external_client_id",
+        agent_id="agent_id",
+        workload_identity_issuer_id="workload_identity_issuer_id",
         q="q",
     )
     verify_request_count(
@@ -31,6 +33,8 @@ def test_clients_list_() -> None:
             "is_first_party": "true",
             "app_type": "app_type",
             "external_client_id": "external_client_id",
+            "agent_id": "agent_id",
+            "workload_identity_issuer_id": "workload_identity_issuer_id",
             "q": "q",
         },
         1,
@@ -65,6 +69,36 @@ def test_clients_register_cimd_client() -> None:
         external_client_id="external_client_id",
     )
     verify_request_count(test_id, "POST", "/clients/cimd/register", None, 1)
+
+
+def test_clients_search() -> None:
+    """Test search endpoint with WireMock"""
+    test_id = "clients.search.0"
+    client = get_client(test_id)
+    client.clients.search(
+        q="q",
+        parser="scim",
+        fields="fields",
+        include_fields=True,
+        take=1,
+        from_="from",
+        sort="name",
+    )
+    verify_request_count(
+        test_id,
+        "GET",
+        "/clients/search",
+        {
+            "q": "q",
+            "parser": "scim",
+            "fields": "fields",
+            "include_fields": "true",
+            "take": "1",
+            "from": "from",
+            "sort": "name",
+        },
+        1,
+    )
 
 
 def test_clients_get() -> None:

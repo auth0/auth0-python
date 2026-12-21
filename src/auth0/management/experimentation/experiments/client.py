@@ -17,7 +17,6 @@ from ...types.experiment_transition_status_enum import ExperimentTransitionStatu
 from ...types.get_experiment_response_content import GetExperimentResponseContent
 from ...types.list_experiments_response_content import ListExperimentsResponseContent
 from ...types.update_experiment_response_content import UpdateExperimentResponseContent
-from ...types.update_experiment_status_response_content import UpdateExperimentStatusResponseContent
 from ...types.validate_experiment_response_content import ValidateExperimentResponseContent
 from .raw_client import AsyncRawExperimentsClient, RawExperimentsClient
 
@@ -113,9 +112,9 @@ class ExperimentsClient:
         name: str,
         feature_flag_id: str,
         authentication_flow: AuthenticationFlowEnum,
+        allocation_strategy: AllocationStrategyEnum,
         description: typing.Optional[str] = OMIT,
         default_config: typing.Optional[DefaultConfigEnum] = OMIT,
-        allocation_strategy: typing.Optional[AllocationStrategyEnum] = OMIT,
         allocations: typing.Optional[typing.Sequence[AllocationRequestItem]] = OMIT,
         levels: typing.Optional[typing.Sequence[int]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -133,14 +132,14 @@ class ExperimentsClient:
 
         authentication_flow : AuthenticationFlowEnum
 
+        allocation_strategy : AllocationStrategyEnum
+            The traffic allocation strategy for this experiment
+
         description : typing.Optional[str]
             A description of the experiment
 
         default_config : typing.Optional[DefaultConfigEnum]
             Applies only to Auth0-managed flags. Controls where non-overridden config keys resolve from: 'tenant' inherits the tenant's live config so the experiment overlays only its changes, 'flag' uses the flag's frozen defaults for a complete config. Optional; defaults to 'tenant' when omitted. Rejected for customer-defined flags.
-
-        allocation_strategy : typing.Optional[AllocationStrategyEnum]
-            The traffic allocation strategy for this experiment
 
         allocations : typing.Optional[typing.Sequence[AllocationRequestItem]]
             Traffic allocations mapping variations to weights or segments
@@ -167,15 +166,16 @@ class ExperimentsClient:
             name="name",
             feature_flag_id="feature_flag_id",
             authentication_flow="authentication",
+            allocation_strategy="percentage",
         )
         """
         _response = self._raw_client.create(
             name=name,
             feature_flag_id=feature_flag_id,
             authentication_flow=authentication_flow,
+            allocation_strategy=allocation_strategy,
             description=description,
             default_config=default_config,
-            allocation_strategy=allocation_strategy,
             allocations=allocations,
             levels=levels,
             request_options=request_options,
@@ -253,6 +253,7 @@ class ExperimentsClient:
         allocations: typing.Optional[typing.Sequence[AllocationRequestItem]] = OMIT,
         default_config: typing.Optional[DefaultConfigEnum] = OMIT,
         levels: typing.Optional[typing.Sequence[int]] = OMIT,
+        status: typing.Optional[ExperimentTransitionStatusEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateExperimentResponseContent:
         """
@@ -281,6 +282,8 @@ class ExperimentsClient:
         levels : typing.Optional[typing.Sequence[int]]
             Ramp experiment levels configuration. A strictly-increasing sequence of exposure percentages, each an integer in [0, 100]. Can only be modified on draft experiments.
 
+        status : typing.Optional[ExperimentTransitionStatusEnum]
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -308,6 +311,7 @@ class ExperimentsClient:
             allocations=allocations,
             default_config=default_config,
             levels=levels,
+            status=status,
             request_options=request_options,
         )
         return _response.data
@@ -347,46 +351,6 @@ class ExperimentsClient:
         )
         """
         _response = self._raw_client.advance_ramp(id, target_level=target_level, request_options=request_options)
-        return _response.data
-
-    def update_status(
-        self,
-        id: str,
-        *,
-        status: ExperimentTransitionStatusEnum,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> UpdateExperimentStatusResponseContent:
-        """
-        Transitions an experiment through its lifecycle: draft → active, active → paused, paused → active, active/paused → completed. Activation runs full readiness validation.
-
-        Parameters
-        ----------
-        id : str
-            The ID of the experiment to transition.
-
-        status : ExperimentTransitionStatusEnum
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        UpdateExperimentStatusResponseContent
-            Experiment status successfully updated.
-
-        Examples
-        --------
-        from auth0 import Auth0
-
-        client = Auth0(
-            token="YOUR_TOKEN",
-        )
-        client.experimentation.experiments.update_status(
-            id="id",
-            status="active",
-        )
-        """
-        _response = self._raw_client.update_status(id, status=status, request_options=request_options)
         return _response.data
 
     def validate(
@@ -520,9 +484,9 @@ class AsyncExperimentsClient:
         name: str,
         feature_flag_id: str,
         authentication_flow: AuthenticationFlowEnum,
+        allocation_strategy: AllocationStrategyEnum,
         description: typing.Optional[str] = OMIT,
         default_config: typing.Optional[DefaultConfigEnum] = OMIT,
-        allocation_strategy: typing.Optional[AllocationStrategyEnum] = OMIT,
         allocations: typing.Optional[typing.Sequence[AllocationRequestItem]] = OMIT,
         levels: typing.Optional[typing.Sequence[int]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -540,14 +504,14 @@ class AsyncExperimentsClient:
 
         authentication_flow : AuthenticationFlowEnum
 
+        allocation_strategy : AllocationStrategyEnum
+            The traffic allocation strategy for this experiment
+
         description : typing.Optional[str]
             A description of the experiment
 
         default_config : typing.Optional[DefaultConfigEnum]
             Applies only to Auth0-managed flags. Controls where non-overridden config keys resolve from: 'tenant' inherits the tenant's live config so the experiment overlays only its changes, 'flag' uses the flag's frozen defaults for a complete config. Optional; defaults to 'tenant' when omitted. Rejected for customer-defined flags.
-
-        allocation_strategy : typing.Optional[AllocationStrategyEnum]
-            The traffic allocation strategy for this experiment
 
         allocations : typing.Optional[typing.Sequence[AllocationRequestItem]]
             Traffic allocations mapping variations to weights or segments
@@ -579,6 +543,7 @@ class AsyncExperimentsClient:
                 name="name",
                 feature_flag_id="feature_flag_id",
                 authentication_flow="authentication",
+                allocation_strategy="percentage",
             )
 
 
@@ -588,9 +553,9 @@ class AsyncExperimentsClient:
             name=name,
             feature_flag_id=feature_flag_id,
             authentication_flow=authentication_flow,
+            allocation_strategy=allocation_strategy,
             description=description,
             default_config=default_config,
-            allocation_strategy=allocation_strategy,
             allocations=allocations,
             levels=levels,
             request_options=request_options,
@@ -686,6 +651,7 @@ class AsyncExperimentsClient:
         allocations: typing.Optional[typing.Sequence[AllocationRequestItem]] = OMIT,
         default_config: typing.Optional[DefaultConfigEnum] = OMIT,
         levels: typing.Optional[typing.Sequence[int]] = OMIT,
+        status: typing.Optional[ExperimentTransitionStatusEnum] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateExperimentResponseContent:
         """
@@ -713,6 +679,8 @@ class AsyncExperimentsClient:
 
         levels : typing.Optional[typing.Sequence[int]]
             Ramp experiment levels configuration. A strictly-increasing sequence of exposure percentages, each an integer in [0, 100]. Can only be modified on draft experiments.
+
+        status : typing.Optional[ExperimentTransitionStatusEnum]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -749,6 +717,7 @@ class AsyncExperimentsClient:
             allocations=allocations,
             default_config=default_config,
             levels=levels,
+            status=status,
             request_options=request_options,
         )
         return _response.data
@@ -796,54 +765,6 @@ class AsyncExperimentsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.advance_ramp(id, target_level=target_level, request_options=request_options)
-        return _response.data
-
-    async def update_status(
-        self,
-        id: str,
-        *,
-        status: ExperimentTransitionStatusEnum,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> UpdateExperimentStatusResponseContent:
-        """
-        Transitions an experiment through its lifecycle: draft → active, active → paused, paused → active, active/paused → completed. Activation runs full readiness validation.
-
-        Parameters
-        ----------
-        id : str
-            The ID of the experiment to transition.
-
-        status : ExperimentTransitionStatusEnum
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        UpdateExperimentStatusResponseContent
-            Experiment status successfully updated.
-
-        Examples
-        --------
-        import asyncio
-
-        from auth0 import AsyncAuth0
-
-        client = AsyncAuth0(
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.experimentation.experiments.update_status(
-                id="id",
-                status="active",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.update_status(id, status=status, request_options=request_options)
         return _response.data
 
     async def validate(

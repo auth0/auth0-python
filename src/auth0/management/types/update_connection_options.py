@@ -16,6 +16,7 @@ from .connection_gateway_authentication import ConnectionGatewayAuthentication
 from .connection_id_token_session_expiry_supported import ConnectionIdTokenSessionExpirySupported
 from .connection_id_token_signed_response_algs import ConnectionIdTokenSignedResponseAlgs
 from .connection_identifier_precedence_enum import ConnectionIdentifierPrecedenceEnum
+from .connection_otp_settings import ConnectionOtpSettings
 from .connection_passkey_options import ConnectionPasskeyOptions
 from .connection_password_complexity_options import ConnectionPasswordComplexityOptions
 from .connection_password_dictionary_options import ConnectionPasswordDictionaryOptions
@@ -83,6 +84,7 @@ class UpdateConnectionOptions(UniversalBaseModel):
         FieldMetadata(alias="customScripts"),
         pydantic.Field(alias="customScripts"),
     ] = None
+    otp_settings: typing.Optional[ConnectionOtpSettings] = None
     authentication_methods: typing.Optional[ConnectionAuthenticationMethods] = None
     passkey_options: typing.Optional[ConnectionPasskeyOptions] = None
     password_policy: typing_extensions.Annotated[
@@ -122,6 +124,16 @@ class UpdateConnectionOptions(UniversalBaseModel):
         FieldMetadata(alias="useOauthSpecScope"),
         pydantic.Field(alias="useOauthSpecScope"),
     ] = None
+    client_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The client ID registered with the identity provider
+    """
+
+    allowed_audiences: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Additional Google client IDs accepted as the `aud` (audience) of Google ID tokens, used by Google native login and Google Streamlined Linking.
+    """
+
     discovery_url: typing.Optional[ConnectionsDiscoveryUrl] = None
     oidc_metadata: typing.Optional[ConnectionsOidcMetadata] = None
     thumbprints: typing.Optional[ConnectionThumbprints] = None

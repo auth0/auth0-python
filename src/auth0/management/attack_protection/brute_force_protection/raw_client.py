@@ -13,6 +13,7 @@ from ...errors.bad_request_error import BadRequestError
 from ...errors.forbidden_error import ForbiddenError
 from ...errors.too_many_requests_error import TooManyRequestsError
 from ...errors.unauthorized_error import UnauthorizedError
+from ...types.brute_force_protection_form_submission_mode_enum import BruteForceProtectionFormSubmissionModeEnum
 from ...types.brute_force_protection_mode_enum import BruteForceProtectionModeEnum
 from ...types.brute_force_protection_shields_enum import BruteForceProtectionShieldsEnum
 from ...types.get_brute_force_settings_response_content import GetBruteForceSettingsResponseContent
@@ -107,6 +108,7 @@ class RawBruteForceProtectionClient:
         shields: typing.Optional[typing.Sequence[BruteForceProtectionShieldsEnum]] = OMIT,
         allowlist: typing.Optional[typing.Sequence[str]] = OMIT,
         mode: typing.Optional[BruteForceProtectionModeEnum] = OMIT,
+        form_submission_mode: typing.Optional[BruteForceProtectionFormSubmissionModeEnum] = OMIT,
         max_attempts: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateBruteForceSettingsResponseContent]:
@@ -127,6 +129,8 @@ class RawBruteForceProtectionClient:
 
         mode : typing.Optional[BruteForceProtectionModeEnum]
 
+        form_submission_mode : typing.Optional[BruteForceProtectionFormSubmissionModeEnum]
+
         max_attempts : typing.Optional[int]
             Maximum number of unsuccessful attempts.
 
@@ -146,6 +150,7 @@ class RawBruteForceProtectionClient:
                 "shields": shields,
                 "allowlist": allowlist,
                 "mode": mode,
+                "form_submission_mode": form_submission_mode,
                 "max_attempts": max_attempts,
             },
             headers={
@@ -302,6 +307,7 @@ class AsyncRawBruteForceProtectionClient:
         shields: typing.Optional[typing.Sequence[BruteForceProtectionShieldsEnum]] = OMIT,
         allowlist: typing.Optional[typing.Sequence[str]] = OMIT,
         mode: typing.Optional[BruteForceProtectionModeEnum] = OMIT,
+        form_submission_mode: typing.Optional[BruteForceProtectionFormSubmissionModeEnum] = OMIT,
         max_attempts: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateBruteForceSettingsResponseContent]:
@@ -322,6 +328,8 @@ class AsyncRawBruteForceProtectionClient:
 
         mode : typing.Optional[BruteForceProtectionModeEnum]
 
+        form_submission_mode : typing.Optional[BruteForceProtectionFormSubmissionModeEnum]
+
         max_attempts : typing.Optional[int]
             Maximum number of unsuccessful attempts.
 
@@ -341,6 +349,7 @@ class AsyncRawBruteForceProtectionClient:
                 "shields": shields,
                 "allowlist": allowlist,
                 "mode": mode,
+                "form_submission_mode": form_submission_mode,
                 "max_attempts": max_attempts,
             },
             headers={
