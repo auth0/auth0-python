@@ -23,7 +23,7 @@ class SelfServiceProfileSsoTicketProvisioningConfig(UniversalBaseModel):
     google_workspace: typing.Optional[SelfServiceProfileSsoTicketGoogleWorkspaceConfig] = None
     token_lifetime: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Lifetime of the tokens in seconds. Must be greater than 900. If not provided, the tokens don't expire.
+    Lifetime of the tokens in seconds. Must be greater than or equal to 900. If not provided, the tokens don't expire.
     """
 
     if IS_PYDANTIC_V2:

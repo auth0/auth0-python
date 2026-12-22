@@ -6,6 +6,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .event_stream_cloud_event_context_client import EventStreamCloudEventContextClient
 from .event_stream_cloud_event_context_connection import EventStreamCloudEventContextConnection
+from .event_stream_cloud_event_context_origin import EventStreamCloudEventContextOrigin
 from .event_stream_cloud_event_context_request import EventStreamCloudEventContextRequest
 from .event_stream_cloud_event_context_tenant import EventStreamCloudEventContextTenant
 from .event_stream_cloud_event_context_transaction import EventStreamCloudEventContextTransaction
@@ -25,6 +26,7 @@ class EventStreamCloudEventContext(UniversalBaseModel):
     request: typing.Optional[EventStreamCloudEventContextRequest] = None
     tenant: EventStreamCloudEventContextTenant
     transaction: typing.Optional[EventStreamCloudEventContextTransaction] = None
+    origin: typing.Optional[EventStreamCloudEventContextOrigin] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

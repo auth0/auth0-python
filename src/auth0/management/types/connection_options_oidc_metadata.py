@@ -19,9 +19,11 @@ from .connection_id_token_encryption_enc_values_supported import ConnectionIdTok
 from .connection_id_token_signing_alg_values_supported import ConnectionIdTokenSigningAlgValuesSupported
 from .connection_issuer import ConnectionIssuer
 from .connection_jwks_uri import ConnectionJwksUri
+from .connection_oidc_metadata_pushed_authorization_request_endpoint import (
+    ConnectionOidcMetadataPushedAuthorizationRequestEndpoint,
+)
 from .connection_op_policy_uri import ConnectionOpPolicyUri
 from .connection_op_tos_uri import ConnectionOpTosUri
-from .connection_pushed_authorization_request_endpoint import ConnectionPushedAuthorizationRequestEndpoint
 from .connection_registration_endpoint import ConnectionRegistrationEndpoint
 from .connection_request_object_encryption_alg_values_supported import (
     ConnectionRequestObjectEncryptionAlgValuesSupported,
@@ -73,7 +75,9 @@ class ConnectionOptionsOidcMetadata(UniversalBaseModel):
     jwks_uri: ConnectionJwksUri
     op_policy_uri: typing.Optional[ConnectionOpPolicyUri] = None
     op_tos_uri: typing.Optional[ConnectionOpTosUri] = None
-    pushed_authorization_request_endpoint: typing.Optional[ConnectionPushedAuthorizationRequestEndpoint] = None
+    pushed_authorization_request_endpoint: typing.Optional[ConnectionOidcMetadataPushedAuthorizationRequestEndpoint] = (
+        None
+    )
     registration_endpoint: typing.Optional[ConnectionRegistrationEndpoint] = None
     request_object_encryption_alg_values_supported: typing.Optional[
         ConnectionRequestObjectEncryptionAlgValuesSupported

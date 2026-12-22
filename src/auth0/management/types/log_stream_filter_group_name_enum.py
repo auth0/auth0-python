@@ -26,6 +26,7 @@ LogStreamFilterGroupNameEnum = typing.Union[
         "agent_gateway.authentication.fail",
         "agent_gateway.operation.fail",
         "agent_gateway.operation.success",
+        "experiment.notification",
         "other",
     ],
     typing.Any,

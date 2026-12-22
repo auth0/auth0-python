@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventStreamCloudEventOrgConnectionUpdatedPreviousObjectConnection(UniversalBaseModel):
+    """
+    A reference to a connection containing only the connection ID.
+    """
+
     id: str = pydantic.Field()
     """
     The ID of the connection.
