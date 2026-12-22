@@ -4364,6 +4364,42 @@
       }
     },
     {
+      "id": "2d5fbfd6-5089-43c8-a828-211297853de3",
+      "name": "Delete an organization template - default",
+      "request": {
+        "urlPathTemplate": "/organization-templates/{id}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2d5fbfd6-5089-43c8-a828-211297853de3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ef471896-6d56-4f21-99e3-8d4dcb359dde",
       "name": "Modify an organization template - default",
       "request": {
@@ -18831,188 +18867,9 @@
           }
         }
       }
-    },
-    {
-      "id": "e370a2a2-5b39-4ba1-ac2b-4b5be9ef38f2",
-      "name": "List verifiable credential templates for a tenant. - default",
-      "request": {
-        "urlPathTemplate": "/verifiable-credentials/verification/templates",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "queryParameters": {
-          "from": {
-            "equalTo": "from"
-          },
-          "take": {
-            "equalTo": "1"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"next\": \"next\",\n  \"templates\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"type\": \"type\",\n      \"dialect\": \"dialect\",\n      \"presentation\": {\n        \"org.iso.18013.5.1.mDL\": {\n          \"org.iso.18013.5.1\": {}\n        }\n      },\n      \"custom_certificate_authority\": \"custom_certificate_authority\",\n      \"well_known_trusted_issuers\": \"well_known_trusted_issuers\",\n      \"created_at\": \"2024-01-15T09:30:00Z\",\n      \"updated_at\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "e370a2a2-5b39-4ba1-ac2b-4b5be9ef38f2",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      },
-      "postServeActions": []
-    },
-    {
-      "id": "65b53386-72a6-4ac3-afba-c41377b10e93",
-      "name": "Create a verifiable credential template. - default",
-      "request": {
-        "urlPathTemplate": "/verifiable-credentials/verification/templates",
-        "method": "POST",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        }
-      },
-      "response": {
-        "status": 201,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"type\": \"type\",\n  \"dialect\": \"dialect\",\n  \"presentation\": {\n    \"org.iso.18013.5.1.mDL\": {\n      \"org.iso.18013.5.1\": {}\n    }\n  },\n  \"custom_certificate_authority\": \"custom_certificate_authority\",\n  \"well_known_trusted_issuers\": \"well_known_trusted_issuers\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "65b53386-72a6-4ac3-afba-c41377b10e93",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "bac80375-0249-4659-a3d4-3cad535b4a20",
-      "name": "Get a verifiable credential template by ID. - default",
-      "request": {
-        "urlPathTemplate": "/verifiable-credentials/verification/templates/{id}",
-        "method": "GET",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "id"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"type\": \"type\",\n  \"dialect\": \"dialect\",\n  \"presentation\": {\n    \"org.iso.18013.5.1.mDL\": {\n      \"org.iso.18013.5.1\": {}\n    }\n  },\n  \"custom_certificate_authority\": \"custom_certificate_authority\",\n  \"well_known_trusted_issuers\": \"well_known_trusted_issuers\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "bac80375-0249-4659-a3d4-3cad535b4a20",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "ca7ff9f3-642c-4fae-92b4-0e4e95f34d4c",
-      "name": "Delete a verifiable credential template by ID. - default",
-      "request": {
-        "urlPathTemplate": "/verifiable-credentials/verification/templates/{id}",
-        "method": "DELETE",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "id"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "\"\"",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "ca7ff9f3-642c-4fae-92b4-0e4e95f34d4c",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
-    },
-    {
-      "id": "9934fba5-6f64-4698-89dd-6123d0878561",
-      "name": "Update a verifiable credential template by ID. - default",
-      "request": {
-        "urlPathTemplate": "/verifiable-credentials/verification/templates/{id}",
-        "method": "PATCH",
-        "headers": {
-          "Authorization": {
-            "matches": "Bearer .+"
-          }
-        },
-        "pathParameters": {
-          "id": {
-            "equalTo": "id"
-          }
-        }
-      },
-      "response": {
-        "status": 200,
-        "body": "{\n  \"id\": \"id\",\n  \"name\": \"name\",\n  \"type\": \"type\",\n  \"dialect\": \"dialect\",\n  \"presentation\": {\n    \"org.iso.18013.5.1.mDL\": {\n      \"org.iso.18013.5.1\": {}\n    }\n  },\n  \"custom_certificate_authority\": \"custom_certificate_authority\",\n  \"well_known_trusted_issuers\": \"well_known_trusted_issuers\",\n  \"created_at\": \"2024-01-15T09:30:00Z\",\n  \"updated_at\": \"2024-01-15T09:30:00Z\"\n}",
-        "headers": {
-          "Content-Type": "application/json"
-        }
-      },
-      "uuid": "9934fba5-6f64-4698-89dd-6123d0878561",
-      "persistent": true,
-      "priority": 3,
-      "metadata": {
-        "mocklab": {
-          "created": {
-            "at": "2020-01-01T00:00:00.000Z",
-            "via": "SYSTEM"
-          }
-        }
-      }
     }
   ],
   "meta": {
-    "total": 508
+    "total": 504
   }
 }

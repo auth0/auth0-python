@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventStreamCloudEventOrgClientAddedPreviousObjectClient(UniversalBaseModel):
+    """
+    A reference to a client containing only the client ID.
+    """
+
     id: str = pydantic.Field()
     """
-    The ID of the client.
+    The client identifier.
     """
 
     if IS_PYDANTIC_V2:

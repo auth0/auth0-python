@@ -110,7 +110,7 @@ class RawTokensClient:
             The scopes of the scim token
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Must be greater than 900
+            Lifetime of the token in seconds. Must be greater than or equal to 900.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -335,7 +335,7 @@ class AsyncRawTokensClient:
             The scopes of the scim token
 
         token_lifetime : typing.Optional[int]
-            Lifetime of the token in seconds. Must be greater than 900
+            Lifetime of the token in seconds. Must be greater than or equal to 900.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

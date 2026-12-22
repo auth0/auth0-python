@@ -35,6 +35,16 @@ def test_organizationTemplates_get() -> None:
     verify_request_count(test_id, "GET", "/organization-templates/id", None, 1)
 
 
+def test_organizationTemplates_delete() -> None:
+    """Test delete endpoint with WireMock"""
+    test_id = "organization_templates.delete.0"
+    client = get_client(test_id)
+    client.organization_templates.delete(
+        id="id",
+    )
+    verify_request_count(test_id, "DELETE", "/organization-templates/id", None, 1)
+
+
 def test_organizationTemplates_update() -> None:
     """Test update endpoint with WireMock"""
     test_id = "organization_templates.update.0"

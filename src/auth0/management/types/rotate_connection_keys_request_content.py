@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .connection_id_token_encrypted_response_alg_enum import ConnectionIdTokenEncryptedResponseAlgEnum
 from .connection_key_use_enum import ConnectionKeyUseEnum
 from .rotate_connection_keys_signing_alg_enum import RotateConnectionKeysSigningAlgEnum
 
@@ -15,6 +16,10 @@ class RotateConnectionKeysRequestContent(UniversalBaseModel):
     """
 
     signing_alg: typing.Optional[RotateConnectionKeysSigningAlgEnum] = None
+    encryption_alg: typing.Optional[ConnectionIdTokenEncryptedResponseAlgEnum] = pydantic.Field(default=None)
+    """
+    Selected key-management algorithm for the encryption key. Only applicable when key_use is "encryption".
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

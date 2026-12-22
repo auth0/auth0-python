@@ -553,6 +553,9 @@ if typing.TYPE_CHECKING:
     from .connection_icon_url_google_o_auth_2 import ConnectionIconUrlGoogleOAuth2
     from .connection_icon_url_saml import ConnectionIconUrlSaml
     from .connection_id import ConnectionId
+    from .connection_id_token_encrypted_response_alg_enum import ConnectionIdTokenEncryptedResponseAlgEnum
+    from .connection_id_token_encrypted_response_enc_enum import ConnectionIdTokenEncryptedResponseEncEnum
+    from .connection_id_token_encrypted_response_encs import ConnectionIdTokenEncryptedResponseEncs
     from .connection_id_token_encryption_alg_values_supported import ConnectionIdTokenEncryptionAlgValuesSupported
     from .connection_id_token_encryption_enc_values_supported import ConnectionIdTokenEncryptionEncValuesSupported
     from .connection_id_token_session_expiry_supported import ConnectionIdTokenSessionExpirySupported
@@ -583,6 +586,9 @@ if typing.TYPE_CHECKING:
     from .connection_name import ConnectionName
     from .connection_name_prefix_template import ConnectionNamePrefixTemplate
     from .connection_non_persistent_attrs import ConnectionNonPersistentAttrs
+    from .connection_oidc_metadata_pushed_authorization_request_endpoint import (
+        ConnectionOidcMetadataPushedAuthorizationRequestEndpoint,
+    )
     from .connection_op_policy_uri import ConnectionOpPolicyUri
     from .connection_op_tos_uri import ConnectionOpTosUri
     from .connection_options import ConnectionOptions
@@ -753,8 +759,11 @@ if typing.TYPE_CHECKING:
     from .connection_request_template_saml import ConnectionRequestTemplateSaml
     from .connection_request_token_urlo_auth_1 import ConnectionRequestTokenUrloAuth1
     from .connection_request_uri_parameter_supported import ConnectionRequestUriParameterSupported
+    from .connection_require_id_token_encrypted_response import ConnectionRequireIdTokenEncryptedResponse
     from .connection_require_pushed_authorization_requests import ConnectionRequirePushedAuthorizationRequests
     from .connection_require_request_uri_registration import ConnectionRequireRequestUriRegistration
+    from .connection_require_userinfo_encrypted_response import ConnectionRequireUserinfoEncryptedResponse
+    from .connection_require_userinfo_signed_response import ConnectionRequireUserinfoSignedResponse
     from .connection_requires_username import ConnectionRequiresUsername
     from .connection_response_common import ConnectionResponseCommon
     from .connection_response_content_ad import ConnectionResponseContentAd
@@ -964,9 +973,14 @@ if typing.TYPE_CHECKING:
     from .connection_user_id_attribute_saml import ConnectionUserIdAttributeSaml
     from .connection_userid_attribute_azure_ad import ConnectionUseridAttributeAzureAd
     from .connection_userid_attribute_enum_azure_ad import ConnectionUseridAttributeEnumAzureAd
+    from .connection_userinfo_encrypted_response_alg_enum import ConnectionUserinfoEncryptedResponseAlgEnum
+    from .connection_userinfo_encrypted_response_enc_enum import ConnectionUserinfoEncryptedResponseEncEnum
+    from .connection_userinfo_encrypted_response_encs import ConnectionUserinfoEncryptedResponseEncs
     from .connection_userinfo_encryption_alg_values_supported import ConnectionUserinfoEncryptionAlgValuesSupported
     from .connection_userinfo_encryption_enc_values_supported import ConnectionUserinfoEncryptionEncValuesSupported
     from .connection_userinfo_endpoint import ConnectionUserinfoEndpoint
+    from .connection_userinfo_signed_response_alg_enum import ConnectionUserinfoSignedResponseAlgEnum
+    from .connection_userinfo_signed_response_algs import ConnectionUserinfoSignedResponseAlgs
     from .connection_userinfo_signing_alg_values_supported import ConnectionUserinfoSigningAlgValuesSupported
     from .connection_username_validation_options import ConnectionUsernameValidationOptions
     from .connection_validation_options import ConnectionValidationOptions
@@ -1279,9 +1293,6 @@ if typing.TYPE_CHECKING:
     from .create_user_authentication_method_response_content import CreateUserAuthenticationMethodResponseContent
     from .create_user_response_content import CreateUserResponseContent
     from .create_variation_response_content import CreateVariationResponseContent
-    from .create_verifiable_credential_template_response_content import (
-        CreateVerifiableCredentialTemplateResponseContent,
-    )
     from .create_verification_email_response_content import CreateVerificationEmailResponseContent
     from .created_authentication_method_type_enum import CreatedAuthenticationMethodTypeEnum
     from .created_user_authentication_method_type_enum import CreatedUserAuthenticationMethodTypeEnum
@@ -3499,6 +3510,8 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_context_client import EventStreamCloudEventContextClient
     from .event_stream_cloud_event_context_client_metadata import EventStreamCloudEventContextClientMetadata
     from .event_stream_cloud_event_context_connection import EventStreamCloudEventContextConnection
+    from .event_stream_cloud_event_context_origin import EventStreamCloudEventContextOrigin
+    from .event_stream_cloud_event_context_origin_type_enum import EventStreamCloudEventContextOriginTypeEnum
     from .event_stream_cloud_event_context_request import EventStreamCloudEventContextRequest
     from .event_stream_cloud_event_context_request_geo import EventStreamCloudEventContextRequestGeo
     from .event_stream_cloud_event_context_tenant import EventStreamCloudEventContextTenant
@@ -4421,6 +4434,21 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_org_member_role_assigned_object_role import (
         EventStreamCloudEventOrgMemberRoleAssignedObjectRole,
     )
+    from .event_stream_cloud_event_org_member_role_assigned_object_role_owner_id import (
+        EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_object_role_owner_id_1_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_object_role_type import (
+        EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_object_role_type_0_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_object_role_type_1_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum,
+    )
     from .event_stream_cloud_event_org_member_role_assigned_object_user import (
         EventStreamCloudEventOrgMemberRoleAssignedObjectUser,
     )
@@ -4432,6 +4460,21 @@ if typing.TYPE_CHECKING:
     )
     from .event_stream_cloud_event_org_member_role_assigned_previous_object_role import (
         EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_previous_object_role_owner_id import (
+        EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_previous_object_role_owner_id_1_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_previous_object_role_type import (
+        EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_previous_object_role_type_0_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_assigned_previous_object_role_type_1_enum import (
+        EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum,
     )
     from .event_stream_cloud_event_org_member_role_assigned_previous_object_user import (
         EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectUser,
@@ -4454,6 +4497,21 @@ if typing.TYPE_CHECKING:
     from .event_stream_cloud_event_org_member_role_deleted_object_role import (
         EventStreamCloudEventOrgMemberRoleDeletedObjectRole,
     )
+    from .event_stream_cloud_event_org_member_role_deleted_object_role_owner_id import (
+        EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_object_role_owner_id_1_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_object_role_type import (
+        EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_object_role_type_0_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_object_role_type_1_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum,
+    )
     from .event_stream_cloud_event_org_member_role_deleted_object_user import (
         EventStreamCloudEventOrgMemberRoleDeletedObjectUser,
     )
@@ -4465,6 +4523,21 @@ if typing.TYPE_CHECKING:
     )
     from .event_stream_cloud_event_org_member_role_deleted_previous_object_role import (
         EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_previous_object_role_owner_id import (
+        EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_previous_object_role_owner_id_1_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId1Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_previous_object_role_type import (
+        EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_previous_object_role_type_0_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum,
+    )
+    from .event_stream_cloud_event_org_member_role_deleted_previous_object_role_type_1_enum import (
+        EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum,
     )
     from .event_stream_cloud_event_org_member_role_deleted_previous_object_user import (
         EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectUser,
@@ -5255,6 +5328,7 @@ if typing.TYPE_CHECKING:
     from .fed_cm_login_patch import FedCmLoginPatch
     from .flow_action import FlowAction
     from .flow_action_activecampaign import FlowActionActivecampaign
+    from .flow_action_activecampaign_action import FlowActionActivecampaignAction
     from .flow_action_activecampaign_list_contacts import FlowActionActivecampaignListContacts
     from .flow_action_activecampaign_list_contacts_action import FlowActionActivecampaignListContactsAction
     from .flow_action_activecampaign_list_contacts_params import FlowActionActivecampaignListContactsParams
@@ -5267,6 +5341,7 @@ if typing.TYPE_CHECKING:
     )
     from .flow_action_activecampaign_upsert_contact_type import FlowActionActivecampaignUpsertContactType
     from .flow_action_airtable import FlowActionAirtable
+    from .flow_action_airtable_action import FlowActionAirtableAction
     from .flow_action_airtable_create_record import FlowActionAirtableCreateRecord
     from .flow_action_airtable_create_record_action import FlowActionAirtableCreateRecordAction
     from .flow_action_airtable_create_record_params import FlowActionAirtableCreateRecordParams
@@ -5282,6 +5357,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_airtable_update_record_params_fields import FlowActionAirtableUpdateRecordParamsFields
     from .flow_action_airtable_update_record_type import FlowActionAirtableUpdateRecordType
     from .flow_action_auth_0 import FlowActionAuth0
+    from .flow_action_auth_0_action import FlowActionAuth0Action
     from .flow_action_auth_0_create_user import FlowActionAuth0CreateUser
     from .flow_action_auth_0_create_user_action import FlowActionAuth0CreateUserAction
     from .flow_action_auth_0_create_user_params import FlowActionAuth0CreateUserParams
@@ -5333,6 +5409,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_bigquery_insert_rows_params_data import FlowActionBigqueryInsertRowsParamsData
     from .flow_action_bigquery_insert_rows_type import FlowActionBigqueryInsertRowsType
     from .flow_action_clearbit import FlowActionClearbit
+    from .flow_action_clearbit_action import FlowActionClearbitAction
     from .flow_action_clearbit_find_company import FlowActionClearbitFindCompany
     from .flow_action_clearbit_find_company_action import FlowActionClearbitFindCompanyAction
     from .flow_action_clearbit_find_company_params import FlowActionClearbitFindCompanyParams
@@ -5348,6 +5425,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_email_verify_email_params_rules import FlowActionEmailVerifyEmailParamsRules
     from .flow_action_email_verify_email_type import FlowActionEmailVerifyEmailType
     from .flow_action_flow import FlowActionFlow
+    from .flow_action_flow_action import FlowActionFlowAction
     from .flow_action_flow_boolean_condition import FlowActionFlowBooleanCondition
     from .flow_action_flow_boolean_condition_action import FlowActionFlowBooleanConditionAction
     from .flow_action_flow_boolean_condition_params import FlowActionFlowBooleanConditionParams
@@ -5406,6 +5484,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_http_send_request_params_query_params_value import FlowActionHttpSendRequestParamsQueryParamsValue
     from .flow_action_http_send_request_type import FlowActionHttpSendRequestType
     from .flow_action_hubspot import FlowActionHubspot
+    from .flow_action_hubspot_action import FlowActionHubspotAction
     from .flow_action_hubspot_enroll_contact import FlowActionHubspotEnrollContact
     from .flow_action_hubspot_enroll_contact_action import FlowActionHubspotEnrollContactAction
     from .flow_action_hubspot_enroll_contact_params import FlowActionHubspotEnrollContactParams
@@ -5421,6 +5500,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_hubspot_upsert_contact_params_property import FlowActionHubspotUpsertContactParamsProperty
     from .flow_action_hubspot_upsert_contact_type import FlowActionHubspotUpsertContactType
     from .flow_action_json import FlowActionJson
+    from .flow_action_json_action import FlowActionJsonAction
     from .flow_action_json_create_json import FlowActionJsonCreateJson
     from .flow_action_json_create_json_action import FlowActionJsonCreateJsonAction
     from .flow_action_json_create_json_params import FlowActionJsonCreateJsonParams
@@ -5437,6 +5517,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_json_serialize_json_params_object_object import FlowActionJsonSerializeJsonParamsObjectObject
     from .flow_action_json_serialize_json_type import FlowActionJsonSerializeJsonType
     from .flow_action_jwt import FlowActionJwt
+    from .flow_action_jwt_action import FlowActionJwtAction
     from .flow_action_jwt_decode_jwt import FlowActionJwtDecodeJwt
     from .flow_action_jwt_decode_jwt_action import FlowActionJwtDecodeJwtAction
     from .flow_action_jwt_decode_jwt_params import FlowActionJwtDecodeJwtParams
@@ -5463,10 +5544,15 @@ if typing.TYPE_CHECKING:
     from .flow_action_mailjet_send_email import FlowActionMailjetSendEmail
     from .flow_action_mailjet_send_email_action import FlowActionMailjetSendEmailAction
     from .flow_action_mailjet_send_email_params import FlowActionMailjetSendEmailParams
+    from .flow_action_mailjet_send_email_params_cc import FlowActionMailjetSendEmailParamsCc
     from .flow_action_mailjet_send_email_params_content import FlowActionMailjetSendEmailParamsContent
+    from .flow_action_mailjet_send_email_params_recipient import FlowActionMailjetSendEmailParamsRecipient
+    from .flow_action_mailjet_send_email_params_sender import FlowActionMailjetSendEmailParamsSender
     from .flow_action_mailjet_send_email_params_template_id import FlowActionMailjetSendEmailParamsTemplateId
+    from .flow_action_mailjet_send_email_params_type import FlowActionMailjetSendEmailParamsType
     from .flow_action_mailjet_send_email_type import FlowActionMailjetSendEmailType
     from .flow_action_otp import FlowActionOtp
+    from .flow_action_otp_action import FlowActionOtpAction
     from .flow_action_otp_generate_code import FlowActionOtpGenerateCode
     from .flow_action_otp_generate_code_action import FlowActionOtpGenerateCodeAction
     from .flow_action_otp_generate_code_params import FlowActionOtpGenerateCodeParams
@@ -5477,6 +5563,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_otp_verify_code_params_code import FlowActionOtpVerifyCodeParamsCode
     from .flow_action_otp_verify_code_type import FlowActionOtpVerifyCodeType
     from .flow_action_pipedrive import FlowActionPipedrive
+    from .flow_action_pipedrive_action import FlowActionPipedriveAction
     from .flow_action_pipedrive_add_deal import FlowActionPipedriveAddDeal
     from .flow_action_pipedrive_add_deal_action import FlowActionPipedriveAddDealAction
     from .flow_action_pipedrive_add_deal_params import FlowActionPipedriveAddDealParams
@@ -5502,6 +5589,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_pipedrive_add_person_params_owner_id import FlowActionPipedriveAddPersonParamsOwnerId
     from .flow_action_pipedrive_add_person_type import FlowActionPipedriveAddPersonType
     from .flow_action_salesforce import FlowActionSalesforce
+    from .flow_action_salesforce_action import FlowActionSalesforceAction
     from .flow_action_salesforce_create_lead import FlowActionSalesforceCreateLead
     from .flow_action_salesforce_create_lead_action import FlowActionSalesforceCreateLeadAction
     from .flow_action_salesforce_create_lead_params import FlowActionSalesforceCreateLeadParams
@@ -5538,6 +5626,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_slack_post_message_params_attachment_field import FlowActionSlackPostMessageParamsAttachmentField
     from .flow_action_slack_post_message_type import FlowActionSlackPostMessageType
     from .flow_action_stripe import FlowActionStripe
+    from .flow_action_stripe_action import FlowActionStripeAction
     from .flow_action_stripe_add_tax_id import FlowActionStripeAddTaxId
     from .flow_action_stripe_add_tax_id_action import FlowActionStripeAddTaxIdAction
     from .flow_action_stripe_add_tax_id_params import FlowActionStripeAddTaxIdParams
@@ -5575,6 +5664,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_telegram_send_message_params import FlowActionTelegramSendMessageParams
     from .flow_action_telegram_send_message_type import FlowActionTelegramSendMessageType
     from .flow_action_twilio import FlowActionTwilio
+    from .flow_action_twilio_action import FlowActionTwilioAction
     from .flow_action_twilio_make_call import FlowActionTwilioMakeCall
     from .flow_action_twilio_make_call_action import FlowActionTwilioMakeCallAction
     from .flow_action_twilio_make_call_params import FlowActionTwilioMakeCallParams
@@ -5583,6 +5673,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_twilio_send_sms_action import FlowActionTwilioSendSmsAction
     from .flow_action_twilio_send_sms_params import FlowActionTwilioSendSmsParams
     from .flow_action_twilio_send_sms_type import FlowActionTwilioSendSmsType
+    from .flow_action_type import FlowActionType
     from .flow_action_whatsapp import FlowActionWhatsapp
     from .flow_action_whatsapp_send_message import FlowActionWhatsappSendMessage
     from .flow_action_whatsapp_send_message_action import FlowActionWhatsappSendMessageAction
@@ -5594,6 +5685,7 @@ if typing.TYPE_CHECKING:
     from .flow_action_whatsapp_send_message_params_type import FlowActionWhatsappSendMessageParamsType
     from .flow_action_whatsapp_send_message_type import FlowActionWhatsappSendMessageType
     from .flow_action_xml import FlowActionXml
+    from .flow_action_xml_action import FlowActionXmlAction
     from .flow_action_xml_parse_xml import FlowActionXmlParseXml
     from .flow_action_xml_parse_xml_action import FlowActionXmlParseXmlAction
     from .flow_action_xml_parse_xml_params import FlowActionXmlParseXmlParams
@@ -5642,6 +5734,7 @@ if typing.TYPE_CHECKING:
     from .flows_vault_connection_app_id_bigquery_enum import FlowsVaultConnectionAppIdBigqueryEnum
     from .flows_vault_connection_app_id_clearbit_enum import FlowsVaultConnectionAppIdClearbitEnum
     from .flows_vault_connection_app_id_docusign_enum import FlowsVaultConnectionAppIdDocusignEnum
+    from .flows_vault_connection_app_id_enum import FlowsVaultConnectionAppIdEnum
     from .flows_vault_connection_app_id_google_sheets_enum import FlowsVaultConnectionAppIdGoogleSheetsEnum
     from .flows_vault_connection_app_id_http_enum import FlowsVaultConnectionAppIdHttpEnum
     from .flows_vault_connection_app_id_hubspot_enum import FlowsVaultConnectionAppIdHubspotEnum
@@ -5692,6 +5785,7 @@ if typing.TYPE_CHECKING:
     from .form_block_rich_text import FormBlockRichText
     from .form_block_rich_text_config import FormBlockRichTextConfig
     from .form_block_type_divider_const import FormBlockTypeDividerConst
+    from .form_block_type_enum import FormBlockTypeEnum
     from .form_block_type_html_const import FormBlockTypeHtmlConst
     from .form_block_type_image_const import FormBlockTypeImageConst
     from .form_block_type_jump_button_const import FormBlockTypeJumpButtonConst
@@ -5701,6 +5795,7 @@ if typing.TYPE_CHECKING:
     from .form_block_type_rich_text_const import FormBlockTypeRichTextConst
     from .form_component import FormComponent
     from .form_component_category_block_const import FormComponentCategoryBlockConst
+    from .form_component_category_enum import FormComponentCategoryEnum
     from .form_component_category_field_const import FormComponentCategoryFieldConst
     from .form_component_category_widget_const import FormComponentCategoryWidgetConst
     from .form_ending_node import FormEndingNode
@@ -5753,6 +5848,7 @@ if typing.TYPE_CHECKING:
     from .form_field_payment_config_charge_one_off_one_off import FormFieldPaymentConfigChargeOneOffOneOff
     from .form_field_payment_config_charge_one_off_one_off_amount import FormFieldPaymentConfigChargeOneOffOneOffAmount
     from .form_field_payment_config_charge_subscription import FormFieldPaymentConfigChargeSubscription
+    from .form_field_payment_config_charge_type_enum import FormFieldPaymentConfigChargeTypeEnum
     from .form_field_payment_config_charge_type_one_off_const import FormFieldPaymentConfigChargeTypeOneOffConst
     from .form_field_payment_config_charge_type_subscription_const import (
         FormFieldPaymentConfigChargeTypeSubscriptionConst,
@@ -5777,6 +5873,7 @@ if typing.TYPE_CHECKING:
     from .form_field_type_date_const import FormFieldTypeDateConst
     from .form_field_type_dropdown_const import FormFieldTypeDropdownConst
     from .form_field_type_email_const import FormFieldTypeEmailConst
+    from .form_field_type_enum import FormFieldTypeEnum
     from .form_field_type_file_const import FormFieldTypeFileConst
     from .form_field_type_legal_const import FormFieldTypeLegalConst
     from .form_field_type_number_const import FormFieldTypeNumberConst
@@ -5802,6 +5899,7 @@ if typing.TYPE_CHECKING:
     from .form_node_list import FormNodeList
     from .form_node_list_nullable import FormNodeListNullable
     from .form_node_pointer import FormNodePointer
+    from .form_node_type_enum import FormNodeTypeEnum
     from .form_node_type_flow_const import FormNodeTypeFlowConst
     from .form_node_type_router_const import FormNodeTypeRouterConst
     from .form_node_type_step_const import FormNodeTypeStepConst
@@ -5826,6 +5924,7 @@ if typing.TYPE_CHECKING:
     from .form_widget_recaptcha import FormWidgetRecaptcha
     from .form_widget_recaptcha_config import FormWidgetRecaptchaConfig
     from .form_widget_type_auth_0_verifiable_credentials_const import FormWidgetTypeAuth0VerifiableCredentialsConst
+    from .form_widget_type_enum import FormWidgetTypeEnum
     from .form_widget_type_g_maps_address_const import FormWidgetTypeGMapsAddressConst
     from .form_widget_type_recaptcha_const import FormWidgetTypeRecaptchaConst
     from .forms_request_parameters_hydrate_enum import FormsRequestParametersHydrateEnum
@@ -5962,7 +6061,6 @@ if typing.TYPE_CHECKING:
     from .get_user_groups_paginated_response_content import GetUserGroupsPaginatedResponseContent
     from .get_user_response_content import GetUserResponseContent
     from .get_variation_response_content import GetVariationResponseContent
-    from .get_verifiable_credential_template_response_content import GetVerifiableCredentialTemplateResponseContent
     from .get_webtask_response_content import GetWebtaskResponseContent
     from .google_account_linking_configuration import GoogleAccountLinkingConfiguration
     from .google_account_linking_configuration_create import GoogleAccountLinkingConfigurationCreate
@@ -6128,9 +6226,6 @@ if typing.TYPE_CHECKING:
     from .list_user_sessions_paginated_response_content import ListUserSessionsPaginatedResponseContent
     from .list_users_offset_paginated_response_content import ListUsersOffsetPaginatedResponseContent
     from .list_variations_response_content import ListVariationsResponseContent
-    from .list_verifiable_credential_templates_paginated_response_content import (
-        ListVerifiableCredentialTemplatesPaginatedResponseContent,
-    )
     from .list_workload_identity_issuers_paginated_response_content import (
         ListWorkloadIdentityIssuersPaginatedResponseContent,
     )
@@ -6181,9 +6276,6 @@ if typing.TYPE_CHECKING:
     from .log_stream_sumo_enum import LogStreamSumoEnum
     from .log_stream_sumo_response_schema import LogStreamSumoResponseSchema
     from .log_stream_sumo_sink import LogStreamSumoSink
-    from .mdl_presentation_properties import MdlPresentationProperties
-    from .mdl_presentation_request import MdlPresentationRequest
-    from .mdl_presentation_request_properties import MdlPresentationRequestProperties
     from .metric_stream_destination_patch import MetricStreamDestinationPatch
     from .metric_stream_metric_type_enum import MetricStreamMetricTypeEnum
     from .metric_stream_response import MetricStreamResponse
@@ -6842,9 +6934,6 @@ if typing.TYPE_CHECKING:
     from .update_user_response_content import UpdateUserResponseContent
     from .update_variation_overrides_map import UpdateVariationOverridesMap
     from .update_variation_response_content import UpdateVariationResponseContent
-    from .update_verifiable_credential_template_response_content import (
-        UpdateVerifiableCredentialTemplateResponseContent,
-    )
     from .user_app_metadata_schema import UserAppMetadataSchema
     from .user_attribute_profile import UserAttributeProfile
     from .user_attribute_profile_id import UserAttributeProfileId
@@ -6903,7 +6992,6 @@ if typing.TYPE_CHECKING:
     from .validate_experiment_response_content import ValidateExperimentResponseContent
     from .variation import Variation
     from .variation_overrides_map import VariationOverridesMap
-    from .verifiable_credential_template_response import VerifiableCredentialTemplateResponse
     from .verification_method_enum import VerificationMethodEnum
     from .verify_custom_domain_response_content import VerifyCustomDomainResponseContent
     from .verify_email_ticket_response_content import VerifyEmailTicketResponseContent
@@ -7394,6 +7482,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionIconUrlGoogleOAuth2": ".connection_icon_url_google_o_auth_2",
     "ConnectionIconUrlSaml": ".connection_icon_url_saml",
     "ConnectionId": ".connection_id",
+    "ConnectionIdTokenEncryptedResponseAlgEnum": ".connection_id_token_encrypted_response_alg_enum",
+    "ConnectionIdTokenEncryptedResponseEncEnum": ".connection_id_token_encrypted_response_enc_enum",
+    "ConnectionIdTokenEncryptedResponseEncs": ".connection_id_token_encrypted_response_encs",
     "ConnectionIdTokenEncryptionAlgValuesSupported": ".connection_id_token_encryption_alg_values_supported",
     "ConnectionIdTokenEncryptionEncValuesSupported": ".connection_id_token_encryption_enc_values_supported",
     "ConnectionIdTokenSessionExpirySupported": ".connection_id_token_session_expiry_supported",
@@ -7424,6 +7515,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionName": ".connection_name",
     "ConnectionNamePrefixTemplate": ".connection_name_prefix_template",
     "ConnectionNonPersistentAttrs": ".connection_non_persistent_attrs",
+    "ConnectionOidcMetadataPushedAuthorizationRequestEndpoint": ".connection_oidc_metadata_pushed_authorization_request_endpoint",
     "ConnectionOpPolicyUri": ".connection_op_policy_uri",
     "ConnectionOpTosUri": ".connection_op_tos_uri",
     "ConnectionOptions": ".connection_options",
@@ -7566,8 +7658,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionRequestTemplateSaml": ".connection_request_template_saml",
     "ConnectionRequestTokenUrloAuth1": ".connection_request_token_urlo_auth_1",
     "ConnectionRequestUriParameterSupported": ".connection_request_uri_parameter_supported",
+    "ConnectionRequireIdTokenEncryptedResponse": ".connection_require_id_token_encrypted_response",
     "ConnectionRequirePushedAuthorizationRequests": ".connection_require_pushed_authorization_requests",
     "ConnectionRequireRequestUriRegistration": ".connection_require_request_uri_registration",
+    "ConnectionRequireUserinfoEncryptedResponse": ".connection_require_userinfo_encrypted_response",
+    "ConnectionRequireUserinfoSignedResponse": ".connection_require_userinfo_signed_response",
     "ConnectionRequiresUsername": ".connection_requires_username",
     "ConnectionResponseCommon": ".connection_response_common",
     "ConnectionResponseContentAd": ".connection_response_content_ad",
@@ -7769,9 +7864,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectionUserIdAttributeSaml": ".connection_user_id_attribute_saml",
     "ConnectionUseridAttributeAzureAd": ".connection_userid_attribute_azure_ad",
     "ConnectionUseridAttributeEnumAzureAd": ".connection_userid_attribute_enum_azure_ad",
+    "ConnectionUserinfoEncryptedResponseAlgEnum": ".connection_userinfo_encrypted_response_alg_enum",
+    "ConnectionUserinfoEncryptedResponseEncEnum": ".connection_userinfo_encrypted_response_enc_enum",
+    "ConnectionUserinfoEncryptedResponseEncs": ".connection_userinfo_encrypted_response_encs",
     "ConnectionUserinfoEncryptionAlgValuesSupported": ".connection_userinfo_encryption_alg_values_supported",
     "ConnectionUserinfoEncryptionEncValuesSupported": ".connection_userinfo_encryption_enc_values_supported",
     "ConnectionUserinfoEndpoint": ".connection_userinfo_endpoint",
+    "ConnectionUserinfoSignedResponseAlgEnum": ".connection_userinfo_signed_response_alg_enum",
+    "ConnectionUserinfoSignedResponseAlgs": ".connection_userinfo_signed_response_algs",
     "ConnectionUserinfoSigningAlgValuesSupported": ".connection_userinfo_signing_alg_values_supported",
     "ConnectionUsernameValidationOptions": ".connection_username_validation_options",
     "ConnectionValidationOptions": ".connection_validation_options",
@@ -8048,7 +8148,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateUserAuthenticationMethodResponseContent": ".create_user_authentication_method_response_content",
     "CreateUserResponseContent": ".create_user_response_content",
     "CreateVariationResponseContent": ".create_variation_response_content",
-    "CreateVerifiableCredentialTemplateResponseContent": ".create_verifiable_credential_template_response_content",
     "CreateVerificationEmailResponseContent": ".create_verification_email_response_content",
     "CreatedAuthenticationMethodTypeEnum": ".created_authentication_method_type_enum",
     "CreatedUserAuthenticationMethodTypeEnum": ".created_user_authentication_method_type_enum",
@@ -8878,6 +8977,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventContextClient": ".event_stream_cloud_event_context_client",
     "EventStreamCloudEventContextClientMetadata": ".event_stream_cloud_event_context_client_metadata",
     "EventStreamCloudEventContextConnection": ".event_stream_cloud_event_context_connection",
+    "EventStreamCloudEventContextOrigin": ".event_stream_cloud_event_context_origin",
+    "EventStreamCloudEventContextOriginTypeEnum": ".event_stream_cloud_event_context_origin_type_enum",
     "EventStreamCloudEventContextRequest": ".event_stream_cloud_event_context_request",
     "EventStreamCloudEventContextRequestGeo": ".event_stream_cloud_event_context_request_geo",
     "EventStreamCloudEventContextTenant": ".event_stream_cloud_event_context_tenant",
@@ -9264,10 +9365,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgMemberRoleAssignedObject": ".event_stream_cloud_event_org_member_role_assigned_object",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectOrganization": ".event_stream_cloud_event_org_member_role_assigned_object_organization",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectRole": ".event_stream_cloud_event_org_member_role_assigned_object_role",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId": ".event_stream_cloud_event_org_member_role_assigned_object_role_owner_id",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum": ".event_stream_cloud_event_org_member_role_assigned_object_role_owner_id_1_enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType": ".event_stream_cloud_event_org_member_role_assigned_object_role_type",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum": ".event_stream_cloud_event_org_member_role_assigned_object_role_type_0_enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum": ".event_stream_cloud_event_org_member_role_assigned_object_role_type_1_enum",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectUser": ".event_stream_cloud_event_org_member_role_assigned_object_user",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObject": ".event_stream_cloud_event_org_member_role_assigned_previous_object",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectOrganization": ".event_stream_cloud_event_org_member_role_assigned_previous_object_organization",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role_owner_id",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId1Enum": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role_owner_id_1_enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role_type",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role_type_0_enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum": ".event_stream_cloud_event_org_member_role_assigned_previous_object_role_type_1_enum",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectUser": ".event_stream_cloud_event_org_member_role_assigned_previous_object_user",
     "EventStreamCloudEventOrgMemberRoleAssignedTypeEnum": ".event_stream_cloud_event_org_member_role_assigned_type_enum",
     "EventStreamCloudEventOrgMemberRoleDeleted": ".event_stream_cloud_event_org_member_role_deleted",
@@ -9277,10 +9388,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventStreamCloudEventOrgMemberRoleDeletedObject": ".event_stream_cloud_event_org_member_role_deleted_object",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectOrganization": ".event_stream_cloud_event_org_member_role_deleted_object_organization",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectRole": ".event_stream_cloud_event_org_member_role_deleted_object_role",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId": ".event_stream_cloud_event_org_member_role_deleted_object_role_owner_id",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId1Enum": ".event_stream_cloud_event_org_member_role_deleted_object_role_owner_id_1_enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType": ".event_stream_cloud_event_org_member_role_deleted_object_role_type",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum": ".event_stream_cloud_event_org_member_role_deleted_object_role_type_0_enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum": ".event_stream_cloud_event_org_member_role_deleted_object_role_type_1_enum",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectUser": ".event_stream_cloud_event_org_member_role_deleted_object_user",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObject": ".event_stream_cloud_event_org_member_role_deleted_previous_object",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectOrganization": ".event_stream_cloud_event_org_member_role_deleted_previous_object_organization",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role_owner_id",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId1Enum": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role_owner_id_1_enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role_type",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role_type_0_enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum": ".event_stream_cloud_event_org_member_role_deleted_previous_object_role_type_1_enum",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectUser": ".event_stream_cloud_event_org_member_role_deleted_previous_object_user",
     "EventStreamCloudEventOrgMemberRoleDeletedTypeEnum": ".event_stream_cloud_event_org_member_role_deleted_type_enum",
     "EventStreamCloudEventOrgUpdated": ".event_stream_cloud_event_org_updated",
@@ -9642,6 +9763,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FedCmLoginPatch": ".fed_cm_login_patch",
     "FlowAction": ".flow_action",
     "FlowActionActivecampaign": ".flow_action_activecampaign",
+    "FlowActionActivecampaignAction": ".flow_action_activecampaign_action",
     "FlowActionActivecampaignListContacts": ".flow_action_activecampaign_list_contacts",
     "FlowActionActivecampaignListContactsAction": ".flow_action_activecampaign_list_contacts_action",
     "FlowActionActivecampaignListContactsParams": ".flow_action_activecampaign_list_contacts_params",
@@ -9652,6 +9774,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionActivecampaignUpsertContactParamsCustomFields": ".flow_action_activecampaign_upsert_contact_params_custom_fields",
     "FlowActionActivecampaignUpsertContactType": ".flow_action_activecampaign_upsert_contact_type",
     "FlowActionAirtable": ".flow_action_airtable",
+    "FlowActionAirtableAction": ".flow_action_airtable_action",
     "FlowActionAirtableCreateRecord": ".flow_action_airtable_create_record",
     "FlowActionAirtableCreateRecordAction": ".flow_action_airtable_create_record_action",
     "FlowActionAirtableCreateRecordParams": ".flow_action_airtable_create_record_params",
@@ -9667,6 +9790,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionAirtableUpdateRecordParamsFields": ".flow_action_airtable_update_record_params_fields",
     "FlowActionAirtableUpdateRecordType": ".flow_action_airtable_update_record_type",
     "FlowActionAuth0": ".flow_action_auth_0",
+    "FlowActionAuth0Action": ".flow_action_auth_0_action",
     "FlowActionAuth0CreateUser": ".flow_action_auth_0_create_user",
     "FlowActionAuth0CreateUserAction": ".flow_action_auth_0_create_user_action",
     "FlowActionAuth0CreateUserParams": ".flow_action_auth_0_create_user_params",
@@ -9716,6 +9840,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionBigqueryInsertRowsParamsData": ".flow_action_bigquery_insert_rows_params_data",
     "FlowActionBigqueryInsertRowsType": ".flow_action_bigquery_insert_rows_type",
     "FlowActionClearbit": ".flow_action_clearbit",
+    "FlowActionClearbitAction": ".flow_action_clearbit_action",
     "FlowActionClearbitFindCompany": ".flow_action_clearbit_find_company",
     "FlowActionClearbitFindCompanyAction": ".flow_action_clearbit_find_company_action",
     "FlowActionClearbitFindCompanyParams": ".flow_action_clearbit_find_company_params",
@@ -9731,6 +9856,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionEmailVerifyEmailParamsRules": ".flow_action_email_verify_email_params_rules",
     "FlowActionEmailVerifyEmailType": ".flow_action_email_verify_email_type",
     "FlowActionFlow": ".flow_action_flow",
+    "FlowActionFlowAction": ".flow_action_flow_action",
     "FlowActionFlowBooleanCondition": ".flow_action_flow_boolean_condition",
     "FlowActionFlowBooleanConditionAction": ".flow_action_flow_boolean_condition_action",
     "FlowActionFlowBooleanConditionParams": ".flow_action_flow_boolean_condition_params",
@@ -9789,6 +9915,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionHttpSendRequestParamsQueryParamsValue": ".flow_action_http_send_request_params_query_params_value",
     "FlowActionHttpSendRequestType": ".flow_action_http_send_request_type",
     "FlowActionHubspot": ".flow_action_hubspot",
+    "FlowActionHubspotAction": ".flow_action_hubspot_action",
     "FlowActionHubspotEnrollContact": ".flow_action_hubspot_enroll_contact",
     "FlowActionHubspotEnrollContactAction": ".flow_action_hubspot_enroll_contact_action",
     "FlowActionHubspotEnrollContactParams": ".flow_action_hubspot_enroll_contact_params",
@@ -9804,6 +9931,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionHubspotUpsertContactParamsProperty": ".flow_action_hubspot_upsert_contact_params_property",
     "FlowActionHubspotUpsertContactType": ".flow_action_hubspot_upsert_contact_type",
     "FlowActionJson": ".flow_action_json",
+    "FlowActionJsonAction": ".flow_action_json_action",
     "FlowActionJsonCreateJson": ".flow_action_json_create_json",
     "FlowActionJsonCreateJsonAction": ".flow_action_json_create_json_action",
     "FlowActionJsonCreateJsonParams": ".flow_action_json_create_json_params",
@@ -9820,6 +9948,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionJsonSerializeJsonParamsObjectObject": ".flow_action_json_serialize_json_params_object_object",
     "FlowActionJsonSerializeJsonType": ".flow_action_json_serialize_json_type",
     "FlowActionJwt": ".flow_action_jwt",
+    "FlowActionJwtAction": ".flow_action_jwt_action",
     "FlowActionJwtDecodeJwt": ".flow_action_jwt_decode_jwt",
     "FlowActionJwtDecodeJwtAction": ".flow_action_jwt_decode_jwt_action",
     "FlowActionJwtDecodeJwtParams": ".flow_action_jwt_decode_jwt_params",
@@ -9844,10 +9973,15 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionMailjetSendEmail": ".flow_action_mailjet_send_email",
     "FlowActionMailjetSendEmailAction": ".flow_action_mailjet_send_email_action",
     "FlowActionMailjetSendEmailParams": ".flow_action_mailjet_send_email_params",
+    "FlowActionMailjetSendEmailParamsCc": ".flow_action_mailjet_send_email_params_cc",
     "FlowActionMailjetSendEmailParamsContent": ".flow_action_mailjet_send_email_params_content",
+    "FlowActionMailjetSendEmailParamsRecipient": ".flow_action_mailjet_send_email_params_recipient",
+    "FlowActionMailjetSendEmailParamsSender": ".flow_action_mailjet_send_email_params_sender",
     "FlowActionMailjetSendEmailParamsTemplateId": ".flow_action_mailjet_send_email_params_template_id",
+    "FlowActionMailjetSendEmailParamsType": ".flow_action_mailjet_send_email_params_type",
     "FlowActionMailjetSendEmailType": ".flow_action_mailjet_send_email_type",
     "FlowActionOtp": ".flow_action_otp",
+    "FlowActionOtpAction": ".flow_action_otp_action",
     "FlowActionOtpGenerateCode": ".flow_action_otp_generate_code",
     "FlowActionOtpGenerateCodeAction": ".flow_action_otp_generate_code_action",
     "FlowActionOtpGenerateCodeParams": ".flow_action_otp_generate_code_params",
@@ -9858,6 +9992,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionOtpVerifyCodeParamsCode": ".flow_action_otp_verify_code_params_code",
     "FlowActionOtpVerifyCodeType": ".flow_action_otp_verify_code_type",
     "FlowActionPipedrive": ".flow_action_pipedrive",
+    "FlowActionPipedriveAction": ".flow_action_pipedrive_action",
     "FlowActionPipedriveAddDeal": ".flow_action_pipedrive_add_deal",
     "FlowActionPipedriveAddDealAction": ".flow_action_pipedrive_add_deal_action",
     "FlowActionPipedriveAddDealParams": ".flow_action_pipedrive_add_deal_params",
@@ -9881,6 +10016,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionPipedriveAddPersonParamsOwnerId": ".flow_action_pipedrive_add_person_params_owner_id",
     "FlowActionPipedriveAddPersonType": ".flow_action_pipedrive_add_person_type",
     "FlowActionSalesforce": ".flow_action_salesforce",
+    "FlowActionSalesforceAction": ".flow_action_salesforce_action",
     "FlowActionSalesforceCreateLead": ".flow_action_salesforce_create_lead",
     "FlowActionSalesforceCreateLeadAction": ".flow_action_salesforce_create_lead_action",
     "FlowActionSalesforceCreateLeadParams": ".flow_action_salesforce_create_lead_params",
@@ -9915,6 +10051,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionSlackPostMessageParamsAttachmentField": ".flow_action_slack_post_message_params_attachment_field",
     "FlowActionSlackPostMessageType": ".flow_action_slack_post_message_type",
     "FlowActionStripe": ".flow_action_stripe",
+    "FlowActionStripeAction": ".flow_action_stripe_action",
     "FlowActionStripeAddTaxId": ".flow_action_stripe_add_tax_id",
     "FlowActionStripeAddTaxIdAction": ".flow_action_stripe_add_tax_id_action",
     "FlowActionStripeAddTaxIdParams": ".flow_action_stripe_add_tax_id_params",
@@ -9952,6 +10089,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionTelegramSendMessageParams": ".flow_action_telegram_send_message_params",
     "FlowActionTelegramSendMessageType": ".flow_action_telegram_send_message_type",
     "FlowActionTwilio": ".flow_action_twilio",
+    "FlowActionTwilioAction": ".flow_action_twilio_action",
     "FlowActionTwilioMakeCall": ".flow_action_twilio_make_call",
     "FlowActionTwilioMakeCallAction": ".flow_action_twilio_make_call_action",
     "FlowActionTwilioMakeCallParams": ".flow_action_twilio_make_call_params",
@@ -9960,6 +10098,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionTwilioSendSmsAction": ".flow_action_twilio_send_sms_action",
     "FlowActionTwilioSendSmsParams": ".flow_action_twilio_send_sms_params",
     "FlowActionTwilioSendSmsType": ".flow_action_twilio_send_sms_type",
+    "FlowActionType": ".flow_action_type",
     "FlowActionWhatsapp": ".flow_action_whatsapp",
     "FlowActionWhatsappSendMessage": ".flow_action_whatsapp_send_message",
     "FlowActionWhatsappSendMessageAction": ".flow_action_whatsapp_send_message_action",
@@ -9969,6 +10108,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowActionWhatsappSendMessageParamsType": ".flow_action_whatsapp_send_message_params_type",
     "FlowActionWhatsappSendMessageType": ".flow_action_whatsapp_send_message_type",
     "FlowActionXml": ".flow_action_xml",
+    "FlowActionXmlAction": ".flow_action_xml_action",
     "FlowActionXmlParseXml": ".flow_action_xml_parse_xml",
     "FlowActionXmlParseXmlAction": ".flow_action_xml_parse_xml_action",
     "FlowActionXmlParseXmlParams": ".flow_action_xml_parse_xml_params",
@@ -10017,6 +10157,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FlowsVaultConnectionAppIdBigqueryEnum": ".flows_vault_connection_app_id_bigquery_enum",
     "FlowsVaultConnectionAppIdClearbitEnum": ".flows_vault_connection_app_id_clearbit_enum",
     "FlowsVaultConnectionAppIdDocusignEnum": ".flows_vault_connection_app_id_docusign_enum",
+    "FlowsVaultConnectionAppIdEnum": ".flows_vault_connection_app_id_enum",
     "FlowsVaultConnectionAppIdGoogleSheetsEnum": ".flows_vault_connection_app_id_google_sheets_enum",
     "FlowsVaultConnectionAppIdHttpEnum": ".flows_vault_connection_app_id_http_enum",
     "FlowsVaultConnectionAppIdHubspotEnum": ".flows_vault_connection_app_id_hubspot_enum",
@@ -10063,6 +10204,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormBlockRichText": ".form_block_rich_text",
     "FormBlockRichTextConfig": ".form_block_rich_text_config",
     "FormBlockTypeDividerConst": ".form_block_type_divider_const",
+    "FormBlockTypeEnum": ".form_block_type_enum",
     "FormBlockTypeHtmlConst": ".form_block_type_html_const",
     "FormBlockTypeImageConst": ".form_block_type_image_const",
     "FormBlockTypeJumpButtonConst": ".form_block_type_jump_button_const",
@@ -10072,6 +10214,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormBlockTypeRichTextConst": ".form_block_type_rich_text_const",
     "FormComponent": ".form_component",
     "FormComponentCategoryBlockConst": ".form_component_category_block_const",
+    "FormComponentCategoryEnum": ".form_component_category_enum",
     "FormComponentCategoryFieldConst": ".form_component_category_field_const",
     "FormComponentCategoryWidgetConst": ".form_component_category_widget_const",
     "FormEndingNode": ".form_ending_node",
@@ -10124,6 +10267,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormFieldPaymentConfigChargeOneOffOneOff": ".form_field_payment_config_charge_one_off_one_off",
     "FormFieldPaymentConfigChargeOneOffOneOffAmount": ".form_field_payment_config_charge_one_off_one_off_amount",
     "FormFieldPaymentConfigChargeSubscription": ".form_field_payment_config_charge_subscription",
+    "FormFieldPaymentConfigChargeTypeEnum": ".form_field_payment_config_charge_type_enum",
     "FormFieldPaymentConfigChargeTypeOneOffConst": ".form_field_payment_config_charge_type_one_off_const",
     "FormFieldPaymentConfigChargeTypeSubscriptionConst": ".form_field_payment_config_charge_type_subscription_const",
     "FormFieldPaymentConfigCredentials": ".form_field_payment_config_credentials",
@@ -10146,6 +10290,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormFieldTypeDateConst": ".form_field_type_date_const",
     "FormFieldTypeDropdownConst": ".form_field_type_dropdown_const",
     "FormFieldTypeEmailConst": ".form_field_type_email_const",
+    "FormFieldTypeEnum": ".form_field_type_enum",
     "FormFieldTypeFileConst": ".form_field_type_file_const",
     "FormFieldTypeLegalConst": ".form_field_type_legal_const",
     "FormFieldTypeNumberConst": ".form_field_type_number_const",
@@ -10171,6 +10316,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormNodeList": ".form_node_list",
     "FormNodeListNullable": ".form_node_list_nullable",
     "FormNodePointer": ".form_node_pointer",
+    "FormNodeTypeEnum": ".form_node_type_enum",
     "FormNodeTypeFlowConst": ".form_node_type_flow_const",
     "FormNodeTypeRouterConst": ".form_node_type_router_const",
     "FormNodeTypeStepConst": ".form_node_type_step_const",
@@ -10195,6 +10341,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FormWidgetRecaptcha": ".form_widget_recaptcha",
     "FormWidgetRecaptchaConfig": ".form_widget_recaptcha_config",
     "FormWidgetTypeAuth0VerifiableCredentialsConst": ".form_widget_type_auth_0_verifiable_credentials_const",
+    "FormWidgetTypeEnum": ".form_widget_type_enum",
     "FormWidgetTypeGMapsAddressConst": ".form_widget_type_g_maps_address_const",
     "FormWidgetTypeRecaptchaConst": ".form_widget_type_recaptcha_const",
     "FormsRequestParametersHydrateEnum": ".forms_request_parameters_hydrate_enum",
@@ -10313,7 +10460,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetUserGroupsPaginatedResponseContent": ".get_user_groups_paginated_response_content",
     "GetUserResponseContent": ".get_user_response_content",
     "GetVariationResponseContent": ".get_variation_response_content",
-    "GetVerifiableCredentialTemplateResponseContent": ".get_verifiable_credential_template_response_content",
     "GetWebtaskResponseContent": ".get_webtask_response_content",
     "GoogleAccountLinkingConfiguration": ".google_account_linking_configuration",
     "GoogleAccountLinkingConfigurationCreate": ".google_account_linking_configuration_create",
@@ -10439,7 +10585,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListUserSessionsPaginatedResponseContent": ".list_user_sessions_paginated_response_content",
     "ListUsersOffsetPaginatedResponseContent": ".list_users_offset_paginated_response_content",
     "ListVariationsResponseContent": ".list_variations_response_content",
-    "ListVerifiableCredentialTemplatesPaginatedResponseContent": ".list_verifiable_credential_templates_paginated_response_content",
     "ListWorkloadIdentityIssuersPaginatedResponseContent": ".list_workload_identity_issuers_paginated_response_content",
     "Log": ".log",
     "LogDate": ".log_date",
@@ -10488,9 +10633,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "LogStreamSumoEnum": ".log_stream_sumo_enum",
     "LogStreamSumoResponseSchema": ".log_stream_sumo_response_schema",
     "LogStreamSumoSink": ".log_stream_sumo_sink",
-    "MdlPresentationProperties": ".mdl_presentation_properties",
-    "MdlPresentationRequest": ".mdl_presentation_request",
-    "MdlPresentationRequestProperties": ".mdl_presentation_request_properties",
     "MetricStreamDestinationPatch": ".metric_stream_destination_patch",
     "MetricStreamMetricTypeEnum": ".metric_stream_metric_type_enum",
     "MetricStreamResponse": ".metric_stream_response",
@@ -11055,7 +11197,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateUserResponseContent": ".update_user_response_content",
     "UpdateVariationOverridesMap": ".update_variation_overrides_map",
     "UpdateVariationResponseContent": ".update_variation_response_content",
-    "UpdateVerifiableCredentialTemplateResponseContent": ".update_verifiable_credential_template_response_content",
     "UserAppMetadataSchema": ".user_app_metadata_schema",
     "UserAttributeProfile": ".user_attribute_profile",
     "UserAttributeProfileId": ".user_attribute_profile_id",
@@ -11108,7 +11249,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ValidateExperimentResponseContent": ".validate_experiment_response_content",
     "Variation": ".variation",
     "VariationOverridesMap": ".variation_overrides_map",
-    "VerifiableCredentialTemplateResponse": ".verifiable_credential_template_response",
     "VerificationMethodEnum": ".verification_method_enum",
     "VerifyCustomDomainResponseContent": ".verify_custom_domain_response_content",
     "VerifyEmailTicketResponseContent": ".verify_email_ticket_response_content",
@@ -11623,6 +11763,9 @@ __all__ = [
     "ConnectionIconUrlGoogleOAuth2",
     "ConnectionIconUrlSaml",
     "ConnectionId",
+    "ConnectionIdTokenEncryptedResponseAlgEnum",
+    "ConnectionIdTokenEncryptedResponseEncEnum",
+    "ConnectionIdTokenEncryptedResponseEncs",
     "ConnectionIdTokenEncryptionAlgValuesSupported",
     "ConnectionIdTokenEncryptionEncValuesSupported",
     "ConnectionIdTokenSessionExpirySupported",
@@ -11653,6 +11796,7 @@ __all__ = [
     "ConnectionName",
     "ConnectionNamePrefixTemplate",
     "ConnectionNonPersistentAttrs",
+    "ConnectionOidcMetadataPushedAuthorizationRequestEndpoint",
     "ConnectionOpPolicyUri",
     "ConnectionOpTosUri",
     "ConnectionOptions",
@@ -11795,8 +11939,11 @@ __all__ = [
     "ConnectionRequestTemplateSaml",
     "ConnectionRequestTokenUrloAuth1",
     "ConnectionRequestUriParameterSupported",
+    "ConnectionRequireIdTokenEncryptedResponse",
     "ConnectionRequirePushedAuthorizationRequests",
     "ConnectionRequireRequestUriRegistration",
+    "ConnectionRequireUserinfoEncryptedResponse",
+    "ConnectionRequireUserinfoSignedResponse",
     "ConnectionRequiresUsername",
     "ConnectionResponseCommon",
     "ConnectionResponseContentAd",
@@ -11998,9 +12145,14 @@ __all__ = [
     "ConnectionUserIdAttributeSaml",
     "ConnectionUseridAttributeAzureAd",
     "ConnectionUseridAttributeEnumAzureAd",
+    "ConnectionUserinfoEncryptedResponseAlgEnum",
+    "ConnectionUserinfoEncryptedResponseEncEnum",
+    "ConnectionUserinfoEncryptedResponseEncs",
     "ConnectionUserinfoEncryptionAlgValuesSupported",
     "ConnectionUserinfoEncryptionEncValuesSupported",
     "ConnectionUserinfoEndpoint",
+    "ConnectionUserinfoSignedResponseAlgEnum",
+    "ConnectionUserinfoSignedResponseAlgs",
     "ConnectionUserinfoSigningAlgValuesSupported",
     "ConnectionUsernameValidationOptions",
     "ConnectionValidationOptions",
@@ -12277,7 +12429,6 @@ __all__ = [
     "CreateUserAuthenticationMethodResponseContent",
     "CreateUserResponseContent",
     "CreateVariationResponseContent",
-    "CreateVerifiableCredentialTemplateResponseContent",
     "CreateVerificationEmailResponseContent",
     "CreatedAuthenticationMethodTypeEnum",
     "CreatedUserAuthenticationMethodTypeEnum",
@@ -13107,6 +13258,8 @@ __all__ = [
     "EventStreamCloudEventContextClient",
     "EventStreamCloudEventContextClientMetadata",
     "EventStreamCloudEventContextConnection",
+    "EventStreamCloudEventContextOrigin",
+    "EventStreamCloudEventContextOriginTypeEnum",
     "EventStreamCloudEventContextRequest",
     "EventStreamCloudEventContextRequestGeo",
     "EventStreamCloudEventContextTenant",
@@ -13493,10 +13646,20 @@ __all__ = [
     "EventStreamCloudEventOrgMemberRoleAssignedObject",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectOrganization",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectRole",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleOwnerId1Enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType0Enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedObjectRoleType1Enum",
     "EventStreamCloudEventOrgMemberRoleAssignedObjectUser",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObject",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectOrganization",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRole",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleOwnerId1Enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType0Enum",
+    "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectRoleType1Enum",
     "EventStreamCloudEventOrgMemberRoleAssignedPreviousObjectUser",
     "EventStreamCloudEventOrgMemberRoleAssignedTypeEnum",
     "EventStreamCloudEventOrgMemberRoleDeleted",
@@ -13506,10 +13669,20 @@ __all__ = [
     "EventStreamCloudEventOrgMemberRoleDeletedObject",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectOrganization",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectRole",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId1Enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType0Enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType1Enum",
     "EventStreamCloudEventOrgMemberRoleDeletedObjectUser",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObject",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectOrganization",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRole",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleOwnerId1Enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType0Enum",
+    "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectRoleType1Enum",
     "EventStreamCloudEventOrgMemberRoleDeletedPreviousObjectUser",
     "EventStreamCloudEventOrgMemberRoleDeletedTypeEnum",
     "EventStreamCloudEventOrgUpdated",
@@ -13871,6 +14044,7 @@ __all__ = [
     "FedCmLoginPatch",
     "FlowAction",
     "FlowActionActivecampaign",
+    "FlowActionActivecampaignAction",
     "FlowActionActivecampaignListContacts",
     "FlowActionActivecampaignListContactsAction",
     "FlowActionActivecampaignListContactsParams",
@@ -13881,6 +14055,7 @@ __all__ = [
     "FlowActionActivecampaignUpsertContactParamsCustomFields",
     "FlowActionActivecampaignUpsertContactType",
     "FlowActionAirtable",
+    "FlowActionAirtableAction",
     "FlowActionAirtableCreateRecord",
     "FlowActionAirtableCreateRecordAction",
     "FlowActionAirtableCreateRecordParams",
@@ -13896,6 +14071,7 @@ __all__ = [
     "FlowActionAirtableUpdateRecordParamsFields",
     "FlowActionAirtableUpdateRecordType",
     "FlowActionAuth0",
+    "FlowActionAuth0Action",
     "FlowActionAuth0CreateUser",
     "FlowActionAuth0CreateUserAction",
     "FlowActionAuth0CreateUserParams",
@@ -13945,6 +14121,7 @@ __all__ = [
     "FlowActionBigqueryInsertRowsParamsData",
     "FlowActionBigqueryInsertRowsType",
     "FlowActionClearbit",
+    "FlowActionClearbitAction",
     "FlowActionClearbitFindCompany",
     "FlowActionClearbitFindCompanyAction",
     "FlowActionClearbitFindCompanyParams",
@@ -13960,6 +14137,7 @@ __all__ = [
     "FlowActionEmailVerifyEmailParamsRules",
     "FlowActionEmailVerifyEmailType",
     "FlowActionFlow",
+    "FlowActionFlowAction",
     "FlowActionFlowBooleanCondition",
     "FlowActionFlowBooleanConditionAction",
     "FlowActionFlowBooleanConditionParams",
@@ -14018,6 +14196,7 @@ __all__ = [
     "FlowActionHttpSendRequestParamsQueryParamsValue",
     "FlowActionHttpSendRequestType",
     "FlowActionHubspot",
+    "FlowActionHubspotAction",
     "FlowActionHubspotEnrollContact",
     "FlowActionHubspotEnrollContactAction",
     "FlowActionHubspotEnrollContactParams",
@@ -14033,6 +14212,7 @@ __all__ = [
     "FlowActionHubspotUpsertContactParamsProperty",
     "FlowActionHubspotUpsertContactType",
     "FlowActionJson",
+    "FlowActionJsonAction",
     "FlowActionJsonCreateJson",
     "FlowActionJsonCreateJsonAction",
     "FlowActionJsonCreateJsonParams",
@@ -14049,6 +14229,7 @@ __all__ = [
     "FlowActionJsonSerializeJsonParamsObjectObject",
     "FlowActionJsonSerializeJsonType",
     "FlowActionJwt",
+    "FlowActionJwtAction",
     "FlowActionJwtDecodeJwt",
     "FlowActionJwtDecodeJwtAction",
     "FlowActionJwtDecodeJwtParams",
@@ -14073,10 +14254,15 @@ __all__ = [
     "FlowActionMailjetSendEmail",
     "FlowActionMailjetSendEmailAction",
     "FlowActionMailjetSendEmailParams",
+    "FlowActionMailjetSendEmailParamsCc",
     "FlowActionMailjetSendEmailParamsContent",
+    "FlowActionMailjetSendEmailParamsRecipient",
+    "FlowActionMailjetSendEmailParamsSender",
     "FlowActionMailjetSendEmailParamsTemplateId",
+    "FlowActionMailjetSendEmailParamsType",
     "FlowActionMailjetSendEmailType",
     "FlowActionOtp",
+    "FlowActionOtpAction",
     "FlowActionOtpGenerateCode",
     "FlowActionOtpGenerateCodeAction",
     "FlowActionOtpGenerateCodeParams",
@@ -14087,6 +14273,7 @@ __all__ = [
     "FlowActionOtpVerifyCodeParamsCode",
     "FlowActionOtpVerifyCodeType",
     "FlowActionPipedrive",
+    "FlowActionPipedriveAction",
     "FlowActionPipedriveAddDeal",
     "FlowActionPipedriveAddDealAction",
     "FlowActionPipedriveAddDealParams",
@@ -14110,6 +14297,7 @@ __all__ = [
     "FlowActionPipedriveAddPersonParamsOwnerId",
     "FlowActionPipedriveAddPersonType",
     "FlowActionSalesforce",
+    "FlowActionSalesforceAction",
     "FlowActionSalesforceCreateLead",
     "FlowActionSalesforceCreateLeadAction",
     "FlowActionSalesforceCreateLeadParams",
@@ -14144,6 +14332,7 @@ __all__ = [
     "FlowActionSlackPostMessageParamsAttachmentField",
     "FlowActionSlackPostMessageType",
     "FlowActionStripe",
+    "FlowActionStripeAction",
     "FlowActionStripeAddTaxId",
     "FlowActionStripeAddTaxIdAction",
     "FlowActionStripeAddTaxIdParams",
@@ -14181,6 +14370,7 @@ __all__ = [
     "FlowActionTelegramSendMessageParams",
     "FlowActionTelegramSendMessageType",
     "FlowActionTwilio",
+    "FlowActionTwilioAction",
     "FlowActionTwilioMakeCall",
     "FlowActionTwilioMakeCallAction",
     "FlowActionTwilioMakeCallParams",
@@ -14189,6 +14379,7 @@ __all__ = [
     "FlowActionTwilioSendSmsAction",
     "FlowActionTwilioSendSmsParams",
     "FlowActionTwilioSendSmsType",
+    "FlowActionType",
     "FlowActionWhatsapp",
     "FlowActionWhatsappSendMessage",
     "FlowActionWhatsappSendMessageAction",
@@ -14198,6 +14389,7 @@ __all__ = [
     "FlowActionWhatsappSendMessageParamsType",
     "FlowActionWhatsappSendMessageType",
     "FlowActionXml",
+    "FlowActionXmlAction",
     "FlowActionXmlParseXml",
     "FlowActionXmlParseXmlAction",
     "FlowActionXmlParseXmlParams",
@@ -14246,6 +14438,7 @@ __all__ = [
     "FlowsVaultConnectionAppIdBigqueryEnum",
     "FlowsVaultConnectionAppIdClearbitEnum",
     "FlowsVaultConnectionAppIdDocusignEnum",
+    "FlowsVaultConnectionAppIdEnum",
     "FlowsVaultConnectionAppIdGoogleSheetsEnum",
     "FlowsVaultConnectionAppIdHttpEnum",
     "FlowsVaultConnectionAppIdHubspotEnum",
@@ -14292,6 +14485,7 @@ __all__ = [
     "FormBlockRichText",
     "FormBlockRichTextConfig",
     "FormBlockTypeDividerConst",
+    "FormBlockTypeEnum",
     "FormBlockTypeHtmlConst",
     "FormBlockTypeImageConst",
     "FormBlockTypeJumpButtonConst",
@@ -14301,6 +14495,7 @@ __all__ = [
     "FormBlockTypeRichTextConst",
     "FormComponent",
     "FormComponentCategoryBlockConst",
+    "FormComponentCategoryEnum",
     "FormComponentCategoryFieldConst",
     "FormComponentCategoryWidgetConst",
     "FormEndingNode",
@@ -14353,6 +14548,7 @@ __all__ = [
     "FormFieldPaymentConfigChargeOneOffOneOff",
     "FormFieldPaymentConfigChargeOneOffOneOffAmount",
     "FormFieldPaymentConfigChargeSubscription",
+    "FormFieldPaymentConfigChargeTypeEnum",
     "FormFieldPaymentConfigChargeTypeOneOffConst",
     "FormFieldPaymentConfigChargeTypeSubscriptionConst",
     "FormFieldPaymentConfigCredentials",
@@ -14375,6 +14571,7 @@ __all__ = [
     "FormFieldTypeDateConst",
     "FormFieldTypeDropdownConst",
     "FormFieldTypeEmailConst",
+    "FormFieldTypeEnum",
     "FormFieldTypeFileConst",
     "FormFieldTypeLegalConst",
     "FormFieldTypeNumberConst",
@@ -14400,6 +14597,7 @@ __all__ = [
     "FormNodeList",
     "FormNodeListNullable",
     "FormNodePointer",
+    "FormNodeTypeEnum",
     "FormNodeTypeFlowConst",
     "FormNodeTypeRouterConst",
     "FormNodeTypeStepConst",
@@ -14424,6 +14622,7 @@ __all__ = [
     "FormWidgetRecaptcha",
     "FormWidgetRecaptchaConfig",
     "FormWidgetTypeAuth0VerifiableCredentialsConst",
+    "FormWidgetTypeEnum",
     "FormWidgetTypeGMapsAddressConst",
     "FormWidgetTypeRecaptchaConst",
     "FormsRequestParametersHydrateEnum",
@@ -14542,7 +14741,6 @@ __all__ = [
     "GetUserGroupsPaginatedResponseContent",
     "GetUserResponseContent",
     "GetVariationResponseContent",
-    "GetVerifiableCredentialTemplateResponseContent",
     "GetWebtaskResponseContent",
     "GoogleAccountLinkingConfiguration",
     "GoogleAccountLinkingConfigurationCreate",
@@ -14668,7 +14866,6 @@ __all__ = [
     "ListUserSessionsPaginatedResponseContent",
     "ListUsersOffsetPaginatedResponseContent",
     "ListVariationsResponseContent",
-    "ListVerifiableCredentialTemplatesPaginatedResponseContent",
     "ListWorkloadIdentityIssuersPaginatedResponseContent",
     "Log",
     "LogDate",
@@ -14717,9 +14914,6 @@ __all__ = [
     "LogStreamSumoEnum",
     "LogStreamSumoResponseSchema",
     "LogStreamSumoSink",
-    "MdlPresentationProperties",
-    "MdlPresentationRequest",
-    "MdlPresentationRequestProperties",
     "MetricStreamDestinationPatch",
     "MetricStreamMetricTypeEnum",
     "MetricStreamResponse",
@@ -15284,7 +15478,6 @@ __all__ = [
     "UpdateUserResponseContent",
     "UpdateVariationOverridesMap",
     "UpdateVariationResponseContent",
-    "UpdateVerifiableCredentialTemplateResponseContent",
     "UserAppMetadataSchema",
     "UserAttributeProfile",
     "UserAttributeProfileId",
@@ -15337,7 +15530,6 @@ __all__ = [
     "ValidateExperimentResponseContent",
     "Variation",
     "VariationOverridesMap",
-    "VerifiableCredentialTemplateResponse",
     "VerificationMethodEnum",
     "VerifyCustomDomainResponseContent",
     "VerifyEmailTicketResponseContent",

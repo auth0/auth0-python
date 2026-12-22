@@ -60,7 +60,6 @@ if typing.TYPE_CHECKING:
     from .user_blocks.client import AsyncUserBlocksClient, UserBlocksClient
     from .user_grants.client import AsyncUserGrantsClient, UserGrantsClient
     from .users.client import AsyncUsersClient, UsersClient
-    from .verifiable_credentials.client import AsyncVerifiableCredentialsClient, VerifiableCredentialsClient
     from .workload_identity_issuers.client import AsyncWorkloadIdentityIssuersClient, WorkloadIdentityIssuersClient
 
 
@@ -211,7 +210,6 @@ class Auth0:
         self._keys: typing.Optional[KeysClient] = None
         self._risk_assessments: typing.Optional[RiskAssessmentsClient] = None
         self._tenants: typing.Optional[TenantsClient] = None
-        self._verifiable_credentials: typing.Optional[VerifiableCredentialsClient] = None
 
     @property
     def actions(self):
@@ -621,14 +619,6 @@ class Auth0:
             self._tenants = TenantsClient(client_wrapper=self._client_wrapper)
         return self._tenants
 
-    @property
-    def verifiable_credentials(self):
-        if self._verifiable_credentials is None:
-            from .verifiable_credentials.client import VerifiableCredentialsClient  # noqa: E402
-
-            self._verifiable_credentials = VerifiableCredentialsClient(client_wrapper=self._client_wrapper)
-        return self._verifiable_credentials
-
 
 def _make_default_async_client(
     timeout: typing.Optional[float],
@@ -798,7 +788,6 @@ class AsyncAuth0:
         self._keys: typing.Optional[AsyncKeysClient] = None
         self._risk_assessments: typing.Optional[AsyncRiskAssessmentsClient] = None
         self._tenants: typing.Optional[AsyncTenantsClient] = None
-        self._verifiable_credentials: typing.Optional[AsyncVerifiableCredentialsClient] = None
 
     @property
     def actions(self):
@@ -1207,14 +1196,6 @@ class AsyncAuth0:
 
             self._tenants = AsyncTenantsClient(client_wrapper=self._client_wrapper)
         return self._tenants
-
-    @property
-    def verifiable_credentials(self):
-        if self._verifiable_credentials is None:
-            from .verifiable_credentials.client import AsyncVerifiableCredentialsClient  # noqa: E402
-
-            self._verifiable_credentials = AsyncVerifiableCredentialsClient(client_wrapper=self._client_wrapper)
-        return self._verifiable_credentials
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: Auth0Environment) -> str:

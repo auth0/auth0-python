@@ -8,7 +8,12 @@ from .connection_attribute_map_oidc import ConnectionAttributeMapOidc
 from .connection_discovery_url import ConnectionDiscoveryUrl
 from .connection_options_common import ConnectionOptionsCommon
 from .connection_options_common_oidc import ConnectionOptionsCommonOidc
+from .connection_require_userinfo_encrypted_response import ConnectionRequireUserinfoEncryptedResponse
+from .connection_require_userinfo_signed_response import ConnectionRequireUserinfoSignedResponse
 from .connection_type_enum_oidc import ConnectionTypeEnumOidc
+from .connection_userinfo_encrypted_response_alg_enum import ConnectionUserinfoEncryptedResponseAlgEnum
+from .connection_userinfo_encrypted_response_encs import ConnectionUserinfoEncryptedResponseEncs
+from .connection_userinfo_signed_response_algs import ConnectionUserinfoSignedResponseAlgs
 
 
 class ConnectionOptionsOidc(ConnectionOptionsCommonOidc, ConnectionOptionsCommon):
@@ -18,7 +23,12 @@ class ConnectionOptionsOidc(ConnectionOptionsCommonOidc, ConnectionOptionsCommon
 
     attribute_map: typing.Optional[ConnectionAttributeMapOidc] = None
     discovery_url: typing.Optional[ConnectionDiscoveryUrl] = None
+    require_userinfo_encrypted_response: typing.Optional[ConnectionRequireUserinfoEncryptedResponse] = None
+    require_userinfo_signed_response: typing.Optional[ConnectionRequireUserinfoSignedResponse] = None
     type: typing.Optional[ConnectionTypeEnumOidc] = None
+    userinfo_encrypted_response_alg: typing.Optional[ConnectionUserinfoEncryptedResponseAlgEnum] = None
+    userinfo_encrypted_response_encs: typing.Optional[ConnectionUserinfoEncryptedResponseEncs] = None
+    userinfo_signed_response_algs: typing.Optional[ConnectionUserinfoSignedResponseAlgs] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

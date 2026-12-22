@@ -4,6 +4,12 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .event_stream_cloud_event_org_member_role_deleted_object_role_owner_id import (
+    EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId,
+)
+from .event_stream_cloud_event_org_member_role_deleted_object_role_type import (
+    EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType,
+)
 
 
 class EventStreamCloudEventOrgMemberRoleDeletedObjectRole(UniversalBaseModel):
@@ -20,6 +26,9 @@ class EventStreamCloudEventOrgMemberRoleDeletedObjectRole(UniversalBaseModel):
     """
     The name of the role.
     """
+
+    type: typing.Optional[EventStreamCloudEventOrgMemberRoleDeletedObjectRoleType] = None
+    owner_id: typing.Optional[EventStreamCloudEventOrgMemberRoleDeletedObjectRoleOwnerId] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

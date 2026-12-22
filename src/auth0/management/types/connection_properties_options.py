@@ -13,6 +13,8 @@ from .connection_custom_scripts import ConnectionCustomScripts
 from .connection_dpop_signing_alg_enum import ConnectionDpopSigningAlgEnum
 from .connection_enable_pushed_authorization_requests import ConnectionEnablePushedAuthorizationRequests
 from .connection_gateway_authentication import ConnectionGatewayAuthentication
+from .connection_id_token_encrypted_response_alg_enum import ConnectionIdTokenEncryptedResponseAlgEnum
+from .connection_id_token_encrypted_response_encs import ConnectionIdTokenEncryptedResponseEncs
 from .connection_id_token_session_expiry_supported import ConnectionIdTokenSessionExpirySupported
 from .connection_id_token_signed_response_algs import ConnectionIdTokenSignedResponseAlgs
 from .connection_identifier_precedence_enum import ConnectionIdentifierPrecedenceEnum
@@ -25,6 +27,9 @@ from .connection_password_no_personal_info_options import ConnectionPasswordNoPe
 from .connection_password_options import ConnectionPasswordOptions
 from .connection_password_policy_enum import ConnectionPasswordPolicyEnum
 from .connection_pushed_authorization_request_endpoint import ConnectionPushedAuthorizationRequestEndpoint
+from .connection_require_id_token_encrypted_response import ConnectionRequireIdTokenEncryptedResponse
+from .connection_require_userinfo_encrypted_response import ConnectionRequireUserinfoEncryptedResponse
+from .connection_require_userinfo_signed_response import ConnectionRequireUserinfoSignedResponse
 from .connection_set_user_root_attributes_enum import ConnectionSetUserRootAttributesEnum
 from .connection_thumbprints import ConnectionThumbprints
 from .connection_thumbprints_sha_384 import ConnectionThumbprintsSha384
@@ -33,6 +38,9 @@ from .connection_token_endpoint_auth_signing_alg_enum import ConnectionTokenEndp
 from .connection_token_endpoint_jwtca_aud_format_enum_oidc import ConnectionTokenEndpointJwtcaAudFormatEnumOidc
 from .connection_upstream_params import ConnectionUpstreamParams
 from .connection_use_oauth_spec_scope import ConnectionUseOauthSpecScope
+from .connection_userinfo_encrypted_response_alg_enum import ConnectionUserinfoEncryptedResponseAlgEnum
+from .connection_userinfo_encrypted_response_encs import ConnectionUserinfoEncryptedResponseEncs
+from .connection_userinfo_signed_response_algs import ConnectionUserinfoSignedResponseAlgs
 from .connection_validation_options import ConnectionValidationOptions
 from .connections_discovery_url import ConnectionsDiscoveryUrl
 from .connections_oidc_metadata import ConnectionsOidcMetadata
@@ -113,6 +121,14 @@ class ConnectionPropertiesOptions(UniversalBaseModel):
     assertion_decryption_settings: typing.Optional[ConnectionAssertionDecryptionSettings] = None
     id_token_signed_response_algs: typing.Optional[ConnectionIdTokenSignedResponseAlgs] = None
     dpop_signing_alg: typing.Optional[ConnectionDpopSigningAlgEnum] = None
+    id_token_encrypted_response_alg: typing.Optional[ConnectionIdTokenEncryptedResponseAlgEnum] = None
+    id_token_encrypted_response_encs: typing.Optional[ConnectionIdTokenEncryptedResponseEncs] = None
+    require_id_token_encrypted_response: typing.Optional[ConnectionRequireIdTokenEncryptedResponse] = None
+    require_userinfo_encrypted_response: typing.Optional[ConnectionRequireUserinfoEncryptedResponse] = None
+    require_userinfo_signed_response: typing.Optional[ConnectionRequireUserinfoSignedResponse] = None
+    userinfo_encrypted_response_alg: typing.Optional[ConnectionUserinfoEncryptedResponseAlgEnum] = None
+    userinfo_encrypted_response_encs: typing.Optional[ConnectionUserinfoEncryptedResponseEncs] = None
+    userinfo_signed_response_algs: typing.Optional[ConnectionUserinfoSignedResponseAlgs] = None
     enable_pushed_authorization_requests: typing.Optional[ConnectionEnablePushedAuthorizationRequests] = None
     pushed_authorization_request_endpoint: typing.Optional[ConnectionPushedAuthorizationRequestEndpoint] = None
     token_endpoint_auth_method: typing.Optional[ConnectionTokenEndpointAuthMethodEnum] = None
