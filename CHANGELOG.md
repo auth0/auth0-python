@@ -1,5 +1,59 @@
 # Change Log
 
+## [6.12.1](https://github.com/auth0/auth0-python/tree/6.12.1) (2026-12-17)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.12.0...6.12.1)
+
+**Fixed**
+- `JwksFetcher`, the sync fetcher behind `TokenVerifier` and `AsymmetricSignatureVerifier`, now sends the SDK `Auth0-Client` and `User-Agent` headers on the JWKS request, the same values `AsyncJwksFetcher` sends. Before, it fetched the key list with neither header. Caching, error handling, and the timeout are unchanged [\#932](https://github.com/auth0/auth0-python/pull/932) ([frederikprijck](https://github.com/frederikprijck))
+
+## [6.12.0](https://github.com/auth0/auth0-python/tree/6.12.0) (2026-12-09)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.11.0...6.12.0)
+
+⚠️ **Breaking Changes**
+- `client.branding.phone.templates.reset()` no longer takes a `request` argument and `ResetPhoneTemplateRequestContent` is removed. Calls that pass `request=` raise `TypeError`, so call `reset(id)` instead. The response of `client.organizations.client_grants.create()` returns `grant_id` where it returned `id`, so code that reads `.id` must read `.grant_id`. `subject_type` is now required on that response and on `OrganizationClientGrant`, and `created_at` and `updated_at` are now required on phone template responses, including the reset response. A response without these fields fails validation. `displayName` on branding theme responses is now `Optional[str]`, so type checkers flag code that treats it as `str` [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- `client.metric_streams` with `list()`, `create()`, `get()`, `update()`, and `delete()`. A stream subscribes to `auth0.api_request.count` and delivers to a Datadog, OTLP, or CloudWatch destination, and can be `enabled` or `disabled`. `client.workload_identity_issuers` with `list()`, `create()`, `get()`, `update()`, and `delete()`, where an issuer has an `issuer` URL, a `jwks_uri`, and claim `mappings`. `workload_federation` inside `client_authentication_methods` on `client.clients.create()` and `update()` and in client responses, plus a `workload_identity_issuer_id` filter on `client.clients.list()`. `client.organization_templates` with `list()`, `create()`, `get()`, `update()`, and `list_organizations()`, and `client.organizations.organization_template` with `get()`, `assign_organization_template()`, and `unassign_organization_template()`. `domain_aliases_config` on `client.connection_profiles.create()` and `update()` and in connection profile responses, whose `domain_verification` is `none`, `optional`, or `required`. The event types `organization.client.added`, `organization.client.removed`, `organization.client.updated`, `role.created`, `role.updated`, `role.deleted`, `user.role.assigned`, and `user.role.deleted` with typed payload models, and `is_app_entitlement_active` on organization event payloads. `total_is_capped` on `client.roles.list()` responses, where `true` means `total` is a lower bound. Scopes for workload identity issuers and organization templates, the `page:component:auth0:my_organization:sso_provider_management` page component type, and the exported `Webtask` and related response models. `ManagementClient` and `AsyncManagementClient` expose `metric_streams`, `organization_templates`, and `workload_identity_issuers` [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- `client.agents.read()`, `client.attack_protection.captcha.update()`, and `client.attack_protection.phone_provider_protection.patch()` now raise `BadRequestError` on a 400 response. The `allow_legacy_delegation_grant_types` tenant flag is documented as deprecated and as limited to first-party applications [\#918](https://github.com/auth0/auth0-python/pull/918) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Fixed**
+- `JwksFetcher` and `AsyncJwksFetcher` now ignore keys in the JWKS whose `kty` is not `RSA`. Before, a JWKS that also contained a key of another type, such as `EC`, made `TokenVerifier` fail for every token with a PyJWT `InvalidKeyError`. Requesting the key id of a skipped key raises `TokenValidationError` [\#917](https://github.com/auth0/auth0-python/pull/917) ([frederikprijck](https://github.com/frederikprijck))
+
+## [6.11.0](https://github.com/auth0/auth0-python/tree/6.11.0) (2026-11-23)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.10.0...6.11.0)
+
+⚠️ **Breaking Changes**
+- `genai_trial` removed from the tenant settings flags. Reading `flags.genai_trial` raises `AttributeError` when the response does not include it. Use `getattr(flags, "genai_trial", None)` if you still read it [\#913](https://github.com/auth0/auth0-python/pull/913) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- `okta_oin_listing_url` on client `express_configuration` in `client.clients.create()` and `update()` and in client responses. `universal_logout_config` on `client.self_service_profiles.sso_ticket.create()`, whose required `allow_configuration` boolean lets the end user set up Universal Logout during the self-service enterprise configuration flow. `google_account_linking` with `allow_streamlined_linking` on `client.clients.create()` and `update()` and in client responses. `key_use` on `client.connections.keys.create()` and `rotate()`, set to `encryption` to provision or rotate an encryption key on OIDC and Okta connections, with signing as the default. Password dictionary `match_type` (`exact` or `substring`), `client_id` and `allowed_audiences` on connection options, the `ES256` and `PS384` client credential algorithms, the `model_context_protocol_server` resource server type, the `agent_gateway.authentication.fail`, `agent_gateway.operation.fail`, and `agent_gateway.operation.success` log stream filter groups, and the exported `IncludeUserProfileSizeHeaderEnum` type [\#913](https://github.com/auth0/auth0-python/pull/913) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- `credentials` is now optional on `client.emails.provider.create()`, and calls that pass it keep working. Connection key methods and models now describe both signing and encryption keys, and `include_totals` on `client.users.groups.get()` notes that the returned total reflects at most 1,000 results. These description updates do not change behavior [\#913](https://github.com/auth0/auth0-python/pull/913) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+## [6.10.0](https://github.com/auth0/auth0-python/tree/6.10.0) (2026-11-13)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.9.0...6.10.0)
+
+**Added**
+- Typed `signup_behavior` field (`allow` or `block`) on the passkey authentication method of a connection, matching the password authentication method. The field sits under `authentication_methods.passkey` in the connection `options` accepted by `client.connections.create()` and `update()`. `pending-consent` added to the known screen group names used by prompt rendering and ACUL screen settings [\#911](https://github.com/auth0/auth0-python/pull/911) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- Updated the `oidc_support` descriptions on clients and client profiles, and the `report_to_group` description for CSP reporting, for improved clarity. Description changes only, with no change in behavior [\#911](https://github.com/auth0/auth0-python/pull/911) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+## [6.9.0](https://github.com/auth0/auth0-python/tree/6.9.0) (2026-11-04)
+[Full Changelog](https://github.com/auth0/auth0-python/compare/6.8.0...6.9.0)
+
+⚠️ **Breaking Changes**
+- `management.attack_protection.captcha_policies` removed along with its policy, match, and action models and the per-provider action settings for Arkose, hCaptcha, Friendly CAPTCHA, reCAPTCHA Enterprise, reCAPTCHA v2, Simple CAPTCHA, and auth challenge. Code that accesses it now raises `AttributeError`, and there is no replacement in this release. `management.experimentation.experiments.create()` now requires `allocation_strategy`, so calls that omit it raise `TypeError`. Pass it explicitly, for example `allocation_strategy="percentage"` [\#905](https://github.com/auth0/auth0-python/pull/905) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Added**
+- Portals client (`management.portals.list()`, `create()`, `get()`, `update()`, `delete()`), user consent signing key management (`management.users.list_consent_signing_keys()`, `get_consent_signing_key()`, `delete_consent_signing_key()`), resource server `type` on `create()` and `update()` and in responses, `agent_subject_claims` on resource servers, `oidc_support` on client responses and client profiles, database connection `options.otp_settings` for email and phone OTP length and expiry, SAML connection cross-app access requesting app with client credentials and token endpoint settings, a `status` filter on `management.experimentation.segments.list()`, a `transaction` context on event stream cloud events, and `agent_id` on client search results [\#905](https://github.com/auth0/auth0-python/pull/905) ([fern-api[bot]](https://github.com/apps/fern-api))
+
+**Changed**
+- `UpdateVariationOverridesMap` now accepts `None`. Top-level keys merge into the stored overrides, a `null` value removes a key, and `None` or `{}` clears all overrides. The tenant settings flag `dashboard_insights_view` is documented as deprecated with no effect. `is_valid` on experiment responses is documented as the state at the last update, which can lag later changes [\#905](https://github.com/auth0/auth0-python/pull/905) ([fern-api[bot]](https://github.com/apps/fern-api))
+
 ## [6.8.0](https://github.com/auth0/auth0-python/tree/6.8.0) (2026-10-14)
 [Full Changelog](https://github.com/auth0/auth0-python/compare/6.7.0...6.8.0)
 

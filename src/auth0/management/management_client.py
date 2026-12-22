@@ -9,10 +9,9 @@ import re
 from json import dumps
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Union
 
-from .core.request_options import RequestOptions
-
 import httpx
 from .client import AsyncAuth0, Auth0
+from .core.request_options import RequestOptions
 from .token_provider import TokenProvider
 
 CUSTOM_DOMAIN_HEADER = "Auth0-Custom-Domain"
@@ -70,7 +69,7 @@ def CustomDomainHeader(domain: str) -> RequestOptions:
 
 if TYPE_CHECKING:
     from .actions.client import ActionsClient, AsyncActionsClient
-    from .agents.client import AsyncAgentsClient, AgentsClient
+    from .agents.client import AgentsClient, AsyncAgentsClient
     from .anomaly.client import AnomalyClient, AsyncAnomalyClient
     from .attack_protection.client import AsyncAttackProtectionClient, AttackProtectionClient
     from .branding.client import AsyncBrandingClient, BrandingClient
@@ -95,8 +94,11 @@ if TYPE_CHECKING:
     from .keys.client import AsyncKeysClient, KeysClient
     from .log_streams.client import AsyncLogStreamsClient, LogStreamsClient
     from .logs.client import AsyncLogsClient, LogsClient
+    from .metric_streams.client import AsyncMetricStreamsClient, MetricStreamsClient
     from .network_acls.client import AsyncNetworkAclsClient, NetworkAclsClient
+    from .organization_templates.client import AsyncOrganizationTemplatesClient, OrganizationTemplatesClient
     from .organizations.client import AsyncOrganizationsClient, OrganizationsClient
+    from .portals.client import AsyncPortalsClient, PortalsClient
     from .prompts.client import AsyncPromptsClient, PromptsClient
     from .rate_limit_policies.client import AsyncRateLimitPoliciesClient, RateLimitPoliciesClient
     from .refresh_tokens.client import AsyncRefreshTokensClient, RefreshTokensClient
@@ -117,6 +119,7 @@ if TYPE_CHECKING:
     from .user_grants.client import AsyncUserGrantsClient, UserGrantsClient
     from .users.client import AsyncUsersClient, UsersClient
     from .verifiable_credentials.client import AsyncVerifiableCredentialsClient, VerifiableCredentialsClient
+    from .workload_identity_issuers.client import AsyncWorkloadIdentityIssuersClient, WorkloadIdentityIssuersClient
 
 
 class ManagementClient:
@@ -340,12 +343,24 @@ class ManagementClient:
         return self._api.logs
 
     @property
+    def metric_streams(self) -> "MetricStreamsClient":
+        return self._api.metric_streams
+
+    @property
     def network_acls(self) -> "NetworkAclsClient":
         return self._api.network_acls
 
     @property
+    def organization_templates(self) -> "OrganizationTemplatesClient":
+        return self._api.organization_templates
+
+    @property
     def organizations(self) -> "OrganizationsClient":
         return self._api.organizations
+
+    @property
+    def portals(self) -> "PortalsClient":
+        return self._api.portals
 
     @property
     def prompts(self) -> "PromptsClient":
@@ -426,6 +441,10 @@ class ManagementClient:
     @property
     def verifiable_credentials(self) -> "VerifiableCredentialsClient":
         return self._api.verifiable_credentials
+
+    @property
+    def workload_identity_issuers(self) -> "WorkloadIdentityIssuersClient":
+        return self._api.workload_identity_issuers
 
 
 class AsyncManagementClient:
@@ -652,12 +671,24 @@ class AsyncManagementClient:
         return self._api.logs
 
     @property
+    def metric_streams(self) -> "AsyncMetricStreamsClient":
+        return self._api.metric_streams
+
+    @property
     def network_acls(self) -> "AsyncNetworkAclsClient":
         return self._api.network_acls
 
     @property
+    def organization_templates(self) -> "AsyncOrganizationTemplatesClient":
+        return self._api.organization_templates
+
+    @property
     def organizations(self) -> "AsyncOrganizationsClient":
         return self._api.organizations
+
+    @property
+    def portals(self) -> "AsyncPortalsClient":
+        return self._api.portals
 
     @property
     def prompts(self) -> "AsyncPromptsClient":
@@ -738,3 +769,7 @@ class AsyncManagementClient:
     @property
     def verifiable_credentials(self) -> "AsyncVerifiableCredentialsClient":
         return self._api.verifiable_credentials
+
+    @property
+    def workload_identity_issuers(self) -> "AsyncWorkloadIdentityIssuersClient":
+        return self._api.workload_identity_issuers

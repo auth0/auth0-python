@@ -22,6 +22,7 @@ from ..types.connection_name_prefix_template import ConnectionNamePrefixTemplate
 from ..types.connection_profile import ConnectionProfile
 from ..types.connection_profile_config import ConnectionProfileConfig
 from ..types.connection_profile_cross_app_access_resource_app import ConnectionProfileCrossAppAccessResourceApp
+from ..types.connection_profile_domain_aliases_config import ConnectionProfileDomainAliasesConfig
 from ..types.connection_profile_enabled_features import ConnectionProfileEnabledFeatures
 from ..types.connection_profile_name import ConnectionProfileName
 from ..types.connection_profile_organization import ConnectionProfileOrganization
@@ -159,6 +160,7 @@ class RawConnectionProfilesClient:
         connection_config: typing.Optional[ConnectionProfileConfig] = OMIT,
         strategy_overrides: typing.Optional[ConnectionProfileStrategyOverrides] = OMIT,
         provisioning: typing.Optional[ConnectionProfileProvisioning] = OMIT,
+        domain_aliases_config: typing.Optional[ConnectionProfileDomainAliasesConfig] = OMIT,
         cross_app_access_resource_app: typing.Optional[ConnectionProfileCrossAppAccessResourceApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CreateConnectionProfileResponseContent]:
@@ -180,6 +182,8 @@ class RawConnectionProfilesClient:
         strategy_overrides : typing.Optional[ConnectionProfileStrategyOverrides]
 
         provisioning : typing.Optional[ConnectionProfileProvisioning]
+
+        domain_aliases_config : typing.Optional[ConnectionProfileDomainAliasesConfig]
 
         cross_app_access_resource_app : typing.Optional[ConnectionProfileCrossAppAccessResourceApp]
 
@@ -209,6 +213,9 @@ class RawConnectionProfilesClient:
                 ),
                 "provisioning": convert_and_respect_annotation_metadata(
                     object_=provisioning, annotation=ConnectionProfileProvisioning, direction="write"
+                ),
+                "domain_aliases_config": convert_and_respect_annotation_metadata(
+                    object_=domain_aliases_config, annotation=ConnectionProfileDomainAliasesConfig, direction="write"
                 ),
                 "cross_app_access_resource_app": convert_and_respect_annotation_metadata(
                     object_=cross_app_access_resource_app,
@@ -620,6 +627,7 @@ class RawConnectionProfilesClient:
         connection_config: typing.Optional[ConnectionProfileConfig] = OMIT,
         strategy_overrides: typing.Optional[ConnectionProfileStrategyOverrides] = OMIT,
         provisioning: typing.Optional[ConnectionProfileProvisioning] = OMIT,
+        domain_aliases_config: typing.Optional[ConnectionProfileDomainAliasesConfig] = OMIT,
         cross_app_access_resource_app: typing.Optional[ConnectionProfileCrossAppAccessResourceApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdateConnectionProfileResponseContent]:
@@ -644,6 +652,8 @@ class RawConnectionProfilesClient:
         strategy_overrides : typing.Optional[ConnectionProfileStrategyOverrides]
 
         provisioning : typing.Optional[ConnectionProfileProvisioning]
+
+        domain_aliases_config : typing.Optional[ConnectionProfileDomainAliasesConfig]
 
         cross_app_access_resource_app : typing.Optional[ConnectionProfileCrossAppAccessResourceApp]
 
@@ -673,6 +683,9 @@ class RawConnectionProfilesClient:
                 ),
                 "provisioning": convert_and_respect_annotation_metadata(
                     object_=provisioning, annotation=ConnectionProfileProvisioning, direction="write"
+                ),
+                "domain_aliases_config": convert_and_respect_annotation_metadata(
+                    object_=domain_aliases_config, annotation=ConnectionProfileDomainAliasesConfig, direction="write"
                 ),
                 "cross_app_access_resource_app": convert_and_respect_annotation_metadata(
                     object_=cross_app_access_resource_app,
@@ -884,6 +897,7 @@ class AsyncRawConnectionProfilesClient:
         connection_config: typing.Optional[ConnectionProfileConfig] = OMIT,
         strategy_overrides: typing.Optional[ConnectionProfileStrategyOverrides] = OMIT,
         provisioning: typing.Optional[ConnectionProfileProvisioning] = OMIT,
+        domain_aliases_config: typing.Optional[ConnectionProfileDomainAliasesConfig] = OMIT,
         cross_app_access_resource_app: typing.Optional[ConnectionProfileCrossAppAccessResourceApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CreateConnectionProfileResponseContent]:
@@ -905,6 +919,8 @@ class AsyncRawConnectionProfilesClient:
         strategy_overrides : typing.Optional[ConnectionProfileStrategyOverrides]
 
         provisioning : typing.Optional[ConnectionProfileProvisioning]
+
+        domain_aliases_config : typing.Optional[ConnectionProfileDomainAliasesConfig]
 
         cross_app_access_resource_app : typing.Optional[ConnectionProfileCrossAppAccessResourceApp]
 
@@ -934,6 +950,9 @@ class AsyncRawConnectionProfilesClient:
                 ),
                 "provisioning": convert_and_respect_annotation_metadata(
                     object_=provisioning, annotation=ConnectionProfileProvisioning, direction="write"
+                ),
+                "domain_aliases_config": convert_and_respect_annotation_metadata(
+                    object_=domain_aliases_config, annotation=ConnectionProfileDomainAliasesConfig, direction="write"
                 ),
                 "cross_app_access_resource_app": convert_and_respect_annotation_metadata(
                     object_=cross_app_access_resource_app,
@@ -1347,6 +1366,7 @@ class AsyncRawConnectionProfilesClient:
         connection_config: typing.Optional[ConnectionProfileConfig] = OMIT,
         strategy_overrides: typing.Optional[ConnectionProfileStrategyOverrides] = OMIT,
         provisioning: typing.Optional[ConnectionProfileProvisioning] = OMIT,
+        domain_aliases_config: typing.Optional[ConnectionProfileDomainAliasesConfig] = OMIT,
         cross_app_access_resource_app: typing.Optional[ConnectionProfileCrossAppAccessResourceApp] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdateConnectionProfileResponseContent]:
@@ -1371,6 +1391,8 @@ class AsyncRawConnectionProfilesClient:
         strategy_overrides : typing.Optional[ConnectionProfileStrategyOverrides]
 
         provisioning : typing.Optional[ConnectionProfileProvisioning]
+
+        domain_aliases_config : typing.Optional[ConnectionProfileDomainAliasesConfig]
 
         cross_app_access_resource_app : typing.Optional[ConnectionProfileCrossAppAccessResourceApp]
 
@@ -1400,6 +1422,9 @@ class AsyncRawConnectionProfilesClient:
                 ),
                 "provisioning": convert_and_respect_annotation_metadata(
                     object_=provisioning, annotation=ConnectionProfileProvisioning, direction="write"
+                ),
+                "domain_aliases_config": convert_and_respect_annotation_metadata(
+                    object_=domain_aliases_config, annotation=ConnectionProfileDomainAliasesConfig, direction="write"
                 ),
                 "cross_app_access_resource_app": convert_and_respect_annotation_metadata(
                     object_=cross_app_access_resource_app,

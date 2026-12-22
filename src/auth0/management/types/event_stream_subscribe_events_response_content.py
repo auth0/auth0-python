@@ -18,6 +18,9 @@ from .event_stream_cloud_event_group_member_deleted_cloud_event import EventStre
 from .event_stream_cloud_event_group_role_assigned_cloud_event import EventStreamCloudEventGroupRoleAssignedCloudEvent
 from .event_stream_cloud_event_group_role_deleted_cloud_event import EventStreamCloudEventGroupRoleDeletedCloudEvent
 from .event_stream_cloud_event_group_updated_cloud_event import EventStreamCloudEventGroupUpdatedCloudEvent
+from .event_stream_cloud_event_org_client_added_cloud_event import EventStreamCloudEventOrgClientAddedCloudEvent
+from .event_stream_cloud_event_org_client_removed_cloud_event import EventStreamCloudEventOrgClientRemovedCloudEvent
+from .event_stream_cloud_event_org_client_updated_cloud_event import EventStreamCloudEventOrgClientUpdatedCloudEvent
 from .event_stream_cloud_event_org_connection_added_cloud_event import EventStreamCloudEventOrgConnectionAddedCloudEvent
 from .event_stream_cloud_event_org_connection_removed_cloud_event import (
     EventStreamCloudEventOrgConnectionRemovedCloudEvent,
@@ -42,8 +45,13 @@ from .event_stream_cloud_event_org_member_role_deleted_cloud_event import (
     EventStreamCloudEventOrgMemberRoleDeletedCloudEvent,
 )
 from .event_stream_cloud_event_org_updated_cloud_event import EventStreamCloudEventOrgUpdatedCloudEvent
+from .event_stream_cloud_event_role_created_cloud_event import EventStreamCloudEventRoleCreatedCloudEvent
+from .event_stream_cloud_event_role_deleted_cloud_event import EventStreamCloudEventRoleDeletedCloudEvent
+from .event_stream_cloud_event_role_updated_cloud_event import EventStreamCloudEventRoleUpdatedCloudEvent
 from .event_stream_cloud_event_user_created_cloud_event import EventStreamCloudEventUserCreatedCloudEvent
 from .event_stream_cloud_event_user_deleted_cloud_event import EventStreamCloudEventUserDeletedCloudEvent
+from .event_stream_cloud_event_user_role_assigned_cloud_event import EventStreamCloudEventUserRoleAssignedCloudEvent
+from .event_stream_cloud_event_user_role_deleted_cloud_event import EventStreamCloudEventUserRoleDeletedCloudEvent
 from .event_stream_cloud_event_user_updated_cloud_event import EventStreamCloudEventUserUpdatedCloudEvent
 
 
@@ -226,6 +234,63 @@ class EventStreamSubscribeEventsResponseContent_GroupUpdated(UniversalBaseModel)
     type: typing.Literal["group.updated"] = "group.updated"
     offset: str
     event: EventStreamCloudEventGroupUpdatedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_OrganizationClientAdded(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["organization.client.added"] = "organization.client.added"
+    offset: str
+    event: EventStreamCloudEventOrgClientAddedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_OrganizationClientRemoved(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["organization.client.removed"] = "organization.client.removed"
+    offset: str
+    event: EventStreamCloudEventOrgClientRemovedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_OrganizationClientUpdated(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["organization.client.updated"] = "organization.client.updated"
+    offset: str
+    event: EventStreamCloudEventOrgClientUpdatedCloudEvent
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -465,6 +530,63 @@ class EventStreamSubscribeEventsResponseContent_OrganizationUpdated(UniversalBas
             extra = pydantic.Extra.allow
 
 
+class EventStreamSubscribeEventsResponseContent_RoleCreated(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["role.created"] = "role.created"
+    offset: str
+    event: EventStreamCloudEventRoleCreatedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_RoleDeleted(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["role.deleted"] = "role.deleted"
+    offset: str
+    event: EventStreamCloudEventRoleDeletedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_RoleUpdated(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["role.updated"] = "role.updated"
+    offset: str
+    event: EventStreamCloudEventRoleUpdatedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
 class EventStreamSubscribeEventsResponseContent_UserCreated(UniversalBaseModel):
     """
     The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
@@ -492,6 +614,44 @@ class EventStreamSubscribeEventsResponseContent_UserDeleted(UniversalBaseModel):
     type: typing.Literal["user.deleted"] = "user.deleted"
     offset: str
     event: EventStreamCloudEventUserDeletedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_UserRoleAssigned(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["user.role.assigned"] = "user.role.assigned"
+    offset: str
+    event: EventStreamCloudEventUserRoleAssignedCloudEvent
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
+
+
+class EventStreamSubscribeEventsResponseContent_UserRoleDeleted(UniversalBaseModel):
+    """
+    The JSON payload delivered in each SSE data line. The type field is injected from the SSE event field by the SDK. Discriminated by type: an event type name for events, "error" for errors, and "offset-only" for cursor-only heartbeats.
+    """
+
+    type: typing.Literal["user.role.deleted"] = "user.role.deleted"
+    offset: str
+    event: EventStreamCloudEventUserRoleDeletedCloudEvent
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -570,6 +730,9 @@ EventStreamSubscribeEventsResponseContent = typing_extensions.Annotated[
         EventStreamSubscribeEventsResponseContent_GroupRoleAssigned,
         EventStreamSubscribeEventsResponseContent_GroupRoleDeleted,
         EventStreamSubscribeEventsResponseContent_GroupUpdated,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientAdded,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientRemoved,
+        EventStreamSubscribeEventsResponseContent_OrganizationClientUpdated,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionAdded,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionRemoved,
         EventStreamSubscribeEventsResponseContent_OrganizationConnectionUpdated,
@@ -582,8 +745,13 @@ EventStreamSubscribeEventsResponseContent = typing_extensions.Annotated[
         EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleAssigned,
         EventStreamSubscribeEventsResponseContent_OrganizationMemberRoleDeleted,
         EventStreamSubscribeEventsResponseContent_OrganizationUpdated,
+        EventStreamSubscribeEventsResponseContent_RoleCreated,
+        EventStreamSubscribeEventsResponseContent_RoleDeleted,
+        EventStreamSubscribeEventsResponseContent_RoleUpdated,
         EventStreamSubscribeEventsResponseContent_UserCreated,
         EventStreamSubscribeEventsResponseContent_UserDeleted,
+        EventStreamSubscribeEventsResponseContent_UserRoleAssigned,
+        EventStreamSubscribeEventsResponseContent_UserRoleDeleted,
         EventStreamSubscribeEventsResponseContent_UserUpdated,
         EventStreamSubscribeEventsResponseContent_Error,
         EventStreamSubscribeEventsResponseContent_OffsetOnly,

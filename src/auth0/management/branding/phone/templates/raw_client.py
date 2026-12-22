@@ -27,7 +27,6 @@ from ....types.partial_phone_template_content import PartialPhoneTemplateContent
 from ....types.phone_provider_delivery_method_enum import PhoneProviderDeliveryMethodEnum
 from ....types.phone_template_content import PhoneTemplateContent
 from ....types.phone_template_notification_type_enum import PhoneTemplateNotificationTypeEnum
-from ....types.reset_phone_template_request_content import ResetPhoneTemplateRequestContent
 from ....types.reset_phone_template_response_content import ResetPhoneTemplateResponseContent
 from ....types.update_phone_template_response_content import UpdatePhoneTemplateResponseContent
 from pydantic import ValidationError
@@ -540,18 +539,12 @@ class RawTemplatesClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def reset(
-        self,
-        id: str,
-        *,
-        request: ResetPhoneTemplateRequestContent,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[ResetPhoneTemplateResponseContent]:
         """
         Parameters
         ----------
         id : str
-
-        request : ResetPhoneTemplateRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -564,7 +557,10 @@ class RawTemplatesClient:
         _response = self._client_wrapper.httpx_client.request(
             f"branding/phone/templates/{quote_path_param(id)}/reset",
             method="PATCH",
-            json=request,
+            json={},
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
             omit=OMIT,
         )
@@ -602,6 +598,17 @@ class RawTemplatesClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
@@ -1252,18 +1259,12 @@ class AsyncRawTemplatesClient:
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def reset(
-        self,
-        id: str,
-        *,
-        request: ResetPhoneTemplateRequestContent,
-        request_options: typing.Optional[RequestOptions] = None,
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[ResetPhoneTemplateResponseContent]:
         """
         Parameters
         ----------
         id : str
-
-        request : ResetPhoneTemplateRequestContent
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1276,7 +1277,10 @@ class AsyncRawTemplatesClient:
         _response = await self._client_wrapper.httpx_client.request(
             f"branding/phone/templates/{quote_path_param(id)}/reset",
             method="PATCH",
-            json=request,
+            json={},
+            headers={
+                "content-type": "application/json",
+            },
             request_options=request_options,
             omit=OMIT,
         )
@@ -1314,6 +1318,17 @@ class AsyncRawTemplatesClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,

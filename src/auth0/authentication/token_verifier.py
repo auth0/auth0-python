@@ -9,6 +9,7 @@ import jwt
 import requests
 
 from .exceptions import TokenValidationError
+from .rest import RestClient
 
 if TYPE_CHECKING:
     from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicKey
@@ -147,7 +148,18 @@ class JwksFetcher:
 
     def __init__(self, jwks_url: str, cache_ttl: int = CACHE_TTL) -> None:
         self._jwks_url = jwks_url
+        self._headers = self._telemetry_headers()
         self._init_cache(cache_ttl)
+
+    @staticmethod
+    def _telemetry_headers() -> dict[str, str]:
+        """The headers that identify this SDK, the same ones the other requests of the SDK send."""
+        base_headers = RestClient(None).base_headers
+        return {
+            name: base_headers[name]
+            for name in ("User-Agent", "Auth0-Client")
+            if name in base_headers
+        }
 
     def _init_cache(self, cache_ttl: int) -> None:
         self._cache_value: dict[str, RSAPublicKey] = {}
@@ -183,7 +195,7 @@ class JwksFetcher:
         """
         if force or self._cache_expired():
             self._cache_value = {}
-            response = requests.get(self._jwks_url)
+            response = requests.get(self._jwks_url, headers=self._headers)
             if response.ok:
                 jwks: dict[str, Any] = response.json()
                 self._cache_jwks(jwks)
@@ -195,11 +207,16 @@ class JwksFetcher:
     @staticmethod
     def _parse_jwks(jwks: dict[str, Any]) -> dict[str, RSAPublicKey]:
         """
-        Converts a JWK string representation into a binary certificate in PEM format.
+        Converts the RSA keys of a JWK set into public keys, indexed by key id.
+        Keys of any other type (for example EC or post-quantum keys) are ignored,
+        as they cannot be used to verify RSA signatures and must not prevent the RSA keys from being used.
         """
         keys: dict[str, RSAPublicKey] = {}
 
         for key in jwks["keys"]:
+            if key.get("kty") != "RSA":
+                continue
+
             # noinspection PyUnresolvedReferences
             # requirement already includes cryptography -> pyjwt[crypto]
             rsa_key: RSAPublicKey = jwt.algorithms.RSAAlgorithm.from_jwk(

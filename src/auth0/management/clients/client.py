@@ -63,6 +63,8 @@ from ..types.express_configuration_or_null import ExpressConfigurationOrNull
 from ..types.fed_cm_login import FedCmLogin
 from ..types.fed_cm_login_patch import FedCmLoginPatch
 from ..types.get_client_response_content import GetClientResponseContent
+from ..types.google_account_linking_configuration_create import GoogleAccountLinkingConfigurationCreate
+from ..types.google_account_linking_configuration_or_null import GoogleAccountLinkingConfigurationOrNull
 from ..types.list_clients_offset_paginated_response_content import ListClientsOffsetPaginatedResponseContent
 from ..types.native_social_login import NativeSocialLogin
 from ..types.native_social_login_patch import NativeSocialLoginPatch
@@ -114,6 +116,8 @@ class ClientsClient:
         is_first_party: typing.Optional[bool] = None,
         app_type: typing.Optional[str] = None,
         external_client_id: typing.Optional[str] = None,
+        agent_id: typing.Optional[str] = None,
+        workload_identity_issuer_id: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
@@ -173,6 +177,12 @@ class ClientsClient:
         external_client_id : typing.Optional[str]
             Optional filter by the <a href="https://drafts.oauth.net/draft-ietf-oauth-client-id-metadata-document/draft-ietf-oauth-client-id-metadata-document.html">Client ID Metadata Document</a> URI for CIMD-registered clients.
 
+        agent_id : typing.Optional[str]
+            Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+
+        workload_identity_issuer_id : typing.Optional[str]
+            Optional filter by the workload identity issuer associated with the client.
+
         q : typing.Optional[str]
             Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
 
@@ -201,6 +211,8 @@ class ClientsClient:
             is_first_party=True,
             app_type="app_type",
             external_client_id="external_client_id",
+            agent_id="agent_id",
+            workload_identity_issuer_id="workload_identity_issuer_id",
             q="q",
         )
         for item in response:
@@ -219,6 +231,8 @@ class ClientsClient:
             is_first_party=is_first_party,
             app_type=app_type,
             external_client_id=external_client_id,
+            agent_id=agent_id,
+            workload_identity_issuer_id=workload_identity_issuer_id,
             q=q,
             request_options=request_options,
         )
@@ -286,9 +300,11 @@ class ClientsClient:
         express_configuration: typing.Optional[ExpressConfiguration] = OMIT,
         b_2_b_integration_configuration: typing.Optional[B2BIntegrationConfiguration] = OMIT,
         my_organization_configuration: typing.Optional[ClientMyOrganizationPostConfiguration] = OMIT,
+        google_account_linking: typing.Optional[GoogleAccountLinkingConfigurationCreate] = OMIT,
         async_approval_notification_channels: typing.Optional[
             ClientAsyncApprovalNotificationsChannelsApiPostConfiguration
         ] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         oidc_support: typing.Optional[ClientOidcSupportPost] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateClientResponseContent:
@@ -457,7 +473,12 @@ class ClientsClient:
 
         my_organization_configuration : typing.Optional[ClientMyOrganizationPostConfiguration]
 
+        google_account_linking : typing.Optional[GoogleAccountLinkingConfigurationCreate]
+
         async_approval_notification_channels : typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPostConfiguration]
+
+        agent_id : typing.Optional[str]
+            ID of the agent to associate with this client.
 
         oidc_support : typing.Optional[ClientOidcSupportPost]
 
@@ -539,7 +560,9 @@ class ClientsClient:
             express_configuration=express_configuration,
             b_2_b_integration_configuration=b_2_b_integration_configuration,
             my_organization_configuration=my_organization_configuration,
+            google_account_linking=google_account_linking,
             async_approval_notification_channels=async_approval_notification_channels,
+            agent_id=agent_id,
             oidc_support=oidc_support,
             request_options=request_options,
         )
@@ -882,11 +905,13 @@ class ClientsClient:
         express_configuration: typing.Optional[ExpressConfigurationOrNull] = OMIT,
         b_2_b_integration_configuration: typing.Optional[B2BIntegrationConfiguration] = OMIT,
         my_organization_configuration: typing.Optional[ClientMyOrganizationPatchConfiguration] = OMIT,
+        google_account_linking: typing.Optional[GoogleAccountLinkingConfigurationOrNull] = OMIT,
         async_approval_notification_channels: typing.Optional[
             ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration
         ] = OMIT,
         third_party_security_mode: typing.Optional[ClientThirdPartySecurityModeEnum] = OMIT,
         redirection_policy: typing.Optional[ClientRedirectionPolicyEnum] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         oidc_support: typing.Optional[ClientOidcSupportPatch] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateClientResponseContent:
@@ -1051,11 +1076,16 @@ class ClientsClient:
 
         my_organization_configuration : typing.Optional[ClientMyOrganizationPatchConfiguration]
 
+        google_account_linking : typing.Optional[GoogleAccountLinkingConfigurationOrNull]
+
         async_approval_notification_channels : typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration]
 
         third_party_security_mode : typing.Optional[ClientThirdPartySecurityModeEnum]
 
         redirection_policy : typing.Optional[ClientRedirectionPolicyEnum]
+
+        agent_id : typing.Optional[str]
+            ID of the agent to associate with this client, or null to remove the association.
 
         oidc_support : typing.Optional[ClientOidcSupportPatch]
 
@@ -1136,9 +1166,11 @@ class ClientsClient:
             express_configuration=express_configuration,
             b_2_b_integration_configuration=b_2_b_integration_configuration,
             my_organization_configuration=my_organization_configuration,
+            google_account_linking=google_account_linking,
             async_approval_notification_channels=async_approval_notification_channels,
             third_party_security_mode=third_party_security_mode,
             redirection_policy=redirection_policy,
+            agent_id=agent_id,
             oidc_support=oidc_support,
             request_options=request_options,
         )
@@ -1228,6 +1260,8 @@ class AsyncClientsClient:
         is_first_party: typing.Optional[bool] = None,
         app_type: typing.Optional[str] = None,
         external_client_id: typing.Optional[str] = None,
+        agent_id: typing.Optional[str] = None,
+        workload_identity_issuer_id: typing.Optional[str] = None,
         q: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[Client, ListClientsOffsetPaginatedResponseContent]:
@@ -1287,6 +1321,12 @@ class AsyncClientsClient:
         external_client_id : typing.Optional[str]
             Optional filter by the <a href="https://drafts.oauth.net/draft-ietf-oauth-client-id-metadata-document/draft-ietf-oauth-client-id-metadata-document.html">Client ID Metadata Document</a> URI for CIMD-registered clients.
 
+        agent_id : typing.Optional[str]
+            Optional filter by the agent associated with the client.<br /><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Only <i>fields</i>, <i>include_fields</i>, <i>page</i>, <i>per_page</i>, and <i>include_totals</i> are supported alongside it</li><li>Checkpoint pagination (<i>from</i>, <i>take</i>) is not supported</li></ul>
+
+        workload_identity_issuer_id : typing.Optional[str]
+            Optional filter by the workload identity issuer associated with the client.
+
         q : typing.Optional[str]
             Advanced Query in <a href="https://lucene.apache.org/core/2_9_4/queryparsersyntax.html">Lucene</a> syntax.<br /><b>Permitted Queries</b>:<br /><ul><li><i>client_grant.organization_id:{organization_id}</i></li><li><i>client_grant.allow_any_organization:true</i></li></ul><b>Additional Restrictions</b>:<br /><ul><li>Cannot be used in combination with other filters</li><li>Requires use of the <i>from</i> and <i>take</i> paging parameters (checkpoint paginatinon)</li><li>Reduced rate limits apply. See <a href="https://auth0.com/docs/troubleshoot/customer-support/operational-policies/rate-limit-policy/rate-limit-configurations/enterprise-public">Rate Limit Configurations</a></li></ul><i><b>Note</b>: Recent updates may not be immediately reflected in query results</i>
 
@@ -1320,6 +1360,8 @@ class AsyncClientsClient:
                 is_first_party=True,
                 app_type="app_type",
                 external_client_id="external_client_id",
+                agent_id="agent_id",
+                workload_identity_issuer_id="workload_identity_issuer_id",
                 q="q",
             )
             async for item in response:
@@ -1342,6 +1384,8 @@ class AsyncClientsClient:
             is_first_party=is_first_party,
             app_type=app_type,
             external_client_id=external_client_id,
+            agent_id=agent_id,
+            workload_identity_issuer_id=workload_identity_issuer_id,
             q=q,
             request_options=request_options,
         )
@@ -1409,9 +1453,11 @@ class AsyncClientsClient:
         express_configuration: typing.Optional[ExpressConfiguration] = OMIT,
         b_2_b_integration_configuration: typing.Optional[B2BIntegrationConfiguration] = OMIT,
         my_organization_configuration: typing.Optional[ClientMyOrganizationPostConfiguration] = OMIT,
+        google_account_linking: typing.Optional[GoogleAccountLinkingConfigurationCreate] = OMIT,
         async_approval_notification_channels: typing.Optional[
             ClientAsyncApprovalNotificationsChannelsApiPostConfiguration
         ] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         oidc_support: typing.Optional[ClientOidcSupportPost] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateClientResponseContent:
@@ -1580,7 +1626,12 @@ class AsyncClientsClient:
 
         my_organization_configuration : typing.Optional[ClientMyOrganizationPostConfiguration]
 
+        google_account_linking : typing.Optional[GoogleAccountLinkingConfigurationCreate]
+
         async_approval_notification_channels : typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPostConfiguration]
+
+        agent_id : typing.Optional[str]
+            ID of the agent to associate with this client.
 
         oidc_support : typing.Optional[ClientOidcSupportPost]
 
@@ -1670,7 +1721,9 @@ class AsyncClientsClient:
             express_configuration=express_configuration,
             b_2_b_integration_configuration=b_2_b_integration_configuration,
             my_organization_configuration=my_organization_configuration,
+            google_account_linking=google_account_linking,
             async_approval_notification_channels=async_approval_notification_channels,
+            agent_id=agent_id,
             oidc_support=oidc_support,
             request_options=request_options,
         )
@@ -2054,11 +2107,13 @@ class AsyncClientsClient:
         express_configuration: typing.Optional[ExpressConfigurationOrNull] = OMIT,
         b_2_b_integration_configuration: typing.Optional[B2BIntegrationConfiguration] = OMIT,
         my_organization_configuration: typing.Optional[ClientMyOrganizationPatchConfiguration] = OMIT,
+        google_account_linking: typing.Optional[GoogleAccountLinkingConfigurationOrNull] = OMIT,
         async_approval_notification_channels: typing.Optional[
             ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration
         ] = OMIT,
         third_party_security_mode: typing.Optional[ClientThirdPartySecurityModeEnum] = OMIT,
         redirection_policy: typing.Optional[ClientRedirectionPolicyEnum] = OMIT,
+        agent_id: typing.Optional[str] = OMIT,
         oidc_support: typing.Optional[ClientOidcSupportPatch] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateClientResponseContent:
@@ -2223,11 +2278,16 @@ class AsyncClientsClient:
 
         my_organization_configuration : typing.Optional[ClientMyOrganizationPatchConfiguration]
 
+        google_account_linking : typing.Optional[GoogleAccountLinkingConfigurationOrNull]
+
         async_approval_notification_channels : typing.Optional[ClientAsyncApprovalNotificationsChannelsApiPatchConfiguration]
 
         third_party_security_mode : typing.Optional[ClientThirdPartySecurityModeEnum]
 
         redirection_policy : typing.Optional[ClientRedirectionPolicyEnum]
+
+        agent_id : typing.Optional[str]
+            ID of the agent to associate with this client, or null to remove the association.
 
         oidc_support : typing.Optional[ClientOidcSupportPatch]
 
@@ -2316,9 +2376,11 @@ class AsyncClientsClient:
             express_configuration=express_configuration,
             b_2_b_integration_configuration=b_2_b_integration_configuration,
             my_organization_configuration=my_organization_configuration,
+            google_account_linking=google_account_linking,
             async_approval_notification_channels=async_approval_notification_channels,
             third_party_security_mode=third_party_security_mode,
             redirection_policy=redirection_policy,
+            agent_id=agent_id,
             oidc_support=oidc_support,
             request_options=request_options,
         )

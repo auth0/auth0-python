@@ -54,7 +54,7 @@ class TenantSettingsFlags(UniversalBaseModel):
 
     allow_legacy_delegation_grant_types: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    If enabled, clients are able to add legacy delegation grants.
+    DEPRECATED property. If enabled, first-party applications can add the legacy delegation grant types. It does not enable the /delegation endpoint.
     """
 
     allow_legacy_ro_grant_types: typing.Optional[bool] = pydantic.Field(default=None)
@@ -131,7 +131,7 @@ class TenantSettingsFlags(UniversalBaseModel):
 
     dashboard_insights_view: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Enables new insights activity page view
+    Deprecated. This flag has no effect and is retained only for backward compatibility
     """
 
     disable_fields_map_fix: typing.Optional[bool] = pydantic.Field(default=None)
@@ -152,11 +152,6 @@ class TenantSettingsFlags(UniversalBaseModel):
     improved_signup_bot_detection_in_classic: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Improves bot detection during signup in classic universal login
-    """
-
-    genai_trial: typing.Optional[bool] = pydantic.Field(default=None)
-    """
-    This tenant signed up for the Auth4GenAI trail
     """
 
     local_resource_discovery: typing.Optional[bool] = pydantic.Field(default=None)
