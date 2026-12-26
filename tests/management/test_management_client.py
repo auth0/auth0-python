@@ -1,6 +1,7 @@
 import base64
 import json
 import time
+from functools import partial
 from unittest.mock import MagicMock, patch
 
 import httpx
@@ -607,6 +608,48 @@ class TestCustomDomainHeader:
         await client.clients.get("abc123")
 
         assert sent[0].headers[_CUSTOM_DOMAIN_HEADER] == "login.mycompany.com"
+        assert _CUSTOM_DOMAIN_HEADER not in sent[1].headers
+
+    async def test_async_request_enforces_whitelist_with_default_httpx_client(self):
+        """Should enforce the whitelist when the SDK creates its own httpx.AsyncClient."""
+        sent = []
+
+        def handler(request):
+            sent.append(request)
+            return httpx.Response(200, json={})
+
+        mock_client = partial(httpx.AsyncClient, transport=httpx.MockTransport(handler))
+        with patch("httpx.AsyncClient", mock_client):
+            client = AsyncManagementClient(
+                domain="test.auth0.com",
+                token="my-token",
+                custom_domain="login.mycompany.com",
+            )
+        await client.users.get("auth0|abc123")
+        await client.clients.get("abc123")
+
+        assert sent[0].headers[_CUSTOM_DOMAIN_HEADER] == "login.mycompany.com"
+        assert _CUSTOM_DOMAIN_HEADER not in sent[1].headers
+
+    async def test_async_per_request_custom_domain_overrides_global(self):
+        """Should send the per-request domain only on whitelisted paths for async requests."""
+        sent = []
+
+        def handler(request):
+            sent.append(request)
+            return httpx.Response(200, json={})
+
+        client = AsyncManagementClient(
+            domain="test.auth0.com",
+            token="my-token",
+            custom_domain="login.mycompany.com",
+            httpx_client=httpx.AsyncClient(transport=httpx.MockTransport(handler)),
+        )
+        request_options = CustomDomainHeader("other.mycompany.com")
+        await client.users.get("auth0|abc123", request_options=request_options)
+        await client.clients.get("abc123", request_options=request_options)
+
+        assert sent[0].headers[_CUSTOM_DOMAIN_HEADER] == "other.mycompany.com"
         assert _CUSTOM_DOMAIN_HEADER not in sent[1].headers
 
 
